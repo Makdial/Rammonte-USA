@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Orators" %} - Rammonte USA Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Orators" %}</h1>
+    <p class="section-subtitle">{% trans "Add and manage the orators whose talks are preserved on the site. Their name appears on every video card they are linked to." %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead>
+            <tr>
+                <th>{% trans "Orator" %}</th>
+                <th>{% trans "Tagline" %}</th>
+                <th>{% trans "Videos" %}</th>
+                <th class="col-actions">{% trans "Actions" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orator in orator_list %}
+            <tr>
+                <td>{{ orator.name }} <span class="badge badge-secondary">{{ orator.slug|upper }}</span></td>
+                <td>{{ orator.tagline|default:"_" }}</td>
+                <td>{{ orator.video_count }}</td>
+                <td class="col-actions">
+                    {% if can_write %}
+                    <a href="{{ orator.get_absolute_url }}" class="btn-small btn-outline">{% trans "View profile" %}</a>
+                    <a href="{% url 'dashboard:orator_edit' orator.id %}" class="btn-small btn-outline">{% trans "Edit" %}</a>
+                    <form method="post" action="{% url 'dashboard:orator_delete' %}" style="display:inline;" data-delete-form data-name="{{ orator.name }}" data-confirm-title="{% trans 'Delete this orator?' %}" data-confirm-message="{% trans 'This deletes the orator. Videos are kept; they just lose this orator.' %}" onsubmit="return confirm('{% trans "Delete this orator?" %}')">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ orator.id }}">
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                    {% else %}<span class="muted">—</span>{% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="muted">{% trans "No orators yet." %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if can_write %}
+<div class="dash-panel" style="margin-top: 32px;">
+    <div class="dash-panel-head">
+        <h2>{% trans "Add new orator" %}</h2>
+    </div>
+    <form method="post" action="{% url 'dashboard:orators' %}" class="dash-form">
+        {% csrf_token %}
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "Orator name" %}</span>
+                <input type="text" name="name" class="form-input" required>
+            </label>
+            <label>
+                <span>{% trans "Slug (URL-friendly)" %}</span>
+                <input type="text" name="slug" class="form-input" placeholder="e.g. moustapha-sy">
+            </label>
+            <label>
+                <span>{% trans "Tagline" %}</span>
+                <input type="text" name="tagline" class="form-input">
+            </label>
+            <label>
+                <span>{% trans "Wikipedia URL" %}</span>
+                <input type="url" name="wikipedia_url" class="form-input" placeholder="https://fr.wikipedia.org/wiki/...">
+            </label>
+            <label>
+                <span>{% trans "Portrait path" %}</span>
+                <input type="text" name="image" class="form-input" placeholder="img/orators/name.jpg">
+                <small>{% trans "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Order" %}</span>
+                <input type="number" name="order" class="form-input" min="0" value="0">
+                <small>{% trans "Lower numbers appear first on the homepage." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Summary" %}</span>
+                <textarea name="summary" class="form-input" rows="3"></textarea>
+            </label>
+            <label>
+                <span>{% trans "Biography" %}</span>
+                <textarea name="biography" class="form-input" rows="5"></textarea>
+                <small>{% trans "One paragraph per block." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Achievements" %}</span>
+                <textarea name="achievements" class="form-input" rows="4"></textarea>
+                <small>{% trans "One achievement per line." %}</small>
+            </label>
+        </div>
+        <div class="dash-form-actions">
+            <button type="submit" class="btn-primary">{% trans "Create orator" %}</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Progressive enhancement: without JavaScript the delete forms above are
+// plain posts that redirect back here; with it, confirm nicely and reload.
+document.querySelectorAll("[data-delete-form]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = form.dataset.name || "";
+        const ask = window.fazakkirConfirm
+            ? window.fazakkirConfirm({
+                title: form.dataset.confirmTitle || "{% trans 'Delete this orator?' %}",
+                message: (form.dataset.confirmMessage || "") + "\n\n" + name,
+                confirmLabel: "{% trans 'Delete' %}",
+              })
+            : Promise.resolve(window.confirm(form.dataset.confirmTitle || "{% trans 'Delete this orator?' %}"));
+        ask.then(function (ok) {
+            if (!ok) return;
+            fetch(form.action, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": '{{ csrf_token }}',
+                },
+                body: new URLSearchParams({
+                    id: form.querySelector("[name=id]").value,
+                    via: "ajax",
+                }).toString(),
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.success) { location.reload(); }
+                    else { alert(data.error || "{% trans 'Failed.' %}"); }
+                })
+                .catch(function () { form.submit(); });
+        });
+    });
+});
+</script>
+{% endblock %}

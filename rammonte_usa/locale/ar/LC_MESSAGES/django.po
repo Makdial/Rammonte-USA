@@ -1926,3 +1926,79 @@ msgstr "تحديد الكل"
 
 msgid "Select at least one video."
 msgstr "اختر مقطع فيديو واحدًا على الأقل."
+
+
+msgid "Add and manage the orators whose talks are preserved on the site. Their name appears on every video card they are linked to."
+msgstr "أضف وأدر الخطباء الذين خُطَبهم محفوظة على الموقع. يظهر اسمهم على كل بطاقة فيديو مرتبطة بهم."
+
+msgid "Add new orator"
+msgstr "إضافة خطيب جديد"
+
+msgid "An orator with that name or slug already exists."
+msgstr "يوجد بالفعل خطيب بهذا الاسم أو الرابط."
+
+msgid "Biography"
+msgstr "سيرة ذاتية"
+
+msgid "Create orator"
+msgstr "إنشاء الخطيب"
+
+msgid "Delete this orator?"
+msgstr "حذف هذا الخطيب؟"
+
+msgid "Edit orator"
+msgstr "تعديل الخطيب"
+
+msgid "Give the orator a name."
+msgstr "أعطِ الخطيب اسمًا."
+
+msgid "Invalid orator."
+msgstr "خطيب غير صحيح."
+
+msgid "One achievement per line."
+msgstr "إنجاز واحد في كل سطر."
+
+msgid "One paragraph per block."
+msgstr "فقرة واحدة في كل كتلة."
+
+msgid "Orator"
+msgstr "الخطيب"
+
+msgid "Orator ID required."
+msgstr "معرف الخطيب مطلوب."
+
+msgid "Orator created."
+msgstr "تم إنشاء الخطيب."
+
+msgid "Orator deleted."
+msgstr "تم حذف الخطيب."
+
+msgid "Orator name"
+msgstr "اسم الخطيب"
+
+msgid "Orator not found."
+msgstr "الخطيب غير موجود."
+
+msgid "Orator updated."
+msgstr "تم تحديث الخطيب."
+
+msgid "Portrait path"
+msgstr "مسار الصورة"
+
+msgid "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait."
+msgstr "مسار الصورة تحت static/، مثال img/orators/sy-al-maktoum.jpg. اتركه فارغًا للصورة الافتراضية."
+
+msgid "Save orator"
+msgstr "حفظ الخطيب"
+
+msgid "Summary"
+msgstr "ملخص"
+
+msgid "Tagline"
+msgstr "الشعار"
+
+msgid "This deletes the orator. Videos are kept; they just lose this orator."
+msgstr "هذا يحذف الخطيب. وتبقى مقاطع الفيديو كما هي؛ فهي تفقد هذا الخطيب فقط."
+
+msgid "Wikipedia URL"
+msgstr "رابط ويكيبيديا"

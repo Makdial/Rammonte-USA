@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Edit orator" %} - Rammonte USA Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Edit orator" %}</h1>
+    <p class="section-subtitle">{{ orator.name }} <span class="badge badge-secondary">{{ orator.slug|upper }}</span></p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="dash-panel" style="margin-top: 32px;">
+    <form method="post" action="{% url 'dashboard:orator_edit' orator.id %}" class="dash-form">
+        {% csrf_token %}
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "Orator name" %}</span>
+                <input type="text" name="name" class="form-input" value="{{ orator.name }}" required>
+            </label>
+            <label>
+                <span>{% trans "Slug (URL-friendly)" %}</span>
+                <input type="text" name="slug" class="form-input" value="{{ orator.slug }}" required>
+            </label>
+            <label>
+                <span>{% trans "Tagline" %}</span>
+                <input type="text" name="tagline" class="form-input" value="{{ orator.tagline }}">
+            </label>
+            <label>
+                <span>{% trans "Wikipedia URL" %}</span>
+                <input type="url" name="wikipedia_url" class="form-input" value="{{ orator.wikipedia_url }}">
+            </label>
+            <label>
+                <span>{% trans "Portrait path" %}</span>
+                <input type="text" name="image" class="form-input" value="{{ orator.image }}">
+                <small>{% trans "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Order" %}</span>
+                <input type="number" name="order" class="form-input" min="0" value="{{ orator.order }}">
+                <small>{% trans "Lower numbers appear first on the homepage." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Summary" %}</span>
+                <textarea name="summary" class="form-input" rows="3">{{ orator.summary }}</textarea>
+            </label>
+            <label>
+                <span>{% trans "Biography" %}</span>
+                <textarea name="biography" class="form-input" rows="5">{{ orator.biography }}</textarea>
+                <small>{% trans "One paragraph per block." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Achievements" %}</span>
+                <textarea name="achievements" class="form-input" rows="4">{{ orator.achievements }}</textarea>
+                <small>{% trans "One achievement per line." %}</small>
+            </label>
+        </div>
+        <div class="dash-form-actions">
+            <button type="submit" class="btn-primary">{% trans "Save orator" %}</button>
+            <a href="{% url 'dashboard:orators' %}" class="btn-outline">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

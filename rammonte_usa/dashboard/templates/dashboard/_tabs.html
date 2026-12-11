@@ -21,4 +21,7 @@
     <a href="{% url 'dashboard:categories' %}" class="dash-tab{% if active_tab == 'categories' %} active{% endif %}">
         {% trans "Categories" %}
     </a>
+    <a href="{% url 'dashboard:orators' %}" class="dash-tab{% if active_tab == 'orators' %} active{% endif %}">
+        {% trans "Orators" %}
+    </a>
 </nav>

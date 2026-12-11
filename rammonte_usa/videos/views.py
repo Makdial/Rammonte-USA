@@ -175,7 +175,8 @@ def trending(request):
     if sort_key == "featured":
         sort_key = "views_desc"
     videos, sort_key = apply_sort(
-        Video.objects.all().select_related("user"), sort_key
+        Video.objects.all().select_related("user").prefetch_related("orators"),
+        sort_key,
     )
     videos = videos[:48]
     return render(
@@ -202,7 +203,7 @@ def video_list(request, category_slug=None, subcategory_slug=None):
     """
     category_slug = category_slug or request.GET.get("category") or ""
     subcategory_slug = subcategory_slug or request.GET.get("subcategory") or ""
-    videos = Video.objects.select_related("user")
+    videos = Video.objects.select_related("user").prefetch_related("orators")
 
     if category_slug:
         videos = videos.filter(categories__slug=category_slug).distinct()
@@ -252,7 +253,11 @@ def video_search(request):
 
     # With nothing typed there is no search to run, so show no results rather
     # than quietly dumping the whole library under an empty search box.
-    videos = Video.objects.none() if not words else Video.objects.select_related("user")
+    videos = (
+        Video.objects.none()
+        if not words
+        else Video.objects.select_related("user").prefetch_related("orators")
+    )
 
     for word in words:
         clause = (
@@ -296,7 +301,8 @@ def video_search(request):
 
 def channel_videos(request, username):
     videos, sort_key = apply_sort(
-        Video.objects.filter(user__username=username), request.GET.get("sort")
+        Video.objects.filter(user__username=username).prefetch_related("orators"),
+        request.GET.get("sort"),
     )
     schedule_missing_durations(videos)
     return render(

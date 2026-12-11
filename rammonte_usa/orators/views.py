@@ -24,7 +24,7 @@ def orator_detail(request, slug):
     if sort_key == "featured":
         sort_key = "views_desc"
     videos, sort_key = apply_sort(
-        orator.videos.select_related("user").prefetch_related("categories"),
+        orator.videos.select_related("user").prefetch_related("categories", "orators"),
         sort_key,
     )
     return render(

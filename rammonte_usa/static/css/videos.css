@@ -681,6 +681,24 @@
     border-color: var(--accent-red);
 }
 
+/* Orator name shown on every video card */
+.video-meta-orator {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.video-meta-orator a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.video-meta-orator a:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
+}
+
 /* Category / orator chips on the watch page */
 .video-tags {
     display: flex;

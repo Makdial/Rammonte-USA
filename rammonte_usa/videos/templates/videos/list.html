@@ -77,6 +77,9 @@
                             {% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %}
                             · {{ video.created_at|date:"Y" }}
                         </p>
+                        {% if video.orators.all %}
+                        <p class="video-meta-orator">{% trans "Orator" %}: {% for orator in video.orators.all %}<a href="{{ orator.get_absolute_url }}">{{ orator.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                        {% endif %}
                     </div>
                 </div>
             </a>

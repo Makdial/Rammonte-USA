@@ -52,7 +52,9 @@ set). Only administrators can upload videos; every visitor can browse and play t
   With no choice made, the admin-arranged home order is kept.
 - **Orators**: profile pages (`/orators/`) for the speakers behind the talks,
   with biography, achievements and their videos. Administrators link videos to
-  an orator on the upload/edit forms or in Django admin.
+  an orator on the upload/edit forms or in Django admin. Admins can add, edit
+  and delete orators themselves from **Dashboard → Orators**, and every video
+  card shows its orator's name.
 - **Ask DMWM** (`/ask/`): answers questions from the site's videos, subtitle
   transcripts and library books, citing each source; with `OPENAI_API_KEY` (or
   `PUTER_AUTH_TOKEN`) set the answer is generated from those sources, otherwise

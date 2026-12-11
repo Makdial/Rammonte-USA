@@ -25,5 +25,8 @@ urlpatterns = [
     path("categories/subcategories/", views.subcategory_create, name="subcategory_create"),
     path("categories/subcategories/<int:subcategory_id>/edit/", views.subcategory_edit, name="subcategory_edit"),
     path("categories/subcategories/delete/", views.subcategory_delete, name="subcategory_delete"),
+    path("orators/", views.orators, name="orators"),
+    path("orators/<int:orator_id>/edit/", views.orator_edit, name="orator_edit"),
+    path("orators/delete/", views.orator_delete, name="orator_delete"),
     path("categories/delete/", views.delete_category, name="delete_category"),
 ]

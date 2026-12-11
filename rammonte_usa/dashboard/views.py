@@ -30,6 +30,7 @@ from videos.audio_tasks import (
     eligible_audio_queryset,
     start_audio_sweep,
 )
+from orators.models import Orator
 from videos.models import Category, Comment, SubCategory, Video
 from videos.sorting import apply_sort, sort_options
 from videos.transcription import (
@@ -400,6 +401,137 @@ def subcategory_delete(request):
         return JsonResponse({"success": True, "message": _("Subcategory deleted.")})
     messages.success(request, _("Subcategory deleted."))
     return redirect("dashboard:categories")
+
+
+@read_required
+def orators(request):
+    """Dashboard page for managing orators (add new ones, see their totals).
+
+    Read-only staff can see the list; read & write staff can also create an
+    orator here and edit or delete any of them.
+    """
+    if request.method == "POST":
+        if not user_can_write(request.user):
+            messages.error(request, _("Only administrators can manage orators."))
+            return redirect("dashboard:orators")
+
+        name = (request.POST.get("name") or "").strip()
+        slug = slugify(request.POST.get("slug") or name)
+        if not name:
+            messages.error(request, _("Give the orator a name."))
+            return redirect("dashboard:orators")
+
+        clash = Orator.objects.filter(Q(slug=slug) | Q(name=name))
+        if clash.exists():
+            messages.error(
+                request, _("An orator with that name or slug already exists.")
+            )
+            return redirect("dashboard:orators")
+
+        try:
+            Orator.objects.create(
+                name=name,
+                slug=slug,
+                tagline=(request.POST.get("tagline") or "").strip(),
+                summary=(request.POST.get("summary") or "").strip(),
+                biography=(request.POST.get("biography") or "").strip(),
+                achievements=(request.POST.get("achievements") or "").strip(),
+                wikipedia_url=(request.POST.get("wikipedia_url") or "").strip(),
+                image=(request.POST.get("image") or "").strip(),
+                order=_to_int(request.POST.get("order"), 0),
+            )
+        except IntegrityError:
+            messages.error(
+                request, _("An orator with that name or slug already exists.")
+            )
+            return redirect("dashboard:orators")
+        messages.success(request, _("Orator created."))
+        return redirect("dashboard:orators")
+
+    orator_list = Orator.objects.annotate(video_count=Count("videos")).order_by(
+        "order", "name"
+    )
+    return render(
+        request,
+        "dashboard/orators.html",
+        {"orator_list": orator_list, "active_tab": "orators"},
+    )
+
+
+@write_required
+def orator_edit(request, orator_id):
+    """Edit one orator on its own page (read & write staff only)."""
+    orator = get_object_or_404(Orator, pk=orator_id)
+
+    if request.method == "POST":
+        name = (request.POST.get("name") or "").strip()
+        slug = slugify(request.POST.get("slug") or name)
+        if not name:
+            messages.error(request, _("Give the orator a name."))
+            return redirect("dashboard:orator_edit", orator_id=orator.id)
+
+        clash = Orator.objects.filter(Q(slug=slug) | Q(name=name)).exclude(
+            pk=orator.id
+        )
+        if clash.exists():
+            messages.error(
+                request, _("An orator with that name or slug already exists.")
+            )
+            return redirect("dashboard:orator_edit", orator_id=orator.id)
+
+        orator.name = name
+        orator.slug = slug
+        orator.tagline = (request.POST.get("tagline") or "").strip()
+        orator.summary = (request.POST.get("summary") or "").strip()
+        orator.biography = (request.POST.get("biography") or "").strip()
+        orator.achievements = (request.POST.get("achievements") or "").strip()
+        orator.wikipedia_url = (request.POST.get("wikipedia_url") or "").strip()
+        orator.image = (request.POST.get("image") or "").strip()
+        orator.order = _to_int(request.POST.get("order"), 0)
+        try:
+            orator.save()
+        except IntegrityError:
+            messages.error(
+                request, _("An orator with that name or slug already exists.")
+            )
+            return redirect("dashboard:orator_edit", orator_id=orator.id)
+        messages.success(request, _("Orator updated."))
+        return redirect("dashboard:orators")
+
+    return render(
+        request,
+        "dashboard/orator_edit.html",
+        {"orator": orator, "active_tab": "orators"},
+    )
+
+
+@write_required
+@require_POST
+def orator_delete(request):
+    """Delete an orator. Videos are kept; they just lose this orator."""
+    ajax = request.POST.get("via") == "ajax"
+
+    def fail(message, status):
+        if ajax:
+            return JsonResponse({"success": False, "error": message}, status=status)
+        messages.error(request, message)
+        return redirect("dashboard:orators")
+
+    orator_id = request.POST.get("id")
+    if not orator_id:
+        return fail(_("Orator ID required."), 400)
+
+    try:
+        Orator.objects.get(id=orator_id).delete()
+    except Orator.DoesNotExist:
+        return fail(_("Orator not found."), 404)
+    except (TypeError, ValueError):
+        return fail(_("Invalid orator."), 400)
+
+    if ajax:
+        return JsonResponse({"success": True, "message": _("Orator deleted.")})
+    messages.success(request, _("Orator deleted."))
+    return redirect("dashboard:orators")
 
 
 @read_required

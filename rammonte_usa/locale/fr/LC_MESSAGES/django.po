@@ -1905,3 +1905,79 @@ msgstr "Tout sélectionner"
 
 msgid "Select at least one video."
 msgstr "Sélectionnez au moins une vidéo."
+
+
+msgid "Add and manage the orators whose talks are preserved on the site. Their name appears on every video card they are linked to."
+msgstr "Ajoutez et gérez les orateurs dont les discours sont conservés sur le site. Leur nom apparaît sur chaque carte vidéo à laquelle ils sont liés."
+
+msgid "Add new orator"
+msgstr "Ajouter un orateur"
+
+msgid "An orator with that name or slug already exists."
+msgstr "Un orateur portant ce nom ou ce slug existe déjà."
+
+msgid "Biography"
+msgstr "Biographie"
+
+msgid "Create orator"
+msgstr "Créer l'orateur"
+
+msgid "Delete this orator?"
+msgstr "Supprimer cet orateur ?"
+
+msgid "Edit orator"
+msgstr "Modifier l'orateur"
+
+msgid "Give the orator a name."
+msgstr "Donnez un nom à l'orateur."
+
+msgid "Invalid orator."
+msgstr "Orateur invalide."
+
+msgid "One achievement per line."
+msgstr "Une réalisation par ligne."
+
+msgid "One paragraph per block."
+msgstr "Un paragraphe par bloc."
+
+msgid "Orator"
+msgstr "Orateur"
+
+msgid "Orator ID required."
+msgstr "L'identifiant de l'orateur est requis."
+
+msgid "Orator created."
+msgstr "Orateur créé."
+
+msgid "Orator deleted."
+msgstr "Orateur supprimé."
+
+msgid "Orator name"
+msgstr "Nom de l'orateur"
+
+msgid "Orator not found."
+msgstr "Orateur introuvable."
+
+msgid "Orator updated."
+msgstr "Orateur mis à jour."
+
+msgid "Portrait path"
+msgstr "Chemin du portrait"
+
+msgid "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait."
+msgstr "Chemin du portrait sous static/, par ex. img/orators/sy-al-maktoum.jpg. Laissez vide pour le portrait par défaut."
+
+msgid "Save orator"
+msgstr "Enregistrer l'orateur"
+
+msgid "Summary"
+msgstr "Résumé"
+
+msgid "Tagline"
+msgstr "Slogan"
+
+msgid "This deletes the orator. Videos are kept; they just lose this orator."
+msgstr "Cela supprime l'orateur. Les vidéos sont conservées ; elles perdent simplement cet orateur."
+
+msgid "Wikipedia URL"
+msgstr "URL Wikipédia"

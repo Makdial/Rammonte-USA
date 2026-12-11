@@ -1904,3 +1904,79 @@ msgstr "Seleccionar todo"
 
 msgid "Select at least one video."
 msgstr "Selecciona al menos un video."
+
+
+msgid "Add and manage the orators whose talks are preserved on the site. Their name appears on every video card they are linked to."
+msgstr "Añade y gestiona los oradores cuyos discursos se conservan en el sitio. Su nombre aparece en cada tarjeta de video vinculada."
+
+msgid "Add new orator"
+msgstr "Añadir orador"
+
+msgid "An orator with that name or slug already exists."
+msgstr "Ya existe un orador con ese nombre o slug."
+
+msgid "Biography"
+msgstr "Biografía"
+
+msgid "Create orator"
+msgstr "Crear orador"
+
+msgid "Delete this orator?"
+msgstr "¿Eliminar este orador?"
+
+msgid "Edit orator"
+msgstr "Editar orador"
+
+msgid "Give the orator a name."
+msgstr "Dale un nombre al orador."
+
+msgid "Invalid orator."
+msgstr "Orador no válido."
+
+msgid "One achievement per line."
+msgstr "Un logro por línea."
+
+msgid "One paragraph per block."
+msgstr "Un párrafo por bloque."
+
+msgid "Orator"
+msgstr "Orador"
+
+msgid "Orator ID required."
+msgstr "Se requiere el ID del orador."
+
+msgid "Orator created."
+msgstr "Orador creado."
+
+msgid "Orator deleted."
+msgstr "Orador eliminado."
+
+msgid "Orator name"
+msgstr "Nombre del orador"
+
+msgid "Orator not found."
+msgstr "Orador no encontrado."
+
+msgid "Orator updated."
+msgstr "Orador actualizado."
+
+msgid "Portrait path"
+msgstr "Ruta del retrato"
+
+msgid "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait."
+msgstr "Ruta del retrato bajo static/, ej. img/orators/sy-al-maktoum.jpg. Déjalo vacío para el retrato predeterminado."
+
+msgid "Save orator"
+msgstr "Guardar orador"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Tagline"
+msgstr "Eslogan"
+
+msgid "This deletes the orator. Videos are kept; they just lose this orator."
+msgstr "Esto elimina al orador. Los videos se conservan; solo pierden a este orador."
+
+msgid "Wikipedia URL"
+msgstr "URL de Wikipedia"

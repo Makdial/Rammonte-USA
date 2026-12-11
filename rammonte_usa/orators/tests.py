@@ -59,3 +59,87 @@ class OratorPageTests(TestCase):
     def test_unknown_orator_404(self):
         response = self.client.get(reverse("orators:detail", args=["nobody"]))
         self.assertEqual(response.status_code, 404)
+
+
+class OratorNameOnCardTests(TestCase):
+    """The orator's name is visible on the video card."""
+
+    def setUp(self):
+        self.user = make_user("uploader")
+        self.orator = Orator.objects.get(slug="moustapha-sy")
+        self.assigned = make_video(self.user, "Diourbel talk")
+        self.assigned.orators.add(self.orator)
+        self.unassigned = make_video(self.user, "Anonymous talk")
+
+    def test_home_card_shows_orator_name_once(self):
+        response = self.client.get(reverse("videos:list"))
+        self.assertContains(response, "Serigne Moustapha Sy", count=1)
+        self.assertContains(response, "/orators/moustapha-sy/")
+
+    def test_channel_and_search_cards_show_orator_name(self):
+        channel = self.client.get(reverse("videos:channel", args=["uploader"]))
+        self.assertContains(channel, "Serigne Moustapha Sy")
+        search = self.client.get(reverse("videos:search"), {"q": "Diourbel"})
+        self.assertContains(search, "Serigne Moustapha Sy")
+
+
+class DashboardOratorTests(TestCase):
+    """Admins can add, edit and delete orators from the dashboard."""
+
+    def setUp(self):
+        self.admin = make_user("root", is_staff=True, is_superuser=True)
+        self.video = make_video(self.admin, "Linked talk")
+
+    def login_admin(self):
+        self.client.login(username="root", password="pw12345678")
+
+    def test_admin_creates_orator(self):
+        self.login_admin()
+        response = self.client.post(
+            reverse("dashboard:orators"),
+            {
+                "name": "New Speaker",
+                "slug": "new speaker",
+                "tagline": "A voice",
+                "order": "5",
+            },
+        )
+        self.assertRedirects(response, reverse("dashboard:orators"))
+        orator = Orator.objects.get(name="New Speaker")
+        self.assertEqual(orator.slug, "new-speaker")
+        self.assertEqual(orator.order, 5)
+
+    def test_member_cannot_create_orator(self):
+        make_user("member")
+        self.client.login(username="member", password="pw12345678")
+        self.client.post(
+            reverse("dashboard:orators"), {"name": "Sneaky", "slug": "sneaky"}
+        )
+        self.assertFalse(Orator.objects.filter(slug="sneaky").exists())
+
+    def test_admin_edits_orator_on_its_page(self):
+        orator = Orator.objects.get(slug="sy-capitaine")
+        self.login_admin()
+        url = reverse("dashboard:orator_edit", args=[orator.id])
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, orator.name)
+        response = self.client.post(
+            url,
+            {"name": orator.name, "slug": orator.slug, "tagline": "Updated tagline", "order": "9"},
+        )
+        self.assertRedirects(response, reverse("dashboard:orators"))
+        orator.refresh_from_db()
+        self.assertEqual((orator.tagline, orator.order), ("Updated tagline", 9))
+
+    def test_admin_deletes_orator_but_keeps_video(self):
+        orator = Orator.objects.get(slug="moustapha-sy")
+        self.video.orators.add(orator)
+        self.login_admin()
+        response = self.client.post(
+            reverse("dashboard:orator_delete"), {"id": str(orator.id)}
+        )
+        self.assertRedirects(response, reverse("dashboard:orators"))
+        self.assertFalse(Orator.objects.filter(id=orator.id).exists())
+        self.assertTrue(Video.objects.filter(id=self.video.id).exists())
+        self.assertEqual(self.video.orators.count(), 0)
