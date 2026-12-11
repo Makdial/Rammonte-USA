@@ -37,6 +37,7 @@ from .models import (
     Video,
     VideoLike,
 )
+from .sorting import apply_sort, normalize_sort, sort_options
 from .r2_storage import (
     StorageError,
     delete_file,
@@ -168,11 +169,24 @@ def video_detail(request, video_id):
 
 
 def trending(request):
-    videos = Video.objects.all().select_related("user").order_by("-views", "-created_at")[:48]
+    # Trending defaults to most-viewed, but any sort can be chosen instead.
+    sort_key = normalize_sort(request.GET.get("sort"))
+    if sort_key == "featured":
+        sort_key = "views_desc"
+    videos, sort_key = apply_sort(
+        Video.objects.all().select_related("user"), sort_key
+    )
+    videos = videos[:48]
     return render(
         request,
         "videos/list.html",
-        {"videos": videos, "category_slug": "", "categories": Category.objects.all()},
+        {
+            "videos": videos,
+            "category_slug": "",
+            "categories": Category.objects.all(),
+            "sort": sort_key,
+            "sort_options": sort_options(),
+        },
     )
 
 
@@ -188,6 +202,8 @@ def video_list(request, category_slug=None):
     if category_slug:
         videos = videos.filter(categories__slug=category_slug).distinct()
 
+    videos, sort_key = apply_sort(videos, request.GET.get("sort"))
+
     # Old uploads have no length yet; measure the ones on this page in the
     # background so the badge fills in without the administrator doing anything.
     schedule_missing_durations(videos)
@@ -198,6 +214,8 @@ def video_list(request, category_slug=None):
             "videos": videos,
             "category_slug": category_slug,
             "categories": Category.objects.all(),
+            "sort": sort_key,
+            "sort_options": sort_options(),
         },
     )
 
@@ -234,6 +252,7 @@ def video_search(request):
         videos = videos.filter(clause)
 
     videos = videos.distinct()
+    videos, sort_key = apply_sort(videos, request.GET.get("sort"))
     schedule_missing_durations(videos)
 
     # When the library has nothing to offer, hand the visitor off to YouTube
@@ -251,14 +270,27 @@ def video_search(request):
             "query": query,
             "words": words,
             "youtube_url": youtube_url,
+            "sort": sort_key,
+            "sort_options": sort_options(),
         },
     )
 
 
 def channel_videos(request, username):
-    videos = Video.objects.filter(user__username=username)
+    videos, sort_key = apply_sort(
+        Video.objects.filter(user__username=username), request.GET.get("sort")
+    )
     schedule_missing_durations(videos)
-    return render(request, "videos/channel.html", {"videos": videos, "channel_name": username})
+    return render(
+        request,
+        "videos/channel.html",
+        {
+            "videos": videos,
+            "channel_name": username,
+            "sort": sort_key,
+            "sort_options": sort_options(),
+        },
+    )
 
 
 def offline_library(request):

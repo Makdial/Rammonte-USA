@@ -1780,3 +1780,31 @@ msgstr "Ripristina Mawlid, UR, Eveil, Nafar Ndund, Unicite de Dieu, Yawmoul Mour
 
 msgid "Restore the default Fazakkir categories"
 msgstr "Ripristina le categorie Fazakkir predefinite"
+
+
+msgid "Featured"
+msgstr "In evidenza"
+
+msgid "Least viewed"
+msgstr "Meno visti"
+
+msgid "Longest first"
+msgstr "Prima i più lunghi"
+
+msgid "Most viewed"
+msgstr "Più visti"
+
+msgid "Newest first"
+msgstr "Prima i più recenti"
+
+msgid "Oldest first"
+msgstr "Prima i più vecchi"
+
+msgid "Shortest first"
+msgstr "Prima i più corti"
+
+msgid "Sort by"
+msgstr "Ordina per"
+
+msgid "Title Z–A"
+msgstr "Titolo Z–A"

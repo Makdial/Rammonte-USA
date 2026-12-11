@@ -4,6 +4,7 @@ from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, render
 
 from videos.models import Video
+from videos.sorting import apply_sort, normalize_sort, sort_options
 
 from .models import Orator
 
@@ -18,10 +19,13 @@ def orator_list(request):
 
 def orator_detail(request, slug):
     orator = get_object_or_404(Orator, slug=slug)
-    videos = (
-        orator.videos.select_related("user")
-        .prefetch_related("categories")
-        .order_by("-views", "-created_at")
+    # Profiles default to most-viewed, like the live site; any sort can be picked.
+    sort_key = normalize_sort(request.GET.get("sort"))
+    if sort_key == "featured":
+        sort_key = "views_desc"
+    videos, sort_key = apply_sort(
+        orator.videos.select_related("user").prefetch_related("categories"),
+        sort_key,
     )
     return render(
         request,
@@ -31,5 +35,7 @@ def orator_detail(request, slug):
             "videos": videos,
             "video_count": videos.count(),
             "total_views": videos.aggregate(total=Sum("views"))["total"] or 0,
+            "sort": sort_key,
+            "sort_options": sort_options(),
         },
     )

@@ -1781,3 +1781,31 @@ msgstr "Ramène Mawlid, UR, Eveil, Nafar Ndund, Unicite de Dieu, Yawmoul Mourchi
 
 msgid "Restore the default Fazakkir categories"
 msgstr "Restaurer les catégories Fazakkir par défaut"
+
+
+msgid "Featured"
+msgstr "À la une"
+
+msgid "Least viewed"
+msgstr "Les moins vus"
+
+msgid "Longest first"
+msgstr "Les plus longs d'abord"
+
+msgid "Most viewed"
+msgstr "Les plus vus"
+
+msgid "Newest first"
+msgstr "Les plus récents d'abord"
+
+msgid "Oldest first"
+msgstr "Les plus anciens d'abord"
+
+msgid "Shortest first"
+msgstr "Les plus courts d'abord"
+
+msgid "Sort by"
+msgstr "Trier par"
+
+msgid "Title Z–A"
+msgstr "Titre Z–A"

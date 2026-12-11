@@ -6,14 +6,31 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST, require_GET
 
 from core.permissions import write_required
+from videos.sorting import apply_sort, normalize_sort, sort_options
 
 from . import r2_storage
 from .models import Short
 
 
 def short_list(request):
-    shorts = Short.objects.select_related("user").all()
-    return render(request, "shorts/list.html", {"shorts": shorts})
+    # Shorts default to newest first (their model ordering); any sort can be picked.
+    sort_key = normalize_sort(request.GET.get("sort"))
+    if sort_key == "featured":
+        sort_key = "newest"
+    shorts, sort_key = apply_sort(
+        Short.objects.select_related("user").all(),
+        sort_key,
+        include_duration=False,
+    )
+    return render(
+        request,
+        "shorts/list.html",
+        {
+            "shorts": shorts,
+            "sort": sort_key,
+            "sort_options": sort_options(include_duration=False),
+        },
+    )
 
 
 @require_GET

@@ -31,6 +31,7 @@ from videos.audio_tasks import (
     start_audio_sweep,
 )
 from videos.models import Category, Comment, Video
+from videos.sorting import apply_sort, sort_options
 from videos.transcription import (
     audio_sweep_status as subtitle_sweep_status,
     subtitle_progress,
@@ -322,6 +323,7 @@ def video_manage(request):
         videos = videos.filter(
             Q(title__icontains=query) | Q(user__username__icontains=query)
         )
+    videos, sort_key = apply_sort(videos, request.GET.get("sort"))
 
     rows = []
     for video in videos:
@@ -349,6 +351,8 @@ def video_manage(request):
             "report": report,
             "rows": rows,
             "query": query,
+            "sort": sort_key,
+            "sort_options": sort_options(),
             "total_videos": len(rows),
             "missing_audio": eligible_audio_queryset().count(),
             "no_audio_count": Video.objects.filter(audio_status="none").count(),

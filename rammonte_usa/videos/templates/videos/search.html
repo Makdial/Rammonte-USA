@@ -28,6 +28,13 @@
         </h1>
 
         {% if videos %}
+        <form method="get" action="{% url 'videos:search' %}" class="sort-form">
+            <input type="hidden" name="q" value="{{ query }}">
+            <label for="videoSort">{% trans "Sort by" %}</label>
+            <select id="videoSort" name="sort" class="form-input" onchange="this.form.submit()">
+                {% for value, label in sort_options %}<option value="{{ value }}"{% if sort == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+        </form>
         <div class="video-grid">
             {% for video in videos %}
                 <div class="video-card-wrap">

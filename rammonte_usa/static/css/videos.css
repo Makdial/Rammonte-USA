@@ -689,6 +689,24 @@
     margin: 10px 0 4px;
 }
 
+/* Ascending/descending sort dropdown above video & audio grids */
+.sort-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+}
+
+.sort-form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sort-form select {
+    min-width: 180px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsive (tablet and phones)                                     */
 /* ------------------------------------------------------------------ */

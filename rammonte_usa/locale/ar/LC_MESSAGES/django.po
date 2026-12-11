@@ -1802,3 +1802,31 @@ msgstr "استعد Mawlid وUR وEveil وNafar Ndund وUnicite de Dieu وYawmoul
 
 msgid "Restore the default Fazakkir categories"
 msgstr "استعادة فئات فزكير الافتراضية"
+
+
+msgid "Featured"
+msgstr "المميز"
+
+msgid "Least viewed"
+msgstr "الأقل مشاهدة"
+
+msgid "Longest first"
+msgstr "الأطول أولًا"
+
+msgid "Most viewed"
+msgstr "الأكثر مشاهدة"
+
+msgid "Newest first"
+msgstr "الأحدث أولًا"
+
+msgid "Oldest first"
+msgstr "الأقدم أولًا"
+
+msgid "Shortest first"
+msgstr "الأقصر أولًا"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "Title Z–A"
+msgstr "العنوان ي–أ"

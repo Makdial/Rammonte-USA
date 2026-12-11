@@ -12,6 +12,12 @@
 {% if can_write %}
 <p><a href="{% url 'shorts:upload' %}" class="btn btn-primary">{% trans "Upload short" %}</a></p>
 {% endif %}
+<form method="get" class="sort-form">
+    <label for="videoSort">{% trans "Sort by" %}</label>
+    <select id="videoSort" name="sort" class="form-input" onchange="this.form.submit()">
+        {% for value, label in sort_options %}<option value="{{ value }}"{% if sort == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+</form>
 <div class="shorts-grid">
     {% for short in shorts %}
     <a class="short-card" href="{% url 'shorts:detail' short.id %}">

@@ -39,6 +39,12 @@ set). Only administrators can upload videos; every visitor can browse and play t
   views, audio plays and sign-ins by country (and top cities), resolved from
   the visitor's IP address and plotted on a world map. Disable the lookups
   with `USAGE_GEOIP_ENABLED=0`.
+- **Sorting**: every video/audio listing (home, categories, trending, channels,
+  search, orators, shorts and the dashboard) can be ordered ascending or
+  descending — newest/oldest, most/least viewed, title A–Z/Z–A and
+  longest/shortest — from the drop-down above the grid (`?sort=newest`,
+  `?sort=oldest`, `?sort=views_desc`, `?sort=title_asc`, `?sort=duration_asc`, …).
+  With no choice made, the admin-arranged home order is kept.
 - **Orators**: profile pages (`/orators/`) for the speakers behind the talks,
   with biography, achievements and their videos. Administrators link videos to
   an orator on the upload/edit forms or in Django admin.
