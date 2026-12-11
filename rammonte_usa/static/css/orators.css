@@ -1,0 +1,60 @@
+/* Orators directory and profile pages (mirrors fazakkirdmwm.com/orators/). */
+.orators-hero { margin-bottom: 24px; }
+.orators-hero h1 { margin: 4px 0 8px; }
+.orators-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .75rem;
+    color: var(--text-secondary, #888);
+    margin: 0;
+}
+.orator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+.orator-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: var(--radius-md, 12px);
+    overflow: hidden;
+    background: var(--bg-secondary, transparent);
+}
+.orator-card:hover { border-color: var(--accent-red, #c00); }
+.orator-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+.orator-card-body { display: block; padding: 14px 16px 16px; }
+.orator-card-name { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.orator-card-tagline { display: block; color: var(--text-secondary, #888); font-size: .9rem; margin-bottom: 10px; }
+.orator-card-meta { display: flex; align-items: baseline; gap: 8px; font-size: .9rem; }
+.orator-card-view { margin-left: auto; color: var(--accent-red, #c00); font-weight: 600; }
+
+.orator-profile {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+.orator-profile-photo {
+    width: 260px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md, 12px);
+}
+.orator-profile-head { flex: 1 1 320px; min-width: 260px; }
+.orator-profile-head h1 { margin: 6px 0 8px; }
+.orator-tagline { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+.orator-summary { color: var(--text-secondary, #888); margin: 0 0 14px; }
+.orator-stats { display: flex; gap: 24px; margin: 0 0 16px; }
+.orator-profile-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.orator-section { margin-bottom: 36px; }
+.orator-biography p { line-height: 1.65; max-width: 72ch; }
+.orator-achievements { line-height: 1.7; padding-left: 1.4em; }

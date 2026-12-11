@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Orators" %} - Rammonte USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/videos.css' %}">
+<link rel="stylesheet" href="{% static 'css/orators.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="orators-hero">
+    <p class="orators-eyebrow">{% trans "Tijaniyya · Senegal" %}</p>
+    <h1>{% trans "Orators" %}</h1>
+    <p>{% trans "The voices behind the teachings and speeches preserved on Fazakkir." %}</p>
+</div>
+
+{% if orators %}
+<div class="orator-grid">
+    {% for orator in orators %}
+    <a href="{{ orator.get_absolute_url }}" class="orator-card">
+        <img class="orator-photo" src="{% static orator.image_path %}" alt="{{ orator.name }}" loading="lazy">
+        <span class="orator-card-body">
+            <span class="orator-card-name">{{ orator.name }}</span>
+            {% if orator.tagline %}<span class="orator-card-tagline">{{ orator.tagline }}</span>{% endif %}
+            <span class="orator-card-meta">
+                <strong>{{ orator.video_count }}</strong> {% trans "Videos" %}
+                <span class="orator-card-view">{% trans "View profile" %} →</span>
+            </span>
+        </span>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h2>{% trans "No orators yet." %}</h2>
+    <p>{% trans "Orators will appear here once an administrator adds them." %}</p>
+</div>
+{% endif %}
+{% endblock %}

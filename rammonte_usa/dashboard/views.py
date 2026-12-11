@@ -13,22 +13,24 @@ import logging
 
 from django.utils import timezone
 
+from django.contrib import messages
 from django.contrib.auth.models import User
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.http import JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.utils.text import slugify
 from django.utils.translation import gettext, gettext as _
 from django.views.decorators.http import require_POST
 
-from core.permissions import read_required, write_required
+from core.permissions import read_required, user_can_write, write_required
 from videos import r2_storage
 from videos.audio_tasks import (
     audio_sweep_status,
     eligible_audio_queryset,
     start_audio_sweep,
 )
-from videos.models import Comment, Video
+from videos.models import Category, Comment, Video
 from videos.transcription import (
     audio_sweep_status as subtitle_sweep_status,
     subtitle_progress,
@@ -96,17 +98,121 @@ def _gb_to_bytes(value, default: int) -> int:
 
 
 @read_required
+def categories(request):
+    """Dashboard page for managing video categories.
+
+    Read-only staff can see the list; read & write staff can create a
+    category, or edit one by posting its id with the form (the page reuses a
+    single form for both, filling it in when "Edit" is clicked).
+    """
+    if request.method == "POST":
+        if not user_can_write(request.user):
+            messages.error(request, _("Only administrators can manage categories."))
+            return redirect("dashboard:categories")
+
+        category_id = (request.POST.get("id") or "").strip()
+        name = (request.POST.get("name") or "").strip()
+        slug = slugify(request.POST.get("slug") or name)
+        description = (request.POST.get("description") or "").strip()
+        order = _to_int(request.POST.get("order"), 0)
+
+        if not name or not slug:
+            messages.error(request, _("Give the category a name and a slug."))
+            return redirect("dashboard:categories")
+
+        clash = Category.objects.filter(Q(slug=slug) | Q(name=name))
+        if category_id:
+            clash = clash.exclude(pk=category_id)
+        if clash.exists():
+            messages.error(
+                request, _("A category with that name or slug already exists.")
+            )
+            return redirect("dashboard:categories")
+
+        try:
+            if category_id:
+                category = Category.objects.get(pk=category_id)
+                category.name = name
+                category.slug = slug
+                category.description = description
+                category.order = order
+                category.save()
+                messages.success(request, _("Category updated."))
+            else:
+                Category.objects.create(
+                    name=name, slug=slug, description=description, order=order
+                )
+                messages.success(request, _("Category created."))
+        except (Category.DoesNotExist, IntegrityError, ValueError):
+            messages.error(request, _("That category could not be saved."))
+        return redirect("dashboard:categories")
+
+    category_list = Category.objects.annotate(
+        video_count=Count("videos")
+    ).order_by("order", "name")
+
+    return render(
+        request,
+        "dashboard/categories.html",
+        {
+            "category_list": category_list,
+            "active_tab": "categories",
+        },
+    )
+
+
+@write_required
+@require_POST
+def delete_category(request):
+    """Delete a category. Videos are kept; they just lose the category."""
+    category_id = request.POST.get("id")
+    if not category_id:
+        try:
+            payload = json.loads(request.body or "{}")
+        except (TypeError, ValueError):
+            payload = {}
+        if isinstance(payload, dict):
+            category_id = payload.get("id")
+    if not category_id:
+        return JsonResponse(
+            {"success": False, "error": _("Category ID required.")}, status=400
+        )
+
+    try:
+        Category.objects.get(id=category_id).delete()
+    except Category.DoesNotExist:
+        return JsonResponse(
+            {"success": False, "error": _("Category not found.")}, status=404
+        )
+    except (TypeError, ValueError):
+        return JsonResponse(
+            {"success": False, "error": _("Invalid category.")}, status=400
+        )
+    return JsonResponse({"success": True, "message": _("Category deleted.")})
+
+
+@read_required
 def home(request):
     # Measure *and* refresh the alert state whenever an administrator looks at
     # the dashboard, so freeing space re-arms the email notification.
     report = check_and_notify()
     monitor = StorageMonitor.load()
 
+    # Enhanced statistics
     stats = {
         "videos": Video.objects.count(),
         "users": User.objects.exclude(profile__is_guest=True).count(),
         "comments": Comment.objects.count(),
         "objects": report.object_count,
+        "categories": Category.objects.count(),
+        "total_views_today": ActivityLog.objects.filter(
+            kind=ActivityLog.KIND_VIEW,
+            created_at__gte=timezone.now() - datetime.timedelta(days=1)
+        ).count(),
+        "total_audio_plays_today": ActivityLog.objects.filter(
+            kind=ActivityLog.KIND_AUDIO,
+            created_at__gte=timezone.now() - datetime.timedelta(days=1)
+        ).count(),
     }
 
     return render(

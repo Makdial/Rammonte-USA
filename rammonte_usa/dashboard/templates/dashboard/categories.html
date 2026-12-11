@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Categories" %} - Rammonte USA Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Categories" %}</h1>
+    <p class="section-subtitle">{% trans "Manage video categories for the Fazakkir-style organization." %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead>
+            <tr>
+                <th>{% trans "Category" %}</th>
+                <th>{% trans "Videos" %}</th>
+                <th>{% trans "Description" %}</th>
+                <th class="col-actions">{% trans "Actions" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cat in category_list %}
+            <tr>
+                <td>{{ cat.name }} <span class="badge badge-secondary">{{ cat.slug|upper }}</span></td>
+                <td>{{ cat.video_count }}</td>
+                <td>{{ cat.description|default:"_" }}</td>
+                <td class="col-actions">
+                    {% if can_write %}
+                    <a href="{% url 'videos:list' %}?category={{ cat.slug }}" class="btn-small btn-outline">{% trans "View videos" %}</a>
+                    <button type="button" class="btn-small btn-outline"
+                            data-edit-category
+                            data-id="{{ cat.id }}"
+                            data-name="{{ cat.name }}"
+                            data-slug="{{ cat.slug }}"
+                            data-description="{{ cat.description }}"
+                            data-order="{{ cat.order }}">{% trans "Edit" %}</button>
+                    <button type="button" class="btn-small btn-danger" data-delete-category data-id="{{ cat.id }}" data-name="{{ cat.name }}">{% trans "Delete" %}</button>
+                    {% else %}<span class="muted">—</span>{% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="muted">{% trans "No categories yet." %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if can_write %}
+<div class="dash-panel" style="margin-top: 32px;" id="categoryFormPanel">
+    <div class="dash-panel-head">
+        <h2 id="categoryFormTitle">{% trans "Add new category" %}</h2>
+    </div>
+    <form method="post" action="{% url 'dashboard:categories' %}" class="dash-form" id="categoryForm">
+        {% csrf_token %}
+        <input type="hidden" name="id" id="catId" value="">
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "Category name" %}</span>
+                <input type="text" name="name" id="catName" class="form-input" required>
+            </label>
+            <label>
+                <span>{% trans "Slug (URL-friendly)" %}</span>
+                <input type="text" name="slug" id="catSlug" class="form-input" placeholder="e.g. mawlid" required>
+            </label>
+            <label>
+                <span>{% trans "Description" %}</span>
+                <textarea name="description" id="catDescription" class="form-input" rows="3" placeholder="{% trans "Optional description" %}"></textarea>
+            </label>
+            <label>
+                <span>{% trans "Order" %}</span>
+                <input type="number" name="order" id="catOrder" class="form-input" min="0" value="0">
+                <small>{% trans "Lower numbers appear first on the homepage." %}</small>
+            </label>
+        </div>
+        <div class="dash-form-actions">
+            <button type="submit" class="btn-primary" id="categoryFormSubmit">{% trans "Create category" %}</button>
+            <button type="button" class="btn-outline" id="categoryFormCancel" hidden>{% trans "Cancel" %}</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const csrfToken = '{{ csrf_token }}';
+const DELETE_CATEGORY_URL = "{% url 'dashboard:delete_category' %}";
+const ADD_TITLE = "{% trans 'Add new category' %}";
+const EDIT_TITLE = "{% trans 'Edit category' %}";
+const CREATE_LABEL = "{% trans 'Create category' %}";
+const SAVE_LABEL = "{% trans 'Save category' %}";
+
+function resetCategoryForm() {
+    document.getElementById("categoryForm").reset();
+    document.getElementById("catId").value = "";
+    document.getElementById("catOrder").value = "0";
+    document.getElementById("categoryFormTitle").textContent = ADD_TITLE;
+    document.getElementById("categoryFormSubmit").textContent = CREATE_LABEL;
+    document.getElementById("categoryFormCancel").hidden = true;
+}
+
+document.querySelectorAll("[data-edit-category]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        document.getElementById("catId").value = btn.dataset.id;
+        document.getElementById("catName").value = btn.dataset.name || "";
+        document.getElementById("catSlug").value = btn.dataset.slug || "";
+        document.getElementById("catDescription").value = btn.dataset.description || "";
+        document.getElementById("catOrder").value = btn.dataset.order || "0";
+        document.getElementById("categoryFormTitle").textContent = EDIT_TITLE;
+        document.getElementById("categoryFormSubmit").textContent = SAVE_LABEL;
+        document.getElementById("categoryFormCancel").hidden = false;
+        document.getElementById("categoryFormPanel").scrollIntoView({behavior: "smooth"});
+    });
+});
+
+const cancelBtn = document.getElementById("categoryFormCancel");
+if (cancelBtn) cancelBtn.addEventListener("click", resetCategoryForm);
+
+document.querySelectorAll("[data-delete-category]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        const name = btn.dataset.name || "";
+        const ask = window.fazakkirConfirm
+            ? window.fazakkirConfirm({
+                title: "{% trans 'Delete this category?' %}",
+                message: "{% blocktrans %}This deletes the category. Videos are kept; they just lose this category.{% endblocktrans %}\n\n" + name,
+                confirmLabel: "{% trans 'Delete' %}",
+              })
+            : Promise.resolve(window.confirm("{% trans 'Delete this category?' %}"));
+        ask.then(function (ok) {
+            if (!ok) return;
+            fetch(DELETE_CATEGORY_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": csrfToken,
+                },
+                body: new URLSearchParams({id: btn.dataset.id}).toString(),
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.success) { location.reload(); }
+                    else { alert(data.error || "{% trans 'Failed.' %}"); }
+                })
+                .catch(function () { alert("{% trans 'Failed.' %}"); });
+        });
+    });
+});
+</script>
+{% endblock %}

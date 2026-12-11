@@ -20,12 +20,25 @@ set). Only administrators can upload videos; every visitor can browse and play t
   generatedurations`).
 - **SQLite** database for titles, views, likes and users — zero configuration, or a hosted **Cloudflare D1** / Postgres database when configured.
 - **Light / dark theme toggle**, remembered per browser.
-- **Four languages**: English, French, Arabic and Wolof, switchable from the navbar
+- **Six languages**: English, French, Arabic, Wolof, Spanish and Italian, switchable from the navbar
   (Django i18n). Arabic is right-to-left and the whole layout mirrors for it.
 - **Role-based access**: every account is either a *member*, *read-only staff*
   or *read & write staff*. Only read & write staff can upload or delete videos.
 - **Playlists**: any signed-in user (administrators included) can create private
   or public playlists and save videos to them.
+- **Categories** (as on fazakkirdmwm.com): Mawlid, UR, Eveil, Nafar Ndund,
+  Unicite de Dieu, Yawmoul Mourchid, Conferences and Extraits < 30 mns filter
+  the home page (`?category=<slug>` or `/category/<slug>/`). Administrators
+  create, edit and delete categories from **Dashboard → Categories** (or Django
+  admin) and assign them on the upload/edit forms; a video can carry several.
+- **Orators**: profile pages (`/orators/`) for the speakers behind the talks,
+  with biography, achievements and their videos. Administrators link videos to
+  an orator on the upload/edit forms or in Django admin.
+- **Ask DMWM** (`/ask/`): answers questions from the site's videos, subtitle
+  transcripts and library books, citing each source; with `OPENAI_API_KEY` (or
+  `PUTER_AUTH_TOKEN`) set the answer is generated from those sources, otherwise
+  the relevant passages are quoted directly. Visitors can rate an answer and
+  suggest a correction.
 - **Comments**: signed-in users can comment on videos; authors can delete their
   own comments and staff can moderate any comment.
 - **User management**: administrators can block/unblock a user, grant or revoke
@@ -140,8 +153,9 @@ python manage.py compiletranslations
 
 Run this again whenever you edit a file in `locale/*/LC_MESSAGES/*.po`.
 
-The site ships **four languages**: English, French, Arabic and Wolof. They live in
-`locale/fr`, `locale/ar` and `locale/wo` (English is the source language, so it
+The site ships **six languages**: English, French, Arabic, Wolof, Spanish and
+Italian. They live in `locale/fr`, `locale/ar`, `locale/wo`, `locale/es` and
+`locale/it` (English is the source language, so it
 has no catalogue). To add or change a language:
 
 1. Add it to `LANGUAGES` in `rammonte_usa/settings.py`.

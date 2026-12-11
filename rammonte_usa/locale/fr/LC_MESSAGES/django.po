@@ -1532,3 +1532,199 @@ msgid "Watch queue"
 msgstr ""
 
 
+
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Achievements"
+msgstr "Réalisations"
+
+msgid "Add new category"
+msgstr "Ajouter une catégorie"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "Answers are generated from the site's content and verified external sources. They may not be exhaustive, and the assistant is not a substitute for a qualified scholar. Always refer to the original videos and books."
+msgstr "Les réponses sont générées à partir du contenu du site et de sources externes vérifiées. Elles peuvent ne pas être exhaustives, et l'assistant ne remplace pas un savant qualifié. Reportez-vous toujours aux vidéos et livres originaux."
+
+msgid "Ask"
+msgstr "Demander"
+
+msgid "Ask DMWM"
+msgstr "Demander à DMWM"
+
+msgid "Ask DMWM about this orator"
+msgstr "Demander à DMWM au sujet de cet orateur"
+
+msgid "Ask a question."
+msgstr "Posez une question."
+
+msgid "Ask about Islam and the teachings of Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy and Serigne Cheikh Ahmad Tidiane Sy Capitaine. Answers are drawn from the videos, speeches and books published on this site, and from verified external sources such as Wikipedia."
+msgstr "Posez vos questions sur l'islam et les enseignements de Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy et Serigne Cheikh Ahmad Tidiane Sy Capitaine. Les réponses s'inspirent des vidéos, discours et livres publiés sur ce site, ainsi que de sources externes vérifiées comme Wikipédia."
+
+msgid "Ask anything about the orators' teachings, a video, a speech, or a book. Answers cite the passages and pages they rely on."
+msgstr "Posez toutes vos questions sur les enseignements des orateurs, une vidéo, un discours ou un livre. Les réponses citent les passages et les pages sur lesquels elles s'appuient."
+
+msgid "Audio plays today"
+msgstr "Écoutes audio aujourd'hui"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Categories"
+msgstr "Catégories"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Category name"
+msgstr "Nom de la catégorie"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Create category"
+msgstr "Créer la catégorie"
+
+msgid "Dark reading"
+msgstr "Lecture sombre"
+
+msgid "Delete this category?"
+msgstr "Supprimer cette catégorie ?"
+
+msgid "Edit category"
+msgstr "Modifier la catégorie"
+
+msgid "Fit"
+msgstr "Ajuster"
+
+msgid "Load more videos"
+msgstr "Charger plus de vidéos"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Lower numbers appear first on the homepage."
+msgstr "Les petits nombres apparaissent en premier sur la page d'accueil."
+
+msgid "Manage video categories for the Fazakkir-style organization."
+msgstr "Gérez les catégories de vidéos pour une organisation façon Fazakkir."
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No"
+msgstr "Non"
+
+msgid "No categories yet."
+msgstr "Aucune catégorie pour le moment."
+
+msgid "No orators yet."
+msgstr "Aucun orateur pour le moment."
+
+msgid "No videos by this orator yet."
+msgstr "Aucune vidéo de cet orateur pour le moment."
+
+msgid "Open PDF directly"
+msgstr "Ouvrir le PDF directement"
+
+msgid "Optional description"
+msgstr "Description facultative"
+
+msgid "Orators"
+msgstr "Orateurs"
+
+msgid "Orators will appear here once an administrator adds them."
+msgstr "Les orateurs apparaîtront ici dès qu'un administrateur les aura ajoutés."
+
+msgid "Order"
+msgstr "Ordre"
+
+msgid "Original only"
+msgstr "Original uniquement"
+
+msgid "Prev"
+msgstr "Précédent"
+
+msgid "Read on Wikipedia"
+msgstr "Lire sur Wikipédia"
+
+msgid "Save category"
+msgstr "Enregistrer la catégorie"
+
+msgid "Send feedback"
+msgstr "Envoyer l'avis"
+
+msgid "Side by side"
+msgstr "Côte à côte"
+
+msgid "Slug (URL-friendly)"
+msgstr "Slug (adapté à l'URL)"
+
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur s'est produite. Veuillez réessayer."
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "Start a conversation"
+msgstr "Commencer une conversation"
+
+msgid "Thank you for your feedback."
+msgstr "Merci pour votre avis."
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir."
+msgstr "Les voix derrière les enseignements et discours conservés sur Fazakkir."
+
+msgid "Thinking…"
+msgstr "Réflexion…"
+
+msgid "This deletes the category. Videos are kept; they just lose this category."
+msgstr "Cela supprime la catégorie. Les vidéos sont conservées ; elles perdent simplement cette catégorie."
+
+msgid "Tijaniyya · Senegal"
+msgstr "Tijaniyya · Sénégal"
+
+msgid "Translate on select"
+msgstr "Traduire à la sélection"
+
+msgid "Translate to"
+msgstr "Traduire en"
+
+msgid "Translated only"
+msgstr "Traduit uniquement"
+
+msgid "View mode"
+msgstr "Mode d'affichage"
+
+msgid "View profile"
+msgstr "Voir le profil"
+
+msgid "View videos"
+msgstr "Voir les vidéos"
+
+msgid "Views today"
+msgstr "Vues aujourd'hui"
+
+msgid "Was this helpful?"
+msgstr "Cela vous a-t-il aidé ?"
+
+msgid "What is the right answer? (optional)"
+msgstr "Quelle est la bonne réponse ? (facultatif)"
+
+msgid "What was missing or wrong?"
+msgstr "Qu'est-ce qui manquait ou était faux ?"
+
+msgid "Who is %(name)s? Tell me about his life, his teachings and his main achievements."
+msgstr "Qui est %(name)s ? Parlez-moi de sa vie, de ses enseignements et de ses principales réalisations."
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "views"
+msgstr "vues"

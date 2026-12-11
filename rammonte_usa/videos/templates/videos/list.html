@@ -12,8 +12,27 @@
     <h1>{% trans "Discover" %}</h1>
     <p>{% trans "Watch, listen and save your favourite videos." %}</p>
 </div>
+
+{% if categories %}
+<div class="category-filters glass bottom-micro">
+    <a href="{% url 'videos:list' %}" class="filter-btn{% if not category_slug %} active{% endif %}">{% trans "All" %}</a>
+    {% for cat in categories %}
+        <a href="?category={{ cat.slug }}" class="filter-btn{% if category_slug == cat.slug %} active{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% if videos %}
-<div class="video-grid">
+{% if videos|length > 12 %}
+<a href="javascript:void(0)" class="load-more-btn" id="loadMoreBtn">
+    {% trans "Load more videos" %}
+    <svg class="svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"></path>
+    </svg>
+</a>
+{% endif %}
+
+<div class="video-grid" id="videoGrid">
     {% for video in videos %}
         <div class="video-card-wrap">
             <a href="{% url 'videos:detail' video.id %}" class="video-card" data-preview-url="{{ video.playback_url }}">
@@ -54,10 +73,39 @@
         </div>
     {% endfor %}
 </div>
+
+{% if videos|length > 12 %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const videoCards = document.querySelectorAll('#videoGrid .video-card-wrap');
+    let shownCount = 12;
+
+    if (loadMoreBtn && videoCards.length > 12) {
+        // Initially hide videos beyond the first 12
+        for (let i = 12; i < videoCards.length; i++) {
+            videoCards[i].style.display = 'none';
+        }
+
+        loadMoreBtn.addEventListener('click', function() {
+            shownCount += 12;
+            if (shownCount >= videoCards.length) {
+                shownCount = videoCards.length;
+                loadMoreBtn.style.display = 'none';
+            }
+            for (let i = 0; i < videoCards.length; i++) {
+                videoCards[i].style.display = i < shownCount ? '' : 'none';
+            }
+        });
+    });
+});
+</script>
+{% endif %}
+
 {% else %}
 <div class="empty-state">
     <span class="empty-icon">
-        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="7" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="7"></line><line x1="17" y1="17" x2="22" y2="7"></line></svg>
     </span>
     <h2>{% trans "No Videos Yet" %}</h2>
     <p>{% trans "New videos will appear here once the administrator uploads them." %}</p>

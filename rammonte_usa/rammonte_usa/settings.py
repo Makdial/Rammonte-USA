@@ -110,6 +110,8 @@ INSTALLED_APPS = [
     'dashboard',
     'core',
     'library',
+    'orators',
+    'ask',
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -246,6 +248,8 @@ LANGUAGES = [
     ('fr', 'FranÃ§ais'),
     ('ar', 'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©'),
     ('wo', 'Wolof'),
+    ('es', 'Español'),
+    ('it', 'Italiano'),
 ]
 
 # Right-to-left languages. The base template flips <html dir="rtl"> and the
@@ -391,6 +395,9 @@ OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 # timestamps; gpt-4o-transcribe does not support timestamp_granularities.
 SUBTITLE_TRANSCRIBE_MODEL = os.environ.get("SUBTITLE_TRANSCRIBE_MODEL", "whisper-1")
 SUBTITLE_TRANSLATE_MODEL = os.environ.get("SUBTITLE_TRANSLATE_MODEL", "gpt-4o-mini")
+
+# Ask DMWM chat model (OpenAI). Empty falls back to the translate model above.
+ASK_MODEL = os.environ.get("ASK_MODEL", "")
 
 # --- Google provider --------------------------------------------------------
 # One API key enables both Cloud Speech-to-Text and Cloud Translation.

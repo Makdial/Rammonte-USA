@@ -1529,3 +1529,199 @@ msgid "Watch queue"
 msgstr ""
 
 
+
+
+msgid "About"
+msgstr "About"
+
+msgid "Achievements"
+msgstr "Achievements"
+
+msgid "Add new category"
+msgstr "Add new category"
+
+msgid "All"
+msgstr "Lépp"
+
+msgid "Answers are generated from the site's content and verified external sources. They may not be exhaustive, and the assistant is not a substitute for a qualified scholar. Always refer to the original videos and books."
+msgstr "Answers are generated from the site's content and verified external sources. They may not be exhaustive, and the assistant is not a substitute for a qualified scholar. Always refer to the original videos and books."
+
+msgid "Ask"
+msgstr "Laaj"
+
+msgid "Ask DMWM"
+msgstr "Ask DMWM"
+
+msgid "Ask DMWM about this orator"
+msgstr "Ask DMWM about this orator"
+
+msgid "Ask a question."
+msgstr "Laaj la."
+
+msgid "Ask about Islam and the teachings of Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy and Serigne Cheikh Ahmad Tidiane Sy Capitaine. Answers are drawn from the videos, speeches and books published on this site, and from verified external sources such as Wikipedia."
+msgstr "Ask about Islam and the teachings of Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy and Serigne Cheikh Ahmad Tidiane Sy Capitaine. Answers are drawn from the videos, speeches and books published on this site, and from verified external sources such as Wikipedia."
+
+msgid "Ask anything about the orators' teachings, a video, a speech, or a book. Answers cite the passages and pages they rely on."
+msgstr "Ask anything about the orators' teachings, a video, a speech, or a book. Answers cite the passages and pages they rely on."
+
+msgid "Audio plays today"
+msgstr "Audio plays today"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Back"
+msgstr "Ginnaaw"
+
+msgid "Categories"
+msgstr "Xeet yi"
+
+msgid "Category"
+msgstr "Xeet"
+
+msgid "Category name"
+msgstr "Category name"
+
+msgid "Close"
+msgstr "Tëj"
+
+msgid "Create category"
+msgstr "Create category"
+
+msgid "Dark reading"
+msgstr "Dark reading"
+
+msgid "Delete this category?"
+msgstr "Delete this category?"
+
+msgid "Edit category"
+msgstr "Edit category"
+
+msgid "Fit"
+msgstr "Fit"
+
+msgid "Load more videos"
+msgstr "Load more videos"
+
+msgid "Loading..."
+msgstr "Loading..."
+
+msgid "Lower numbers appear first on the homepage."
+msgstr "Lower numbers appear first on the homepage."
+
+msgid "Manage video categories for the Fazakkir-style organization."
+msgstr "Manage video categories for the Fazakkir-style organization."
+
+msgid "Next"
+msgstr "Next"
+
+msgid "No"
+msgstr "Dedeet"
+
+msgid "No categories yet."
+msgstr "No categories yet."
+
+msgid "No orators yet."
+msgstr "No orators yet."
+
+msgid "No videos by this orator yet."
+msgstr "No videos by this orator yet."
+
+msgid "Open PDF directly"
+msgstr "Open PDF directly"
+
+msgid "Optional description"
+msgstr "Optional description"
+
+msgid "Orators"
+msgstr "Orators"
+
+msgid "Orators will appear here once an administrator adds them."
+msgstr "Orators will appear here once an administrator adds them."
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Original only"
+msgstr "Original only"
+
+msgid "Prev"
+msgstr "Prev"
+
+msgid "Read on Wikipedia"
+msgstr "Read on Wikipedia"
+
+msgid "Save category"
+msgstr "Save category"
+
+msgid "Send feedback"
+msgstr "Send feedback"
+
+msgid "Side by side"
+msgstr "Side by side"
+
+msgid "Slug (URL-friendly)"
+msgstr "Slug (URL-friendly)"
+
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "Start a conversation"
+msgstr "Start a conversation"
+
+msgid "Thank you for your feedback."
+msgstr "Thank you for your feedback."
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir."
+msgstr "The voices behind the teachings and speeches preserved on Fazakkir."
+
+msgid "Thinking…"
+msgstr "Thinking…"
+
+msgid "This deletes the category. Videos are kept; they just lose this category."
+msgstr "This deletes the category. Videos are kept; they just lose this category."
+
+msgid "Tijaniyya · Senegal"
+msgstr "Tijaniyya · Senegal"
+
+msgid "Translate on select"
+msgstr "Translate on select"
+
+msgid "Translate to"
+msgstr "Translate to"
+
+msgid "Translated only"
+msgstr "Translated only"
+
+msgid "View mode"
+msgstr "View mode"
+
+msgid "View profile"
+msgstr "View profile"
+
+msgid "View videos"
+msgstr "View videos"
+
+msgid "Views today"
+msgstr "Views today"
+
+msgid "Was this helpful?"
+msgstr "Was this helpful?"
+
+msgid "What is the right answer? (optional)"
+msgstr "What is the right answer? (optional)"
+
+msgid "What was missing or wrong?"
+msgstr "What was missing or wrong?"
+
+msgid "Who is %(name)s? Tell me about his life, his teachings and his main achievements."
+msgstr "Who is %(name)s? Tell me about his life, his teachings and his main achievements."
+
+msgid "Yes"
+msgstr "Waaw"
+
+msgid "views"
+msgstr "views"

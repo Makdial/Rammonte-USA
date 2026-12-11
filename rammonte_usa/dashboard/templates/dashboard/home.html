@@ -34,6 +34,18 @@
         <span class="stat-value">{{ stats.objects }}</span>
         <span class="stat-label">{% trans "Stored files" %}</span>
     </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ stats.categories }}</span>
+        <span class="stat-label">{% trans "Categories" %}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ stats.total_views_today }}</span>
+        <span class="stat-label">{% trans "Views today" %}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ stats.total_audio_plays_today }}</span>
+        <span class="stat-label">{% trans "Audio plays today" %}</span>
+    </div>
 </div>
 
 <div class="storage-card state-{{ report.alert_state }}">

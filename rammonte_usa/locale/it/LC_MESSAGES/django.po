@@ -1,0 +1,1729 @@
+# Italian translations for the Fazakkir project.
+# Translated strings fall back to English where the msgstr is empty.
+# Run `python manage.py compiletranslations` after editing this file.
+# French translations for the Fazakkir project.
+# Run `python manage.py compiletranslations` after editing this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fazakkir 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 00:00+0000\n"
+"PO-Revision-Date: 2026-10-14 00:00+0000\n"
+"Last-Translator: Fazakkir\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Already have an account?"
+msgstr ""
+
+msgid "An MP3 audio file is generated automatically."
+msgstr ""
+
+msgid "Arabic"
+msgstr "Arabo"
+
+msgid "Are you sure you want to delete this video?"
+msgstr ""
+
+msgid "At least 8 characters, not entirely numeric."
+msgstr ""
+
+msgid "Choose a username"
+msgstr ""
+
+msgid "Choose a valid language."
+msgstr ""
+
+msgid "Click to select a thumbnail"
+msgstr ""
+
+msgid "Click to select a video file"
+msgstr ""
+
+msgid "Confirm Password"
+msgstr ""
+
+msgid "Confirm your password"
+msgstr ""
+
+msgid "Create Account"
+msgstr ""
+
+msgid "Create One"
+msgstr ""
+
+msgid "Create a password"
+msgstr ""
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Delete video"
+msgstr ""
+
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Don't have an account?"
+msgstr ""
+
+msgid "Download MP3"
+msgstr "Scarica MP3"
+
+msgid "Download video"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "English"
+msgstr "Inglese"
+
+msgid "Enter video description"
+msgstr ""
+
+msgid "Enter video title"
+msgstr ""
+
+msgid "Enter your email"
+msgstr ""
+
+msgid "Enter your password"
+msgstr ""
+
+msgid "Enter your username"
+msgstr ""
+
+msgid "Failed to delete."
+msgstr ""
+
+msgid "French"
+msgstr "Francese"
+
+msgid "Invalid vote"
+msgstr ""
+
+msgid "Join Fazakkir and start sharing"
+msgstr ""
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "Leave empty to auto-generate a thumbnail from your video"
+msgstr ""
+
+msgid "Listen (MP3)"
+msgstr ""
+
+msgid "Logout"
+msgstr "Esci"
+
+msgid "Lyrics"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "MP4, WebM, MOV or AVI. Max 3 GB."
+msgstr ""
+
+msgid "New videos will appear here once the administrator uploads them."
+msgstr ""
+
+msgid "No Videos Yet"
+msgstr "Nessun video ancora"
+
+msgid "No subtitles yet."
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Only .vtt, .srt or .txt files are supported."
+msgstr ""
+
+msgid "Only administrators can manage videos."
+msgstr ""
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Playback mode"
+msgstr ""
+
+msgid "Please choose a subtitle file."
+msgstr ""
+
+msgid "Please don't close this page"
+msgstr ""
+
+msgid "Remove this subtitle track?"
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+msgid "Sign In Again"
+msgstr ""
+
+msgid "Sign Up"
+msgstr ""
+
+msgid "Sign in to continue with Fazakkir"
+msgstr ""
+
+msgid "Signed Out"
+msgstr ""
+
+msgid "Subtitle removed"
+msgstr ""
+
+msgid "Subtitle saved"
+msgstr ""
+
+msgid "Subtitles"
+msgstr ""
+
+msgid "Caption language"
+msgstr ""
+
+msgid "Subtitle language"
+msgstr ""
+
+msgid "Subtitles & lyrics"
+msgstr ""
+
+msgid "The video file could not be loaded."
+msgstr ""
+
+msgid "This channel hasn't uploaded any videos yet."
+msgstr ""
+
+msgid "This video type is not allowed."
+msgstr ""
+
+msgid "Thumbnail (optional)"
+msgstr ""
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "Toggle light and dark mode"
+msgstr ""
+
+msgid "Upload"
+msgstr "Carica"
+
+msgid "Upload Video"
+msgstr ""
+
+msgid "Upload a .vtt, .srt or .txt file for each language. Viewers can turn them on or off."
+msgstr ""
+
+msgid "Upload complete!"
+msgstr ""
+
+msgid "Upload failed"
+msgstr ""
+
+msgid "Upload in progress"
+msgstr ""
+
+msgid "Upload subtitle"
+msgstr ""
+
+msgid "Uploading Video..."
+msgstr ""
+
+msgid "Username"
+msgstr "Nome utente"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video File"
+msgstr ""
+
+msgid "Video Unavailable"
+msgstr ""
+
+msgid "Video deleted"
+msgstr ""
+
+msgid "Video must be under 3 GB."
+msgstr ""
+
+msgid "Video storage is not configured yet. Add your Cloudflare R2 credentials to the .env file."
+msgstr ""
+
+msgid "Video uploaded successfully"
+msgstr ""
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Welcome Back"
+msgstr ""
+
+msgid "You have been signed out..."
+msgstr ""
+
+msgid "You must be signed in to vote."
+msgstr ""
+
+msgid "%(counter)s view"
+msgid_plural "%(counter)s views"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%(counter)s video"
+msgid_plural "%(counter)s videos"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%(counter)s account"
+msgid_plural "%(counter)s accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Access updated"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Add a comment…"
+msgstr ""
+
+msgid "Back to videos"
+msgstr ""
+
+msgid "Block"
+msgstr ""
+
+msgid "Blocked"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Comments"
+msgstr ""
+
+msgid "Could not create the playlist."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create your first playlist to organise videos."
+msgstr ""
+
+msgid "Delete playlist"
+msgstr ""
+
+msgid "Delete this comment?"
+msgstr ""
+
+msgid "Delete this playlist?"
+msgstr ""
+
+msgid "Failed."
+msgstr ""
+
+msgid "Give your playlist a name."
+msgstr ""
+
+msgid "Invalid access level."
+msgstr ""
+
+msgid "Manage users"
+msgstr ""
+
+msgid "Member"
+msgstr ""
+
+msgid "My Playlists"
+msgstr ""
+
+msgid "New playlist name"
+msgstr ""
+
+msgid "No comments yet. Be the first!"
+msgstr ""
+
+msgid "No playlists yet"
+msgstr ""
+
+msgid "No playlists yet."
+msgstr ""
+
+msgid "Only a superuser can manage another superuser."
+msgstr ""
+
+msgid "Only administrators can view this page."
+msgstr ""
+
+msgid "Playlist deleted"
+msgstr ""
+
+msgid "Playlist not found."
+msgstr ""
+
+msgid "Playlist unavailable"
+msgstr ""
+
+msgid "Playlist updated"
+msgstr ""
+
+msgid "Playlists"
+msgstr "Playlist"
+
+msgid "Private"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Profiles"
+msgstr ""
+
+msgid "Public"
+msgstr ""
+
+msgid "Public playlists can be viewed by anyone."
+msgstr ""
+
+msgid "Read & write"
+msgstr ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Read-only staff can view this page; read & write staff can also upload, moderate and manage users."
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Removed from playlist"
+msgstr ""
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Save to playlist"
+msgstr ""
+
+msgid "Sign in"
+msgstr "Accedi"
+
+msgid "Status"
+msgstr ""
+
+msgid "Superuser"
+msgstr ""
+
+msgid "This also deletes their videos and comments."
+msgstr ""
+
+msgid "This playlist does not exist or is private."
+msgstr ""
+
+msgid "This playlist is empty"
+msgstr ""
+
+msgid "Unblock"
+msgstr ""
+
+msgid "Use the “Save” button on any video to add it here."
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "User blocked"
+msgstr ""
+
+msgid "User deleted"
+msgstr ""
+
+msgid "User unblocked"
+msgstr ""
+
+msgid "Users"
+msgstr "Utenti"
+
+msgid "Write something first."
+msgstr ""
+
+msgid "You"
+msgstr ""
+
+msgid "You cannot change your own account here."
+msgstr ""
+
+msgid "You cannot delete this comment."
+msgstr ""
+
+msgid "You must be signed in."
+msgstr ""
+
+msgid "You must be signed in to comment."
+msgstr ""
+
+msgid "to add a comment."
+msgstr ""
+
+# Dashboard (storage & management)
+msgid "Dashboard"
+msgstr "Pannello"
+
+msgid "Dashboard sections"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Control the videos, the users, the comments and the storage in one place."
+msgstr ""
+
+msgid "Stored files"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+msgid "Nearly full"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Measured"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Cloudflare R2 is not configured, so the media usage cannot be measured. Add the R2 credentials to your .env file."
+msgstr ""
+
+msgid "Media storage (Cloudflare R2)"
+msgstr ""
+
+msgid "Database (SQLite)"
+msgstr ""
+
+msgid "%(free)s free"
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "An email is sent to %(email)s once the storage passes the alert threshold."
+msgstr ""
+
+msgid "The alert triggers at %(threshold)s percent or more, and again when the storage is completely full."
+msgstr ""
+
+msgid "Media quota (GB)"
+msgstr ""
+
+msgid "Database quota (GB)"
+msgstr ""
+
+msgid "Alert threshold (%)"
+msgstr ""
+
+msgid "Notification email"
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Send test email"
+msgstr ""
+
+msgid "Largest videos"
+msgstr ""
+
+msgid "Manage all"
+msgstr ""
+
+msgid "Uploader"
+msgstr ""
+
+msgid "No videos yet."
+msgstr ""
+
+msgid "Reclaimable space"
+msgstr ""
+
+msgid "Files left behind by interrupted uploads:"
+msgstr ""
+
+msgid "Deleting them frees space without touching any video."
+msgstr ""
+
+msgid "Free this space"
+msgstr ""
+
+msgid "Deleting a video removes it from the database and from Cloudflare R2."
+msgstr ""
+
+msgid "Read-only staff can view the dashboard; read & write staff can also delete videos and free space."
+msgstr ""
+
+msgid "This cannot be undone."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Sent."
+msgstr ""
+
+msgid "Delete the files that no video uses?"
+msgstr ""
+
+msgid "Space freed:"
+msgstr ""
+
+msgid "Manage videos"
+msgstr ""
+
+msgid "Manage comments"
+msgstr ""
+
+msgid "Search by title or uploader"
+msgstr ""
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Clear"
+msgstr "Cancella"
+
+msgid "Added"
+msgstr ""
+
+msgid "No videos found"
+msgstr ""
+
+msgid "Nothing matches your search."
+msgstr ""
+
+msgid "Search by author or text"
+msgstr ""
+
+msgid "Author"
+msgstr ""
+
+msgid "Posted"
+msgstr ""
+
+msgid "No comments found"
+msgstr ""
+
+msgid "Storage settings saved."
+msgstr ""
+
+msgid "Test email sent to %(email)s."
+msgstr ""
+
+msgid "Could not send the email."
+msgstr ""
+
+msgid "Storage monitor"
+msgstr ""
+
+msgid "Media quota (bytes)"
+msgstr ""
+
+msgid "How much room the Cloudflare R2 bucket has."
+msgstr ""
+
+msgid "Database quota (bytes)"
+msgstr ""
+
+msgid "Soft limit for the SQLite database file."
+msgstr ""
+
+msgid "Send an email once this percentage of the space is used."
+msgstr ""
+
+msgid "%(counter)s comment"
+msgid_plural "%(counter)s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Offline listening"
+msgstr ""
+
+msgid "Audio you saved plays here even without an internet connection."
+msgstr ""
+
+msgid "You have not saved any audio yet."
+msgstr ""
+
+msgid "Tip: open a video and press “Save offline” to keep its MP3 on this device."
+msgstr ""
+
+msgid "Save offline"
+msgstr ""
+
+msgid "Saved offline"
+msgstr ""
+
+msgid "Remove download"
+msgstr ""
+
+msgid "Could not update the offline copy. Check your connection."
+msgstr ""
+
+msgid "Watch and listen to videos, online or offline."
+msgstr ""
+
+msgid "Preparing the audio (MP3) for this video…"
+msgstr ""
+
+msgid "The audio could not be generated."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "This video has no audio track."
+msgstr ""
+
+msgid "Not generated"
+msgstr ""
+
+msgid "Generating"
+msgstr ""
+
+msgid "Ready"
+msgstr ""
+
+msgid "No audio track"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "MP3"
+msgstr ""
+
+msgid "Every video has an MP3"
+msgstr ""
+
+msgid "%(counter)s video needs an MP3"
+msgid_plural "%(counter)s videos need an MP3"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%(counter)s video has no audio track"
+msgid_plural "%(counter)s videos have no audio track"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Generate missing MP3s"
+msgstr ""
+
+msgid "Generating MP3s…"
+msgstr ""
+
+msgid "Starting…"
+msgstr ""
+
+msgid "Generating missing MP3s in the background."
+msgstr ""
+
+msgid "An MP3 generation run is already in progress."
+msgstr ""
+
+msgid "Automatic subtitles"
+msgstr ""
+
+msgid "Not configured"
+msgstr ""
+
+msgid "Transcribe the audio and translate it automatically, without uploading a file."
+msgstr ""
+
+msgid "Generate subtitles"
+msgstr ""
+
+msgid "Generate captions"
+msgstr ""
+
+msgid "No captions for this video yet."
+msgstr ""
+
+msgid "Regenerate subtitles"
+msgstr ""
+
+msgid "Transcribing and translating…"
+msgstr ""
+
+msgid "Generating subtitles in the background."
+msgstr ""
+
+msgid "A subtitle run is already in progress for this video."
+msgstr ""
+
+msgid "Automatic subtitles are not configured. Set %(key)s in the .env file to enable them."
+msgstr ""
+
+msgid "This video has no audio track yet. Generate its MP3 first, then create the subtitles."
+msgstr ""
+
+msgid "Audio File (MP3)"
+msgstr ""
+
+msgid "Back 10 seconds"
+msgstr ""
+
+msgid "Back to sign in"
+msgstr ""
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Check Your Email"
+msgstr ""
+
+msgid "Check your email"
+msgstr ""
+
+msgid "Choose a New Password"
+msgstr ""
+
+msgid "Choose a new password"
+msgstr ""
+
+msgid "Click to select an MP3 file"
+msgstr ""
+
+msgid "Confirm new password"
+msgstr ""
+
+msgid "Copy this link:"
+msgstr ""
+
+msgid "Current thumbnail"
+msgstr ""
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Edit Video"
+msgstr ""
+
+msgid "Enter your email address"
+msgstr ""
+
+msgid "Enter your email address and we will send you a link to choose a new one."
+msgstr ""
+
+msgid "Fazakkir"
+msgstr ""
+
+msgid "Forgot your password?"
+msgstr ""
+
+msgid "Forward 10 seconds"
+msgstr ""
+
+msgid "Fullscreen"
+msgstr ""
+
+msgid "If you did not ask for this, you can ignore this message and nothing will change."
+msgstr ""
+
+msgid "Link copied"
+msgstr ""
+
+msgid "MP3 link"
+msgstr ""
+
+msgid "MP3 link copied"
+msgstr ""
+
+msgid "MP3 only. This becomes the track friends can stream and download."
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "New password"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Nothing matched. Try a different word, or a year such as 2000."
+msgstr ""
+
+msgid "Not the one you wanted? The rest may be on YouTube."
+msgstr ""
+
+msgid "Still looking? This video may be on YouTube."
+msgstr ""
+
+msgid "Search YouTube for %(query)s"
+msgstr ""
+
+msgid "Opens YouTube in a new tab."
+msgstr ""
+
+msgid "Open the link below to choose a new one:"
+msgstr ""
+
+msgid "Password Changed"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Picture in picture"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Playback speed"
+msgstr ""
+
+msgid "Request a new link"
+msgstr ""
+
+msgid "Reset Password"
+msgstr ""
+
+msgid "Save New Password"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Search by title, name or year"
+msgstr ""
+
+msgid "Search videos"
+msgstr ""
+
+msgid "Seek"
+msgstr ""
+
+msgid "Send Reset Link"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Share this video"
+msgstr ""
+
+msgid "Show or hide the player controls"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "The address does not match any account. Check it and try again, or ask an administrator to add an email address to your profile."
+msgstr ""
+
+msgid "This reset link is invalid, most likely because it has already been used or has expired. Please request a new one."
+msgstr ""
+
+msgid "Type a few words from a title, the uploader's name, or a year such as 2000."
+msgstr ""
+
+msgid "Video link"
+msgstr ""
+
+msgid "Views"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "You can now sign in with your new password."
+msgstr ""
+
+msgid "Your password has been changed"
+msgstr ""
+
+msgid "for"
+msgstr ""
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s result"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Delete permanently"
+msgstr ""
+
+msgid "Delete this video?"
+msgstr ""
+
+msgid "Delete unused files"
+msgstr ""
+
+msgid "Every object in Cloudflare R2 that no video references is deleted permanently. Videos, their MP3s and their thumbnails are kept, and offline copies on visitors' devices are not affected."
+msgstr ""
+
+msgid "The comment will be removed and cannot be recovered."
+msgstr ""
+
+msgid "The playlist is removed. The videos in it are not deleted."
+msgstr ""
+
+msgid "The subtitles and lyrics for this language will be deleted."
+msgstr ""
+
+msgid "This permanently removes the recording, its MP3 and its thumbnail from Cloudflare storage. This cannot be undone."
+msgstr ""
+
+msgid "This permanently removes the recording, its MP3 and its thumbnail from Cloudflare storage. Visitors who saved it offline keep their local copy until they remove it."
+msgstr ""
+
+msgid "Remove this download?"
+msgstr ""
+
+msgid "The saved audio will be deleted from this device. You can download it again later."
+msgstr ""
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "Reset your Fazakkir password"
+msgstr ""
+
+msgid "Someone asked to reset the password for your Fazakkir account."
+msgstr ""
+
+msgid "If an account exists for %(email)s, a message with a reset link is on its way. The link expires shortly, so use it soon."
+msgstr ""
+
+msgid "Search results for %(query)s"
+msgstr ""
+
+msgid "Up next"
+msgstr ""
+
+msgid "Exit fullscreen"
+msgstr ""
+
+msgid "Upload Audio"
+msgstr ""
+
+msgid "Uploading Audio..."
+msgstr ""
+
+msgid "Audio"
+msgstr ""
+
+msgid "Drag a row, or use the arrows, then save."
+msgstr ""
+
+msgid "Drag the rows to choose what visitors see first on the home page."
+msgstr ""
+
+msgid "Home order"
+msgstr ""
+
+msgid "Home page order"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Nothing to arrange yet"
+msgstr ""
+
+msgid "Order saved."
+msgstr ""
+
+msgid "Playlist cover"
+msgstr ""
+
+msgid "Remove this video?"
+msgstr ""
+
+msgid "Remove “%(title)s” from this playlist?"
+msgstr ""
+
+msgid "Save order"
+msgstr ""
+
+msgid "Upload a video or an audio file and it will appear here."
+msgstr ""
+
+msgid "this video"
+msgstr ""
+
+msgid "Cover photo"
+msgstr ""
+
+msgid "Captions are made with the speech-to-text service."
+msgstr ""
+
+msgid "Generate subtitles for all"
+msgstr ""
+
+msgid "Generating subtitles…"
+msgstr ""
+
+msgid "A subtitle run is already in progress."
+msgstr ""
+
+msgid "An audio upload has no picture of its own, so choose one to show on the card"
+msgstr ""
+
+msgid "That picture could not be prepared. Please choose a smaller image."
+msgstr ""
+
+msgid "This file is too large for the server. Please choose a smaller file."
+msgstr ""
+
+msgid "The upload was refused by the server. Please try again."
+msgstr ""
+
+msgid "That thumbnail is not a picture. Please choose an image."
+msgstr ""
+
+msgid "That picture is too large. Please choose a smaller one."
+msgstr ""
+
+msgid "That picture could not be read. Please choose another one."
+msgstr ""
+
+msgid "That file is not a picture the site can show. Please choose a JPEG or PNG image."
+msgstr ""
+
+msgid "The file was saved, but its picture could not be stored."
+msgstr ""
+
+msgid "MP3, WAV, M4A, OGG or AAC. Anything else is converted to MP3."
+msgstr ""
+
+msgid "That file has no sound in it. Please choose an audio file."
+msgstr ""
+
+msgid "That file could not be read as audio. Please choose an MP3, WAV or M4A file."
+msgstr ""
+
+msgid "That file could not be converted to MP3. Please choose another file."
+msgstr ""
+
+msgid "Captions"
+msgstr ""
+
+msgid "Working"
+msgstr ""
+
+msgid "lyrics"
+msgstr ""
+
+msgid "Active users"
+msgstr ""
+
+msgid "Audio plays"
+msgstr ""
+
+msgid "Daily usage"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Guests"
+msgstr ""
+
+msgid "How many users (guests and registered) use the app each day, and which recordings they play."
+msgstr ""
+
+msgid "Last 14 days"
+msgstr ""
+
+msgid "No audio plays recorded for this day."
+msgstr ""
+
+msgid "No views recorded for this day."
+msgstr ""
+
+msgid "Plays"
+msgstr ""
+
+msgid "Registered"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Top played audio"
+msgstr ""
+
+msgid "Top viewed videos"
+msgstr ""
+
+msgid "Usage"
+msgstr ""
+
+msgid "Video views"
+msgstr ""
+
+msgid "No shorts yet."
+msgstr ""
+
+msgid "Short vertical videos."
+msgstr ""
+
+msgid "Shorts"
+msgstr "Shorts"
+
+msgid "Storage is not configured."
+msgstr ""
+
+msgid "Upload short"
+msgstr ""
+
+msgid "Access level"
+msgstr ""
+
+msgid "Add administrator"
+msgstr ""
+
+msgid "Add book"
+msgstr ""
+
+msgid "Add the first book"
+msgstr ""
+
+msgid "Author A–Z"
+msgstr ""
+
+msgid "Back to details"
+msgstr ""
+
+msgid "Back to library"
+msgstr ""
+
+msgid "Book file"
+msgstr ""
+
+msgid "Books and documents to read and download."
+msgstr ""
+
+msgid "Books will appear here once an administrator adds them."
+msgstr ""
+
+msgid "Choose a PDF, EPUB or text file"
+msgstr ""
+
+msgid "Choose a cover image"
+msgstr ""
+
+msgid "Choose a new cover image"
+msgstr ""
+
+msgid "Choose a new file to replace the current one"
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Clipboard"
+msgstr ""
+
+msgid "Clipboard access denied. Paste the text manually."
+msgstr ""
+
+msgid "Clipboard not supported. Paste the text manually."
+msgstr ""
+
+msgid "Confirm password"
+msgstr ""
+
+msgid "Cover image (optional)"
+msgstr ""
+
+msgid "Create account"
+msgstr ""
+
+msgid "Current file"
+msgstr ""
+
+msgid "Decrease font size"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Discover"
+msgstr "Scopri"
+
+msgid "Download"
+msgstr ""
+
+msgid "Edit book"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Highlight or paste a sentence/paragraph to translate."
+msgstr ""
+
+msgid "Highlight text above (or in the document) to translate it."
+msgstr ""
+
+msgid "Increase font size"
+msgstr ""
+
+msgid "Join Rammonte USA and start sharing"
+msgstr ""
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgid "Newest"
+msgstr ""
+
+msgid "No books match your search"
+msgstr ""
+
+msgid "No books yet"
+msgstr ""
+
+msgid "No file available."
+msgstr ""
+
+msgid "Oldest"
+msgstr ""
+
+msgid "Paste or highlight text..."
+msgstr ""
+
+msgid "Public books are visible to everyone."
+msgstr ""
+
+msgid "Rammonte USA"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Remove this book?"
+msgstr ""
+
+msgid "Remove “%(title)sâ€ from this playlist?"
+msgstr ""
+
+msgid "Replace book file (optional)"
+msgstr ""
+
+msgid "Replace cover image (optional)"
+msgstr ""
+
+msgid "Reset your Rammonte USA password"
+msgstr ""
+
+msgid "Search library"
+msgstr ""
+
+msgid "Search title, author or description…"
+msgstr ""
+
+msgid "Sign in to continue with Rammonte USA"
+msgstr ""
+
+msgid "Someone asked to reset the password for your Rammonte USA account."
+msgstr ""
+
+msgid "Sort"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "This removes the book and its file from the library."
+msgstr ""
+
+msgid "Tip: open a video and press “Save offlineâ€ to keep its MP3 on this device."
+msgstr ""
+
+msgid "Title A–Z"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "Toggle extracted text"
+msgstr ""
+
+msgid "Toggle translation panel"
+msgstr ""
+
+msgid "Translate"
+msgstr ""
+
+msgid "Translating…"
+msgstr ""
+
+msgid "Translation"
+msgstr ""
+
+msgid "Try a different keyword or clear the search."
+msgstr ""
+
+msgid "Upload a book or document to the library."
+msgstr ""
+
+msgid "Use the “Saveâ€ button on any video to add it here."
+msgstr ""
+
+msgid "Visibility"
+msgstr ""
+
+msgid "Watch, listen and save your favourite videos."
+msgstr "Guarda, ascolta e salva i tuoi video preferiti."
+
+msgid "Open the book full screen"
+msgstr ""
+
+msgid "Open widely"
+msgstr ""
+
+msgid "Reduce"
+msgstr ""
+
+msgid "Reduce to normal size"
+msgstr ""
+
+msgid "optional"
+msgstr ""
+
+msgid "YouTube link"
+msgstr ""
+
+msgid "Zoom link"
+msgstr ""
+
+msgid "A YouTube link for this video."
+msgstr ""
+
+msgid "A Zoom meeting link connected to this video."
+msgstr ""
+
+msgid "Watch on YouTube"
+msgstr ""
+
+msgid "Join Zoom meeting"
+msgstr ""
+
+msgid "Optional. A YouTube link for this video."
+msgstr ""
+
+msgid "Optional. A Zoom meeting link connected to this video."
+msgstr ""
+
+msgid "Admin Sign In"
+msgstr ""
+
+msgid "Admin Sign in"
+msgstr "Accesso amministratore"
+
+msgid "Can't scroll the document on your phone?"
+msgstr ""
+
+msgid "Close translation panel"
+msgstr ""
+
+msgid "Document"
+msgstr ""
+
+msgid "History"
+msgstr "Cronologia"
+
+msgid "Like a video and it will show up here."
+msgstr ""
+
+msgid "Liked"
+msgstr "Piaciuti"
+
+msgid "Liked videos"
+msgstr ""
+
+msgid "No liked videos yet"
+msgstr ""
+
+msgid "Open document"
+msgstr ""
+
+msgid "Open in a new tab"
+msgstr ""
+
+msgid "Queue"
+msgstr "Coda"
+
+msgid "Read the extracted text"
+msgstr ""
+
+msgid "Reader controls"
+msgstr ""
+
+msgid "Show the original document"
+msgstr ""
+
+msgid "Tap to select text to translate"
+msgstr ""
+
+msgid "Text available"
+msgstr ""
+
+msgid "Trending"
+msgstr "Di tendenza"
+
+msgid "Videos you added play one after another. Open a video and it plays the next queued item when it ends."
+msgstr ""
+
+msgid "Videos you saved to watch later."
+msgstr ""
+
+msgid "Videos you watched on this device."
+msgstr ""
+
+msgid "Watch history"
+msgstr ""
+
+msgid "Watch later"
+msgstr "Guarda per dopo"
+
+msgid "Watch queue"
+msgstr ""
+
+
+msgid "About"
+msgstr "Chi è"
+
+msgid "Achievements"
+msgstr "Risultati"
+
+msgid "Add new category"
+msgstr "Aggiungi categoria"
+
+msgid "All"
+msgstr "Tutti"
+
+msgid "Answers are generated from the site's content and verified external sources. They may not be exhaustive, and the assistant is not a substitute for a qualified scholar. Always refer to the original videos and books."
+msgstr "Le risposte sono generate dai contenuti del sito e da fonti esterne verificate. Potrebbero non essere esaustive e l'assistente non sostituisce uno studioso qualificato. Fai sempre riferimento ai video e ai libri originali."
+
+msgid "Ask"
+msgstr "Chiedi"
+
+msgid "Ask DMWM"
+msgstr "Chiedi a DMWM"
+
+msgid "Ask DMWM about this orator"
+msgstr "Chiedi a DMWM su questo oratore"
+
+msgid "Ask a question."
+msgstr "Fai una domanda."
+
+msgid "Ask about Islam and the teachings of Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy and Serigne Cheikh Ahmad Tidiane Sy Capitaine. Answers are drawn from the videos, speeches and books published on this site, and from verified external sources such as Wikipedia."
+msgstr "Chiedi informazioni sull'Islam e sugli insegnamenti di Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy e Serigne Cheikh Ahmad Tidiane Sy Capitaine. Le risposte sono tratte dai video, discorsi e libri pubblicati su questo sito e da fonti esterne verificate come Wikipedia."
+
+msgid "Ask anything about the orators' teachings, a video, a speech, or a book. Answers cite the passages and pages they rely on."
+msgstr "Chiedi qualsiasi cosa sugli insegnamenti degli oratori, un video, un discorso o un libro. Le risposte citano i passi e le pagine su cui si basano."
+
+msgid "Audio plays today"
+msgstr "Ascolti audio oggi"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Categories"
+msgstr "Categorie"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Category name"
+msgstr "Nome della categoria"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Create category"
+msgstr "Crea categoria"
+
+msgid "Dark reading"
+msgstr "Lettura scura"
+
+msgid "Delete this category?"
+msgstr "Eliminare questa categoria?"
+
+msgid "Edit category"
+msgstr "Modifica categoria"
+
+msgid "Fit"
+msgstr "Adatta"
+
+msgid "Load more videos"
+msgstr "Carica altri video"
+
+msgid "Loading..."
+msgstr "Caricamento..."
+
+msgid "Lower numbers appear first on the homepage."
+msgstr "I numeri più bassi compaiono per primi nella home page."
+
+msgid "Manage video categories for the Fazakkir-style organization."
+msgstr "Gestisci le categorie video per un'organizzazione in stile Fazakkir."
+
+msgid "Next"
+msgstr "Avanti"
+
+msgid "No"
+msgstr "No"
+
+msgid "No categories yet."
+msgstr "Nessuna categoria ancora."
+
+msgid "No orators yet."
+msgstr "Nessun oratore ancora."
+
+msgid "No videos by this orator yet."
+msgstr "Nessun video di questo oratore ancora."
+
+msgid "Open PDF directly"
+msgstr "Apri il PDF direttamente"
+
+msgid "Optional description"
+msgstr "Descrizione facoltativa"
+
+msgid "Orators"
+msgstr "Oratori"
+
+msgid "Orators will appear here once an administrator adds them."
+msgstr "Gli oratori appariranno qui quando un amministratore li aggiungerà."
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Original only"
+msgstr "Solo originale"
+
+msgid "Prev"
+msgstr "Precedente"
+
+msgid "Read on Wikipedia"
+msgstr "Leggi su Wikipedia"
+
+msgid "Save category"
+msgstr "Salva categoria"
+
+msgid "Send feedback"
+msgstr "Invia feedback"
+
+msgid "Side by side"
+msgstr "Affiancati"
+
+msgid "Slug (URL-friendly)"
+msgstr "Slug (adatto agli URL)"
+
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
+
+msgid "Sources"
+msgstr "Fonti"
+
+msgid "Start a conversation"
+msgstr "Inizia una conversazione"
+
+msgid "Thank you for your feedback."
+msgstr "Grazie per il tuo feedback."
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir."
+msgstr "Le voci dietro gli insegnamenti e i discorsi conservati su Fazakkir."
+
+msgid "Thinking…"
+msgstr "Sto pensando…"
+
+msgid "This deletes the category. Videos are kept; they just lose this category."
+msgstr "Questo elimina la categoria. I video vengono conservati; perdono solo questa categoria."
+
+msgid "Tijaniyya · Senegal"
+msgstr "Tijaniyya · Senegal"
+
+msgid "Translate on select"
+msgstr "Traduci alla selezione"
+
+msgid "Translate to"
+msgstr "Traduci in"
+
+msgid "Translated only"
+msgstr "Solo tradotto"
+
+msgid "View mode"
+msgstr "Modalità di visualizzazione"
+
+msgid "View profile"
+msgstr "Vedi profilo"
+
+msgid "View videos"
+msgstr "Vedi video"
+
+msgid "Views today"
+msgstr "Visualizzazioni oggi"
+
+msgid "Was this helpful?"
+msgstr "È stato utile?"
+
+msgid "What is the right answer? (optional)"
+msgstr "Qual è la risposta giusta? (facoltativo)"
+
+msgid "What was missing or wrong?"
+msgstr "Cosa mancava o era sbagliato?"
+
+msgid "Who is %(name)s? Tell me about his life, his teachings and his main achievements."
+msgstr "Chi è %(name)s? Parlami della sua vita, dei suoi insegnamenti e delle sue principali realizzazioni."
+
+msgid "Yes"
+msgstr "Sì"
+
+msgid "views"
+msgstr "visualizzazioni"

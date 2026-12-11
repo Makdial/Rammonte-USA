@@ -648,6 +648,47 @@
     margin-top: 24px;
 }
 
+/* Category filter buttons */
+.category-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-normal);
+    white-space: nowrap;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: var(--accent-red);
+    color: white;
+    border-color: var(--accent-red);
+}
+
+/* Category / orator chips on the watch page */
+.video-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 4px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsive (tablet and phones)                                     */
 /* ------------------------------------------------------------------ */

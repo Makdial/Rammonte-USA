@@ -1,0 +1,221 @@
+# Orator model, seeded with the three orators published on
+# https://fazakkirdmwm.com/orators/ (names, bios and portraits match that site).
+#
+# Existing videos are linked to an orator when the talk's title/description
+# names them, so the profiles are not empty on a library that predates this
+# app. Administrators can correct any link later from the upload/edit forms
+# or the Django admin.
+from django.db import migrations, models
+
+
+ORATORS = [
+    {
+        "name": "Serigne Cheikh Ahmad Tidiane Sy Al Maktoum",
+        "slug": "sy-al-maktoum",
+        "order": 1,
+        "tagline": "Grand-père de tous les Moustarchidina et Moustarchidaty",
+        "summary": (
+            "Grand-père de tous les Moustarchidina et Moustarchidaty, intellectuel "
+            "surnommé le « marabout intellectuel », fils de Serigne Babacar Sy et "
+            "petit-fils d'El Hadji Malick Sy, fondateur de Tivaouane."
+        ),
+        "biography": (
+            "Né le 29 décembre 1925 à Saint-Louis du Sénégal, Serigne Cheikh Ahmed "
+            "Tidiane Sy Al Maktoum est le fils de Serigne Babacar Sy et de Sokhna "
+            "Astou Kane, et le petit-fils d'El Hadji Malick Sy, qui fit de "
+            "Tivaouane le cœur de la Tijaniyya au Sénégal. Il porte le nom du "
+            "fondateur de la voie Tidiane, Sidi Ahmed Tidiane.\n\n"
+            "Homme de savoir et d'action, il a été surnommé le « marabout "
+            "intellectuel du Sénégal ». Au début des années 1960, il a servi son "
+            "pays comme ambassadeur du Sénégal en Égypte, tout en poursuivant son "
+            "engagement de prédicateur, d'enseignant et d'homme d'affaires.\n\n"
+            "Grand-père de tous les Moustarchidina et Moustarchidaty, il œuvre à "
+            "l'unité des disciples et au rayonnement spirituel de la voie, prônant "
+            "la fidélité aux enseignements du Prophète ﷺ et l'éducation des jeunes.\n\n"
+            "Il s'éteint le 15 mars 2017 et transmet le flambeau à Serigne Abdoul "
+            "Aziz Sy Al Amine. Son héritage spirituel et intellectuel continue de "
+            "nourrir les disciples tidianes au Sénégal et dans le monde."
+        ),
+        "achievements": (
+            "Grand-père de tous les Moustarchidina et Moustarchidaty\n"
+            "Ambassadeur du Sénégal en Égypte au début des années 1960\n"
+            "Cofondateur du Parti de la Solidarité Sénégalaise (PSS)\n"
+            "Surnommé le « marabout intellectuel du Sénégal »\n"
+            "Apôtre de l'unité de la confrérie et du rayonnement de la Tijaniyya\n"
+            "Héritage transmis en 2017 à Serigne Abdoul Aziz Sy Al Amine"
+        ),
+        "wikipedia_url": "https://fr.wikipedia.org/wiki/Cheikh_Ahmed_Tidiane_Sy",
+        "image": "img/orators/sy-al-maktoum.jpg",
+    },
+    {
+        "name": "Serigne Moustapha Sy",
+        "slug": "moustapha-sy",
+        "order": 2,
+        "tagline": "Responsable moral du DMWM, orateur du Gamou de Tivaouane",
+        "summary": (
+            "Fils de Serigne Cheikh Ahmed Tidiane Sy Al Maktoum, responsable moral "
+            "du Dahiratoul Moustarchidina Wal Moustarchidaty (DMWM), fondateur du "
+            "PUR et voix charismatique de la Tijaniyya."
+        ),
+        "biography": (
+            "Né le 10 juin 1952 à Tivaouane, Serigne Moustapha Sy, dit Al-Mourchid, "
+            "est le fils de Serigne Cheikh Ahmed Tidiane Sy Al Maktoum et de Sokhna "
+            "Safiétou Deme. Il a appris le Coran dès l'enfance dans le cercle "
+            "familial de Tivaouane, capitale spirituelle de la Tijaniyya.\n\n"
+            "Responsable moral du Dahiratoul Moustarchidina Wal Moustarchidaty "
+            "(DMWM), il prêche l'amour du Prophète ﷺ, la fidélité à la voie tidiane "
+            "et l'éducation morale des jeunes. Son discours « Ya Rassoulilah », "
+            "prononcé lors du Gamou de Tivaouane, est devenu un moment marquant "
+            "attendu par des milliers de disciples.\n\n"
+            "Figure spirituelle autant que politique, il a fondé le Parti de "
+            "l'Unité et du Rassemblement (PUR) et marqué la vie publique sénégalaise "
+            "par son éloquence et son franc-parler."
+        ),
+        "achievements": (
+            "Responsable moral du Dahiratoul Moustarchidina Wal Moustarchidaty (DMWM)\n"
+            "Fondateur du Parti de l'Unité et du Rassemblement (PUR)\n"
+            "Orateur du Gamou de Tivaouane — discours « Ya Rassoulilah »\n"
+            "Guide spirituel de milliers de disciples, les Moustarchidina\n"
+            "Défenseur de l'éducation et des valeurs islamiques auprès des jeunes"
+        ),
+        "wikipedia_url": "https://fr.wikipedia.org/wiki/Serigne_Moustapha_Sy",
+        "image": "img/orators/moustapha-sy.jpg",
+    },
+    {
+        "name": "Serigne Cheikh Ahmad Tidiane Sy Capitaine",
+        "slug": "sy-capitaine",
+        "order": 3,
+        "tagline": "Fils aîné de Serigne Moustapha Sy, voix montante du DMWM",
+        "summary": (
+            "Fils aîné de Serigne Moustapha Sy et petit-fils de Serigne Cheikh "
+            "Ahmed Tidiane Sy Al Maktoum, dont il porte le nom ; figure montante "
+            "du DMWM et de la jeune génération tidiane."
+        ),
+        "biography": (
+            "Serigne Cheikh Ahmed Tidiane Sy « Capitaine » est le fils aîné de "
+            "Serigne Moustapha Sy, responsable moral du DMWM. Il porte le nom de "
+            "son grand-père, Serigne Cheikh Ahmed Tidiane Sy Al Maktoum.\n\n"
+            "Sa parole publique s'est construite progressivement jusqu'à s'imposer "
+            "dans l'espace public sénégalais, notamment lors des débats et "
+            "célébrations autour du Gamou de Tivaouane. La presse le présente "
+            "comme un héritier affirmé de la lignée spirituelle de Tivaouane.\n\n"
+            "Au sein du DMWM, il incarne la relève et la voix de la jeune génération "
+            "tidiane : enseigner, rassembler et transmettre l'héritage des anciens "
+            "aux nouvelles générations de disciples."
+        ),
+        "achievements": (
+            "Fils aîné et héritier spirituel de Serigne Moustapha Sy\n"
+            "Petit-fils et homonyme de Serigne Cheikh Ahmed Tidiane Sy Al Maktoum\n"
+            "Figure montante du DMWM et de la jeune génération tidiane\n"
+            "Interventions publiques remarquées autour du Gamou de Tivaouane\n"
+            "Conférencier et enseignant auprès des disciples"
+        ),
+        "wikipedia_url": "",
+        "image": "img/orators/sy-capitaine.jpg",
+    },
+]
+
+
+def _orator_slugs_for(text):
+    """Which seeded orators a talk's title/description names.
+
+    Most specific first: "Capitaine" talks are the grandson's; talks naming
+    Moustapha Sy are his even when they also say "Al Maktoum".
+    """
+    text = (text or "").lower()
+    slugs = []
+    if "capitaine" in text:
+        slugs.append("sy-capitaine")
+    elif "moustapha sy" in text:
+        slugs.append("moustapha-sy")
+    elif (
+        "al maktoum" in text
+        or "al-maktoum" in text
+        or "al macthoum" in text
+        or "cheikh ahmad tidiane sy" in text
+        or "cheikh ahmed tidiane sy" in text
+    ):
+        slugs.append("sy-al-maktoum")
+    return slugs
+
+
+def forwards(apps, schema_editor):
+    Orator = apps.get_model("orators", "Orator")
+    Video = apps.get_model("videos", "Video")
+
+    by_slug = {}
+    for data in ORATORS:
+        orator, _created = Orator.objects.update_or_create(
+            slug=data["slug"], defaults=data
+        )
+        by_slug[data["slug"]] = orator
+
+    for video in Video.objects.all().iterator():
+        for slug in _orator_slugs_for(f"{video.title} {video.description}"):
+            by_slug[slug].videos.add(video)
+
+
+def backwards(apps, schema_editor):
+    Orator = apps.get_model("orators", "Orator")
+    Orator.objects.filter(slug__in=[d["slug"] for d in ORATORS]).delete()
+
+
+class Migration(migrations.Migration):
+
+    dependencies = [
+        ("videos", "0016_category"),
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name="Orator",
+            fields=[
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=200, unique=True)),
+                ("slug", models.SlugField(max_length=120, unique=True)),
+                ("tagline", models.CharField(blank=True, max_length=300)),
+                ("summary", models.TextField(blank=True)),
+                ("biography", models.TextField(blank=True, help_text="One paragraph per block.")),
+                (
+                    "achievements",
+                    models.TextField(blank=True, help_text="One achievement per line."),
+                ),
+                ("wikipedia_url", models.URLField(blank=True, max_length=500)),
+                (
+                    "image",
+                    models.CharField(
+                        blank=True,
+                        help_text="Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg.",
+                        max_length=300,
+                    ),
+                ),
+                (
+                    "order",
+                    models.PositiveIntegerField(
+                        default=0, help_text="Lower numbers appear first"
+                    ),
+                ),
+                (
+                    "videos",
+                    models.ManyToManyField(
+                        blank=True,
+                        help_text="Talks by this orator.",
+                        related_name="orators",
+                        to="videos.Video",
+                    ),
+                ),
+            ],
+            options={
+                "ordering": ["order", "name"],
+            },
+        ),
+        migrations.RunPython(forwards, backwards),
+    ]

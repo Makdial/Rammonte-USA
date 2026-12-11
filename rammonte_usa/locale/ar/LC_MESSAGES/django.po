@@ -1553,3 +1553,199 @@ msgid "Watch queue"
 msgstr ""
 
 
+
+
+msgid "About"
+msgstr "نبذة"
+
+msgid "Achievements"
+msgstr "الإنجازات"
+
+msgid "Add new category"
+msgstr "إضافة فئة جديدة"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Answers are generated from the site's content and verified external sources. They may not be exhaustive, and the assistant is not a substitute for a qualified scholar. Always refer to the original videos and books."
+msgstr "تُنشأ الإجابات من محتوى الموقع ومصادر خارجية موثوقة. وقد لا تكون شاملة، والمساعد ليس بديلًا عن عالم متخصص. راجع دائمًا مقاطع الفيديو والكتب الأصلية."
+
+msgid "Ask"
+msgstr "اسأل"
+
+msgid "Ask DMWM"
+msgstr "اسأل DMWM"
+
+msgid "Ask DMWM about this orator"
+msgstr "اسأل DMWM عن هذا الخطيب"
+
+msgid "Ask a question."
+msgstr "اطرح سؤالًا."
+
+msgid "Ask about Islam and the teachings of Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy and Serigne Cheikh Ahmad Tidiane Sy Capitaine. Answers are drawn from the videos, speeches and books published on this site, and from verified external sources such as Wikipedia."
+msgstr "اسأل عن الإسلام وتعاليم سيرين شيخ أحمد التيجاني سي المكتوم وسيرين مصطفى سي وسيرين شيخ أحمد التيجاني سي كابيتان. تُستقى الإجابات من مقاطع الفيديو والخطب والكتب المنشورة على هذا الموقع، ومن مصادر خارجية موثوقة مثل ويكيبيديا."
+
+msgid "Ask anything about the orators' teachings, a video, a speech, or a book. Answers cite the passages and pages they rely on."
+msgstr "اسأل أي شيء عن تعاليم الخطباء أو مقطع فيديو أو خطبة أو كتاب. وتستشهد الإجابات بالمقاطع والصفحات التي تعتمد عليها."
+
+msgid "Audio plays today"
+msgstr "مرات الاستماع اليوم"
+
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Categories"
+msgstr "الفئات"
+
+msgid "Category"
+msgstr "فئة"
+
+msgid "Category name"
+msgstr "اسم الفئة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Create category"
+msgstr "إنشاء الفئة"
+
+msgid "Dark reading"
+msgstr "القراءة المظلمة"
+
+msgid "Delete this category?"
+msgstr "حذف هذه الفئة؟"
+
+msgid "Edit category"
+msgstr "تعديل الفئة"
+
+msgid "Fit"
+msgstr "ملاءمة"
+
+msgid "Load more videos"
+msgstr "تحميل المزيد من مقاطع الفيديو"
+
+msgid "Loading..."
+msgstr "جارٍ التحميل..."
+
+msgid "Lower numbers appear first on the homepage."
+msgstr "الأرقام الأصغر تظهر أولًا في الصفحة الرئيسية."
+
+msgid "Manage video categories for the Fazakkir-style organization."
+msgstr "إدارة فئات مقاطع الفيديو لتنظيم على طريقة فزكير."
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No"
+msgstr "لا"
+
+msgid "No categories yet."
+msgstr "لا توجد فئات بعد."
+
+msgid "No orators yet."
+msgstr "لا يوجد خطباء بعد."
+
+msgid "No videos by this orator yet."
+msgstr "لا توجد مقاطع فيديو لهذا الخطيب بعد."
+
+msgid "Open PDF directly"
+msgstr "فتح ملف PDF مباشرة"
+
+msgid "Optional description"
+msgstr "وصف اختياري"
+
+msgid "Orators"
+msgstr "الخطباء"
+
+msgid "Orators will appear here once an administrator adds them."
+msgstr "سيظهر الخطباء هنا بمجرد إضافتهم من قبل المسؤول."
+
+msgid "Order"
+msgstr "الترتيب"
+
+msgid "Original only"
+msgstr "الأصلي فقط"
+
+msgid "Prev"
+msgstr "السابق"
+
+msgid "Read on Wikipedia"
+msgstr "اقرأ على ويكيبيديا"
+
+msgid "Save category"
+msgstr "حفظ الفئة"
+
+msgid "Send feedback"
+msgstr "إرسال التعليق"
+
+msgid "Side by side"
+msgstr "جنبًا إلى جنب"
+
+msgid "Slug (URL-friendly)"
+msgstr "الرابط المختصر (مناسب للعناوين)"
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+msgid "Sources"
+msgstr "المصادر"
+
+msgid "Start a conversation"
+msgstr "ابدأ محادثة"
+
+msgid "Thank you for your feedback."
+msgstr "شكرًا لتعليقك."
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir."
+msgstr "الأصوات التي تقف وراء التعاليم والخطب المحفوظة على فزكير."
+
+msgid "Thinking…"
+msgstr "جارٍ التفكير…"
+
+msgid "This deletes the category. Videos are kept; they just lose this category."
+msgstr "هذا يحذف الفئة. وتبقى مقاطع الفيديو كما هي؛ فهي تفقد هذه الفئة فقط."
+
+msgid "Tijaniyya · Senegal"
+msgstr "التجانية · السنغال"
+
+msgid "Translate on select"
+msgstr "الترجمة عند الاختيار"
+
+msgid "Translate to"
+msgstr "الترجمة إلى"
+
+msgid "Translated only"
+msgstr "المترجم فقط"
+
+msgid "View mode"
+msgstr "وضع العرض"
+
+msgid "View profile"
+msgstr "عرض الملف الشخصي"
+
+msgid "View videos"
+msgstr "عرض مقاطع الفيديو"
+
+msgid "Views today"
+msgstr "مشاهدات اليوم"
+
+msgid "Was this helpful?"
+msgstr "هل كان هذا مفيدًا؟"
+
+msgid "What is the right answer? (optional)"
+msgstr "ما هي الإجابة الصحيحة؟ (اختياري)"
+
+msgid "What was missing or wrong?"
+msgstr "ما الذي كان ناقصًا أو خاطئًا؟"
+
+msgid "Who is %(name)s? Tell me about his life, his teachings and his main achievements."
+msgstr "من هو %(name)s؟ حدثني عن حياته وتعاليمه وأهم إنجازاته."
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "views"
+msgstr "مشاهدة"

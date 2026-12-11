@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Ask DMWM" %} - Rammonte USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/ask.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ask-hero">
+    <img src="{% static 'img/dmwm-logo-ask.jpg' %}" alt="DMWM" class="ask-hero-logo">
+    <h1>{% trans "Ask DMWM" %}</h1>
+    <p class="ask-intro">{% trans "Ask about Islam and the teachings of Serigne Cheikh Ahmad Tidiane Sy Al Maktoum, Serigne Moustapha Sy and Serigne Cheikh Ahmad Tidiane Sy Capitaine. Answers are drawn from the videos, speeches and books published on this site, and from verified external sources such as Wikipedia." %}</p>
+
+    {% if orators %}
+    <div class="ask-orators">
+        {% for orator in orators %}
+        <a class="ask-orator-chip" href="{{ orator.get_absolute_url }}" title="{% trans 'View profile' %}">
+            <img src="{% static orator.image_path %}" alt="">{{ orator.name }}
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="ask-toolbar">
+    <label for="askLang" class="ask-toolbar-label">{% trans "Language" %}</label>
+    <select id="askLang" class="lang-select" aria-label="{% trans 'Language' %}">
+        <option value="">{% trans "Auto" %}</option>
+        {% for code, name in languages %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+    </select>
+    <button type="button" class="btn btn-outline" id="askClearLang">{% trans "Clear" %}</button>
+</div>
+
+<div class="ask-chat" id="askChat" aria-live="polite">
+    <div class="ask-empty" id="askEmpty">
+        <p class="ask-empty-title">{% trans "Start a conversation" %}</p>
+        <p>{% trans "Ask anything about the orators' teachings, a video, a speech, or a book. Answers cite the passages and pages they rely on." %}</p>
+    </div>
+</div>
+
+<div class="ask-suggested" id="askSuggested">
+    {% for question in suggested_questions %}
+    <button type="button" class="btn btn-outline" data-question="{{ question }}">{{ question }}</button>
+    {% endfor %}
+</div>
+
+<form class="ask-form" id="askForm">
+    {% csrf_token %}
+    <textarea id="askInput" placeholder="{% trans 'Ask a question.' %}" required></textarea>
+    <button type="submit" class="btn btn-primary" id="askSend">{% trans "Ask" %}</button>
+</form>
+
+<p class="ask-disclaimer">{% trans "Answers are generated from the site's content and verified external sources. They may not be exhaustive, and the assistant is not a substitute for a qualified scholar. Always refer to the original videos and books." %}</p>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const chat = document.getElementById("askChat");
+    const form = document.getElementById("askForm");
+    const input = document.getElementById("askInput");
+    const langSelect = document.getElementById("askLang");
+    const csrf = form.querySelector("[name=csrfmiddlewaretoken]").value;
+    const conversation = [];
+    let busy = false;
+
+    langSelect.value = "{{ current_language }}";
+    document.getElementById("askClearLang").addEventListener("click", function () {
+        langSelect.value = "";
+    });
+
+    function addMessage(role, text) {
+        const empty = document.getElementById("askEmpty");
+        if (empty) empty.remove();
+        const bubble = document.createElement("div");
+        bubble.className = "ask-msg " + role;
+        bubble.textContent = text;
+        chat.appendChild(bubble);
+        return bubble;
+    }
+
+    function addSources(sources) {
+        if (!sources || !sources.length) return;
+        const box = document.createElement("div");
+        box.className = "ask-sources";
+        const heading = document.createElement("strong");
+        heading.textContent = "{% trans 'Sources' %}";
+        box.appendChild(heading);
+        const list = document.createElement("ul");
+        sources.forEach(function (source, i) {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = source.url;
+            link.textContent = "[" + (i + 1) + "] " + source.title;
+            item.appendChild(link);
+            if (source.excerpt) {
+                item.appendChild(document.createTextNode(" — " + source.excerpt.slice(0, 160)));
+            }
+            list.appendChild(item);
+        });
+        box.appendChild(list);
+        chat.appendChild(box);
+    }
+
+    function addFeedback(interactionId) {
+        const row = document.createElement("div");
+        row.className = "ask-feedback";
+        const label = document.createElement("span");
+        label.textContent = "{% trans 'Was this helpful?' %}";
+        row.appendChild(label);
+
+        function sendFeedback(helpful, comment, suggestedAnswer) {
+            const body = new FormData();
+            body.append("interaction_id", interactionId);
+            body.append("helpful", helpful ? "1" : "0");
+            body.append("comment", comment || "");
+            body.append("suggested_answer", suggestedAnswer || "");
+            fetch("{% url 'ask:feedback' %}", {
+                method: "POST",
+                body: body,
+                headers: {"X-CSRFToken": csrf},
+            }).then(function () {
+                row.textContent = "{% trans 'Thank you for your feedback.' %}";
+            });
+        }
+
+        const yes = document.createElement("button");
+        yes.type = "button"; yes.className = "btn btn-outline";
+        yes.textContent = "{% trans 'Yes' %}";
+        yes.addEventListener("click", function () { sendFeedback(true, ""); });
+        row.appendChild(yes);
+
+        const no = document.createElement("button");
+        no.type = "button"; no.className = "btn btn-outline";
+        no.textContent = "{% trans 'No' %}";
+        no.addEventListener("click", function () {
+            row.innerHTML = "";
+            const area = document.createElement("textarea");
+            area.placeholder = "{% trans 'What was missing or wrong?' %}";
+            const suggested = document.createElement("textarea");
+            suggested.placeholder = "{% trans 'What is the right answer? (optional)' %}";
+            const sendBtn = document.createElement("button");
+            sendBtn.type = "button"; sendBtn.className = "btn btn-primary";
+            sendBtn.textContent = "{% trans 'Send feedback' %}";
+            sendBtn.addEventListener("click", function () {
+                sendFeedback(false, area.value, suggested.value);
+            });
+            row.appendChild(area);
+            row.appendChild(suggested);
+            row.appendChild(sendBtn);
+        });
+        row.appendChild(no);
+        chat.appendChild(row);
+    }
+
+    function sendQuestion(question) {
+        question = (question || "").trim();
+        if (!question || busy) return;
+        busy = true;
+        addMessage("user", question);
+        conversation.push({role: "user", text: question});
+        const thinking = addMessage("assistant", "{% trans 'Thinking…' %}");
+        thinking.classList.add("ask-thinking");
+
+        const body = new FormData();
+        body.append("question", question);
+        body.append("language", langSelect.value);
+        body.append("history", JSON.stringify(conversation.slice(0, -1)));
+        body.append("csrfmiddlewaretoken", csrf);
+
+        fetch("{% url 'ask:send' %}", {method: "POST", body: body})
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                thinking.remove();
+                if (!data.success) {
+                    addMessage("assistant", data.error || "{% trans 'Something went wrong. Please try again.' %}");
+                    return;
+                }
+                addMessage("assistant", data.answer);
+                addSources(data.sources);
+                addFeedback(data.interaction_id);
+                conversation.push({role: "assistant", text: data.answer});
+            })
+            .catch(function () {
+                thinking.remove();
+                addMessage("assistant", "{% trans 'Something went wrong. Please try again.' %}");
+            })
+            .finally(function () {
+                busy = false;
+                chat.scrollTop = chat.scrollHeight;
+            });
+    }
+
+    document.querySelectorAll("#askSuggested [data-question]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            sendQuestion(chip.dataset.question);
+        });
+    });
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        sendQuestion(input.value);
+        input.value = "";
+    });
+
+    // Arriving from an orator's page ("Ask DMWM about this orator") carries the
+    // question in ?q=; ask it straight away.
+    const initialQ = "{{ initial_q|escapejs }}";
+    if (initialQ) sendQuestion(initialQ);
+})();
+</script>
+{% endblock %}

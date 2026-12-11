@@ -28,7 +28,15 @@ from .audio import (
 from .audio_tasks import clear_stale_jobs, schedule_audio_generation
 from .duration_tasks import schedule_missing_durations
 from .forms import VideoEditForm, VideoUploadForm
-from .models import Comment, Playlist, PlaylistItem, SubtitleTrack, Video, VideoLike
+from .models import (
+    Category,
+    Comment,
+    Playlist,
+    PlaylistItem,
+    SubtitleTrack,
+    Video,
+    VideoLike,
+)
 from .r2_storage import (
     StorageError,
     delete_file,
@@ -160,15 +168,37 @@ def video_detail(request, video_id):
 
 def trending(request):
     videos = Video.objects.all().select_related("user").order_by("-views", "-created_at")[:48]
-    return render(request, "videos/list.html", {"videos": videos})
+    return render(
+        request,
+        "videos/list.html",
+        {"videos": videos, "category_slug": "", "categories": Category.objects.all()},
+    )
 
 
-def video_list(request):
-    videos = Video.objects.all()
+def video_list(request, category_slug=None):
+    """Video list with optional category filtering.
+
+    The category comes from ``/category/<slug>/`` or from ``?category=<slug>``
+    (the form fazakkirdmwm.com uses); only videos in that category are shown.
+    """
+    category_slug = category_slug or request.GET.get("category") or ""
+    videos = Video.objects.select_related("user")
+
+    if category_slug:
+        videos = videos.filter(categories__slug=category_slug).distinct()
+
     # Old uploads have no length yet; measure the ones on this page in the
     # background so the badge fills in without the administrator doing anything.
     schedule_missing_durations(videos)
-    return render(request, "videos/list.html", {"videos": videos})
+    return render(
+        request,
+        "videos/list.html",
+        {
+            "videos": videos,
+            "category_slug": category_slug,
+            "categories": Category.objects.all(),
+        },
+    )
 
 
 def video_search(request):
@@ -507,6 +537,8 @@ def video_upload(request):
             audio_status="ready",
             duration_seconds=duration,
         )
+        video.categories.set(form.cleaned_data.get("categories") or [])
+        video.orators.set(form.cleaned_data.get("orators") or [])
         _notify_storage_after_upload()
         payload = {
             "success": True,
@@ -558,6 +590,8 @@ def video_upload(request):
         audio_status=audio_status,
         duration_seconds=duration,
     )
+    video.categories.set(form.cleaned_data.get("categories") or [])
+    video.orators.set(form.cleaned_data.get("orators") or [])
 
     _notify_storage_after_upload()
 
@@ -735,6 +769,8 @@ def video_edit(request, video_id):
         else:
             video.save()
 
+        video.categories.set(form.cleaned_data.get("categories") or [])
+        video.orators.set(form.cleaned_data.get("orators") or [])
         return redirect(f"{reverse('videos:detail', args=[video.id])}?saved=1")
 
     return render(
@@ -746,6 +782,8 @@ def video_edit(request, video_id):
                 initial={
                     "title": video.title,
                     "description": video.description,
+                    "categories": video.categories.all(),
+                    "orators": video.orators.all(),
                     "youtube_url": video.youtube_url,
                     "zoom_url": video.zoom_url,
                 }

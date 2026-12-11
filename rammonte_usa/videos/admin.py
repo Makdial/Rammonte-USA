@@ -1,6 +1,13 @@
 from django.contrib import admin
 
-from .models import Comment, Playlist, PlaylistItem, SubtitleTrack, Video, VideoLike
+from .models import Category, Comment, Playlist, PlaylistItem, SubtitleTrack, Video, VideoLike
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "order")
+    list_editable = ("order",)
+    search_fields = ("name", "slug")
 
 
 @admin.register(Video)
@@ -14,7 +21,10 @@ class VideoAdmin(admin.ModelAdmin):
         "dislikes",
         "created_at",
     )
-    list_filter = ("created_at", "user", "audio_status")
+    list_filter = ("created_at", "user", "audio_status", "categories")
+    # "orators" is the reverse side of Orator.videos, so it is assigned from
+    # the Orator admin page (and the upload/edit forms), not from here.
+    filter_horizontal = ("categories",)
     search_fields = ("title", "description", "user__username", "youtube_url", "zoom_url")
     readonly_fields = ("views", "likes", "dislikes", "created_at", "updated_at")
     date_hierarchy = "created_at"

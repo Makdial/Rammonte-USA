@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ orator.name }} - Rammonte USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/videos.css' %}">
+<link rel="stylesheet" href="{% static 'css/orators.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="orator-profile">
+    <img class="orator-profile-photo" src="{% static orator.image_path %}" alt="{{ orator.name }}">
+    <div class="orator-profile-head">
+        <p class="orators-eyebrow">{% trans "Tijaniyya · Senegal" %}</p>
+        <h1>{{ orator.name }}</h1>
+        {% if orator.tagline %}<p class="orator-tagline">{{ orator.tagline }}</p>{% endif %}
+        {% if orator.summary %}<p class="orator-summary">{{ orator.summary }}</p>{% endif %}
+        <p class="orator-stats">
+            <span><strong>{{ video_count }}</strong> {% trans "Videos" %}</span>
+            <span><strong>{{ total_views }}</strong> {% trans "views" %}</span>
+        </p>
+        <div class="orator-profile-actions">
+            <a class="btn btn-primary" href="{% url 'ask:page' %}?q={% blocktrans with name=orator.name %}Who is {{ name }}? Tell me about his life, his teachings and his main achievements.{% endblocktrans %}">{% trans "Ask DMWM about this orator" %}</a>
+            {% if orator.wikipedia_url %}
+            <a class="btn btn-outline" href="{{ orator.wikipedia_url }}" target="_blank" rel="noopener">{% trans "Read on Wikipedia" %} ↗</a>
+            {% endif %}
+            <a class="btn btn-outline" href="{% url 'orators:list' %}">{% trans "Orators" %}</a>
+        </div>
+    </div>
+</section>
+
+{% if orator.biography_paragraphs %}
+<section class="orator-section" aria-labelledby="oratorAboutTitle">
+    <h2 id="oratorAboutTitle">{% trans "About" %}</h2>
+    <div class="orator-biography">
+        {% for paragraph in orator.biography_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if orator.achievement_list %}
+<section class="orator-section" aria-labelledby="oratorAchievementsTitle">
+    <h2 id="oratorAchievementsTitle">{% trans "Achievements" %}</h2>
+    <ul class="orator-achievements">
+        {% for achievement in orator.achievement_list %}<li>{{ achievement }}</li>{% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="orator-section" aria-labelledby="oratorVideosTitle">
+    <h2 id="oratorVideosTitle">{% trans "Videos" %}</h2>
+    {% if videos %}
+    <div class="video-grid">
+        {% for video in videos %}
+        <div class="video-card-wrap">
+            <a href="{% url 'videos:detail' video.id %}" class="video-card" data-preview-url="{{ video.playback_url }}">
+                <div class="video-thumbnail">
+                    {% if video.display_thumbnail_url %}
+                        <img src="{{ video.display_thumbnail_url }}" alt="{{ video.title }}" loading="lazy">
+                    {% else %}
+                        <span class="thumbnail-placeholder">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    </span>
+                    {% endif %}
+                    {% if video.duration_seconds %}
+                    <span class="video-duration">{{ video.duration_formatted }}</span>
+                    {% endif %}
+                    <span class="play-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    </span>
+                </div>
+                <div class="video-info">
+                    <span class="video-card-avatar" aria-hidden="true">{{ video.user.username|slice:":1" }}</span>
+                    <div>
+                        <h3 class="video-title">{{ video.title }}</h3>
+                        <p class="video-meta">
+                            <span class="video-meta-uploader">{{ video.user.username }}</span>
+                            {% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %}
+                            · {{ video.created_at|date:"Y" }}
+                        </p>
+                    </div>
+                </div>
+            </a>
+            {% if video.has_audio %}
+            <a class="card-download" href="{{ video.audio_download_url }}" download
+               title="{% trans 'Download MP3' %}" aria-label="{% trans 'Download MP3' %}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                MP3
+            </a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>{% trans "No videos by this orator yet." %}</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

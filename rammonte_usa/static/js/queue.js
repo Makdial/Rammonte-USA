@@ -138,6 +138,7 @@
                    (listName === "watchlater" ? "Save videos with the “⏱” button on any video card." : "Videos you watch appear here.");
       if (!list.length) {
         container.innerHTML = '<div class="empty-state"><span class="empty-icon">☰</span><h2>' + title + '</h2><p>' + hint + '</p></div>';
+        addQueueExportButton(container, listName);
         return;
       }
       const play = document.createElement("a");
@@ -148,10 +149,12 @@
       container.appendChild(play);
 
       const ul = document.createElement("div");
-      ul.className = "queue-list";
+      ul.className = "queue-list draggable-list";
       list.forEach((item, idx) => {
         const row = document.createElement("div");
-        row.className = "queue-item";
+        row.className = "queue-item draggable-item";
+        row.setAttribute("data-index", idx);
+        row.setAttribute("data-id", item.id);
         row.innerHTML =
           '<span class="queue-index">' + (idx + 1) + '</span>' +
           (item.thumb ? '<img class="queue-thumb" src="' + item.thumb + '" alt="">' : '<span class="queue-thumb placeholder">▶</span>') +
@@ -161,24 +164,99 @@
         ul.appendChild(row);
       });
       container.appendChild(ul);
+      addQueueExportButton(container, listName);
       ul.querySelectorAll(".queue-remove").forEach(b => {
         b.addEventListener("click", () => { L.remove(b.dataset.id); window.QueueUI.render(container, listName); });
       });
-      if (listName !== "history") {
-        const clear = document.createElement("button");
-        clear.type = "button"; clear.className = "btn btn-outline"; clear.textContent = "Clear";
-        clear.style.marginTop = "1rem";
-        clear.addEventListener("click", () => { L.clear(); window.QueueUI.render(container, listName); });
-        container.appendChild(clear);
-      } else {
-        const clear = document.createElement("button");
-        clear.type = "button"; clear.className = "btn btn-outline"; clear.textContent = "Clear history";
-        clear.style.marginTop = "1rem";
-        clear.addEventListener("click", () => { L.clear(); window.QueueUI.render(container, listName); });
-        container.appendChild(clear);
-      }
+      const clear = document.createElement("button");
+      clear.type = "button"; clear.className = "btn btn-outline";
+      clear.textContent = listName === "history" ? "Clear history" : "Clear";
+      clear.style.marginTop = "1rem";
+      clear.addEventListener("click", () => { L.clear(); window.QueueUI.render(container, listName); });
+      container.appendChild(clear);
+      // Drag-and-drop reordering (queue/watch-later only; history stays chronological)
+      if (listName !== "history") initDragAndDrop(container, listName);
     }
   };
+
+  // Drag-and-drop reordering for queue lists. Rows carry their video id, so
+  // the saved order is read back from the DOM order after a drop.
+  function initDragAndDrop(container, listName) {
+    const items = container.querySelectorAll(".draggable-item");
+    if (items.length <= 1) return;
+
+    items.forEach(item => {
+      item.setAttribute("draggable", "true");
+      item.addEventListener("dragstart", function () {
+        setTimeout(() => this.classList.add("dragging"), 0);
+      });
+      item.addEventListener("dragend", function () {
+        const wasDragging = this.classList.contains("dragging");
+        this.classList.remove("dragging");
+        if (wasDragging) reorderQueue(container, listName);
+      });
+    });
+
+    // The container element itself survives re-renders, so bind once per
+    // container instead of stacking a listener on every render.
+    if (container.dataset.dragBound) return;
+    container.dataset.dragBound = "1";
+    container.addEventListener("dragover", function (e) {
+      const listEl = container.querySelector(".draggable-list");
+      const draggable = container.querySelector(".draggable-item.dragging");
+      if (!listEl || !draggable) return;
+      e.preventDefault();
+      const afterElement = getDragAfterElement(listEl, e.clientY);
+      if (!afterElement) listEl.appendChild(draggable);
+      else listEl.insertBefore(draggable, afterElement);
+    });
+  }
+
+  function getDragAfterElement(listEl, y) {
+    const draggableElements = [...listEl.querySelectorAll(".draggable-item:not(.dragging)")];
+    return draggableElements.reduce((closest, child) => {
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height / 2;
+      if (offset < 0 && offset > closest.offset) {
+        return { offset: offset, element: child };
+      }
+      return closest;
+    }, { offset: Number.NEGATIVE_INFINITY }).element;
+  }
+
+  function reorderQueue(container, listName) {
+    const byId = {};
+    read(listName).forEach(item => { byId[String(item.id)] = item; });
+    const newOrder = [];
+    container.querySelectorAll(".draggable-item").forEach(row => {
+      const item = byId[String(row.getAttribute("data-id"))];
+      if (item) newOrder.push(item);
+    });
+    if (newOrder.length) write(listName, newOrder);
+    window.QueueUI.render(container, listName);
+  }
+
+  // Export the current list as JSON. The button is appended inside the
+  // container, so re-rendering clears it instead of piling up copies.
+  function addQueueExportButton(container, listName) {
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "btn btn-outline queue-export-btn";
+    exportBtn.textContent = "Export Queue";
+    exportBtn.style.marginTop = "1rem";
+    exportBtn.style.marginLeft = ".5rem";
+    exportBtn.addEventListener("click", () => {
+      const text = JSON.stringify(read(listName), null, 2);
+      const blob = new Blob([text], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = listName + "-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    container.appendChild(exportBtn);
+  }
 
   window.QueueAutoAdvance = function (currentId) {
     const next = Queue.nextAfter(currentId);

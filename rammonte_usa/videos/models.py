@@ -11,12 +11,35 @@ from .subtitles import CAPTION_LANGUAGES, language_choices
 logger = logging.getLogger(__name__)
 
 
+class Category(models.Model):
+    """Categories for classifying videos, mirroring the Fazakkir website structure."""
+    name = models.CharField(max_length=100, unique=True, verbose_name="Category name")
+    slug = models.SlugField(max_length=100, unique=True, help_text="URL-friendly identifier")
+    description = models.TextField(blank=True, verbose_name="Description")
+    order = models.PositiveIntegerField(default=0, help_text="Lower numbers appear first")
+
+    class Meta:
+        ordering = ["order", "name"]
+        verbose_name = "Category"
+        verbose_name_plural = "Categories"
+
+    def __str__(self):
+        return self.name
+
 
 class Video(models.Model):
     # ``user`` is the administrator who uploaded the video. Videos are public
     # and visible to every visitor regardless of who uploaded them.
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="videos")
     title = models.CharField(max_length=120)
+
+    # Category classification (e.g. Mawlid, UR, Eveil, etc.)
+    categories = models.ManyToManyField(
+        "Category",
+        blank=True,
+        related_name="videos",
+        help_text="Select one or more categories for this video.",
+    )
     description = models.TextField(blank=True)
 
     # Optional external links the uploader can attach to a recording: the same

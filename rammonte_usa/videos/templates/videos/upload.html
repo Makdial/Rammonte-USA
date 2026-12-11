@@ -83,6 +83,18 @@
                 <span class="help-text">{% trans "A Zoom meeting link connected to this video." %}</span>
             </div>
 
+            <div class="form-group">
+                <label>{{ form.categories.label }}</label>
+                {{ form.categories }}
+                <span class="help-text">{{ form.categories.help_text }}</span>
+            </div>
+
+            <div class="form-group">
+                <label>{{ form.orators.label }}</label>
+                {{ form.orators }}
+                <span class="help-text">{{ form.orators.help_text }}</span>
+            </div>
+
             <div class="form-group" id="videoFieldGroup">
                 <label for="id_video_file">{% trans "Video File" %}</label>
                 <label class="file-input-wrapper" for="id_video_file">

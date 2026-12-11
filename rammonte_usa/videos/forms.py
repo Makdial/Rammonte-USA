@@ -1,6 +1,9 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from .models import Category
+from orators.models import Orator
+
 MAX_VIDEO_SIZE = 3 * 1024 * 1024 * 1024  # 3 GB
 MAX_IMAGE_SIZE = 8 * 1024 * 1024  # 8 MB
 ALLOWED_VIDEO_TYPES = [
@@ -51,6 +54,20 @@ class VideoUploadForm(forms.Form):
                 "rows": 4,
             }
         ),
+    )
+    categories = forms.ModelMultipleChoiceField(
+        queryset=Category.objects.order_by("order", "name"),
+        required=False,
+        label=_("Categories"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick one or more Fazakkir categories for this video."),
+    )
+    orators = forms.ModelMultipleChoiceField(
+        queryset=Orator.objects.order_by("order", "name"),
+        required=False,
+        label=_("Orators"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick one or more orators who gave this talk."),
     )
     youtube_url = forms.URLField(
         required=False,
@@ -161,6 +178,20 @@ class VideoEditForm(forms.Form):
                 "rows": 5,
             }
         ),
+    )
+    categories = forms.ModelMultipleChoiceField(
+        queryset=Category.objects.order_by("order", "name"),
+        required=False,
+        label=_("Categories"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick one or more Fazakkir categories for this video."),
+    )
+    orators = forms.ModelMultipleChoiceField(
+        queryset=Orator.objects.order_by("order", "name"),
+        required=False,
+        label=_("Orators"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick one or more orators who gave this talk."),
     )
     youtube_url = forms.URLField(
         required=False,
