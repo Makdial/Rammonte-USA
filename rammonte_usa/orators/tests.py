@@ -1,6 +1,9 @@
 """Orators pages, mirroring fazakkirdmwm.com/orators/."""
 
+from unittest import mock
+
 from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
@@ -131,6 +134,75 @@ class DashboardOratorTests(TestCase):
         self.assertRedirects(response, reverse("dashboard:orators"))
         orator.refresh_from_db()
         self.assertEqual((orator.tagline, orator.order), ("Updated tagline", 9))
+
+    def test_edit_by_writing_names_creates_new_orator(self):
+        self.login_admin()
+        video = make_video(self.admin, "Talk")
+        self.client.post(
+            reverse("videos:edit", args=[video.id]),
+            {
+                "title": "Talk",
+                "description": "",
+                "orators": "Serigne Moustapha Sy, Brand New Speaker",
+            },
+        )
+        names = sorted(video.orators.values_list("name", flat=True))
+        self.assertEqual(names, ["Brand New Speaker", "Serigne Moustapha Sy"])
+        created = Orator.objects.get(name="Brand New Speaker")
+        self.assertEqual(created.slug, "brand-new-speaker")
+
+    def test_written_name_reuses_existing_orator_case_insensitively(self):
+        self.login_admin()
+        video = make_video(self.admin, "Talk")
+        before = Orator.objects.count()
+        self.client.post(
+            reverse("videos:edit", args=[video.id]),
+            {
+                "title": "Talk",
+                "description": "",
+                "orators": "serigne moustapha sy\nSERIGNE MOUSTAPHA SY",
+            },
+        )
+        self.assertEqual(Orator.objects.count(), before)
+        self.assertEqual(video.orators.count(), 1)
+
+    def test_clearing_orator_names_unlinks_them(self):
+        self.login_admin()
+        video = make_video(self.admin, "Talk")
+        video.orators.add(Orator.objects.get(slug="moustapha-sy"))
+        self.client.post(
+            reverse("videos:edit", args=[video.id]),
+            {"title": "Talk", "description": "", "orators": ""},
+        )
+        self.assertEqual(video.orators.count(), 0)
+
+    def test_upload_page_suggests_existing_orator_names(self):
+        self.login_admin()
+        response = self.client.get(reverse("videos:upload"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="orator-names"')
+        self.assertContains(response, 'value="Serigne Moustapha Sy"')
+
+    @mock.patch("videos.views.get_duration", return_value=0.0)
+    @mock.patch("videos.views.upload_audio")
+    def test_upload_by_writing_a_new_orator_name(self, upload_audio, _duration):
+        self.login_admin()
+        upload_audio.return_value = {"path": "audio/talk.mp3", "url": ""}
+        response = self.client.post(
+            reverse("videos:upload_submit"),
+            {
+                "media_type": "audio",
+                "title": "Written orator upload",
+                "description": "",
+                "orators": "Written Speaker",
+                "audio_file": SimpleUploadedFile(
+                    "talk.mp3", b"ID3\x03\x00fake", content_type="audio/mpeg"
+                ),
+            },
+        )
+        self.assertTrue(response.json()["success"])
+        video = Video.objects.get(title="Written orator upload")
+        self.assertEqual([o.name for o in video.orators.all()], ["Written Speaker"])
 
     def test_admin_deletes_orator_but_keeps_video(self):
         orator = Orator.objects.get(slug="moustapha-sy")

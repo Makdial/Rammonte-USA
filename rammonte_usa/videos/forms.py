@@ -2,7 +2,6 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from .models import Category, SubCategory
-from orators.models import Orator
 
 MAX_VIDEO_SIZE = 3 * 1024 * 1024 * 1024  # 3 GB
 MAX_IMAGE_SIZE = 8 * 1024 * 1024  # 8 MB
@@ -71,12 +70,20 @@ class VideoUploadForm(forms.Form):
         widget=forms.CheckboxSelectMultiple,
         help_text=_("Optional. Pick subcategories to narrow this video down further."),
     )
-    orators = forms.ModelMultipleChoiceField(
-        queryset=Orator.objects.order_by("order", "name"),
+    # Written by name (with autocomplete from existing orators): a name that
+    # already exists links that orator, a new name creates the orator.
+    orators = forms.CharField(
         required=False,
         label=_("Orators"),
-        widget=forms.CheckboxSelectMultiple,
-        help_text=_("Optional. Pick one or more orators who gave this talk."),
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-input",
+                "list": "orator-names",
+                "autocomplete": "off",
+                "placeholder": _("Write orator names, separated by commas"),
+            }
+        ),
+        help_text=_("Write orator names separated by commas. New names create a new orator."),
     )
     youtube_url = forms.URLField(
         required=False,
@@ -204,12 +211,20 @@ class VideoEditForm(forms.Form):
         widget=forms.CheckboxSelectMultiple,
         help_text=_("Optional. Pick subcategories to narrow this video down further."),
     )
-    orators = forms.ModelMultipleChoiceField(
-        queryset=Orator.objects.order_by("order", "name"),
+    # Written by name (with autocomplete from existing orators): a name that
+    # already exists links that orator, a new name creates the orator.
+    orators = forms.CharField(
         required=False,
         label=_("Orators"),
-        widget=forms.CheckboxSelectMultiple,
-        help_text=_("Optional. Pick one or more orators who gave this talk."),
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-input",
+                "list": "orator-names",
+                "autocomplete": "off",
+                "placeholder": _("Write orator names, separated by commas"),
+            }
+        ),
+        help_text=_("Write orator names separated by commas. New names create a new orator."),
     )
     youtube_url = forms.URLField(
         required=False,

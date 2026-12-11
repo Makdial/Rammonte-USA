@@ -1981,3 +1981,10 @@ msgstr "Cela supprime l'orateur. Les vidéos sont conservées ; elles perdent si
 
 msgid "Wikipedia URL"
 msgstr "URL Wikipédia"
+
+
+msgid "Write orator names separated by commas. New names create a new orator."
+msgstr "Écrivez les noms des orateurs séparés par des virgules. Les nouveaux noms créent un nouvel orateur."
+
+msgid "Write orator names, separated by commas"
+msgstr "Écrivez les noms des orateurs, séparés par des virgules"

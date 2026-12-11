@@ -61,6 +61,9 @@
             <div class="form-group">
                 <label>{{ form.orators.label }}</label>
                 {{ form.orators }}
+                <datalist id="orator-names">
+                    {% for name in orator_names %}<option value="{{ name }}"></option>{% endfor %}
+                </datalist>
                 <p class="form-help">{{ form.orators.help_text }}
                     <a href="{% url 'dashboard:orators' %}">+ {% trans "Add new orator" %}</a>
                 </p>

@@ -1978,3 +1978,10 @@ msgstr "This deletes the orator. Videos are kept; they just lose this orator."
 
 msgid "Wikipedia URL"
 msgstr "Wikipedia URL"
+
+
+msgid "Write orator names separated by commas. New names create a new orator."
+msgstr "Write orator names separated by commas. New names create a new orator."
+
+msgid "Write orator names, separated by commas"
+msgstr "Write orator names, separated by commas"

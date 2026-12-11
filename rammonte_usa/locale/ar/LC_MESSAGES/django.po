@@ -2002,3 +2002,10 @@ msgstr "هذا يحذف الخطيب. وتبقى مقاطع الفيديو كم�
 
 msgid "Wikipedia URL"
 msgstr "رابط ويكيبيديا"
+
+
+msgid "Write orator names separated by commas. New names create a new orator."
+msgstr "اكتب أسماء الخطباء مفصولة بفواصل. الأسماء الجديدة تنشئ خطيبًا جديدًا."
+
+msgid "Write orator names, separated by commas"
+msgstr "اكتب أسماء الخطباء، مفصولة بفواصل"

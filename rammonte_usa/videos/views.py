@@ -12,10 +12,12 @@ from django.db.models import Count, Q
 from django.http import Http404, HttpResponse, JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
 from core.permissions import login_required, user_can_write, write_required
+from orators.models import Orator
 
 from .audio import (
     AudioExtractionError,
@@ -458,7 +460,13 @@ def video_upload_page(request):
     return render(
         request,
         "videos/upload.html",
-        {"form": VideoUploadForm(), "storage_ready": is_configured()},
+        {
+            "form": VideoUploadForm(),
+            "storage_ready": is_configured(),
+            "orator_names": Orator.objects.order_by("order", "name").values_list(
+                "name", flat=True
+            ),
+        },
     )
 
 
@@ -596,7 +604,7 @@ def video_upload(request):
             duration_seconds=duration,
         )
         _apply_categories_and_subcategories(video, form)
-        video.orators.set(form.cleaned_data.get("orators") or [])
+        video.orators.set(_resolve_orators(form.cleaned_data.get("orators")))
         _notify_storage_after_upload()
         payload = {
             "success": True,
@@ -649,7 +657,7 @@ def video_upload(request):
         duration_seconds=duration,
     )
     _apply_categories_and_subcategories(video, form)
-    video.orators.set(form.cleaned_data.get("orators") or [])
+    video.orators.set(_resolve_orators(form.cleaned_data.get("orators")))
 
     _notify_storage_after_upload()
 
@@ -661,6 +669,43 @@ def video_upload(request):
     if warning:
         payload["warning"] = warning
     return JsonResponse(payload)
+
+
+def _resolve_orators(raw):
+    """Turn written orator names into orators, creating new ones on the spot.
+
+    Names are separated by commas, semicolons or new lines. A name that
+    already exists (any casing) links that orator; a new name creates one
+    with a unique slug. Bare numeric values are still accepted as orator
+    ids, for backward compatibility with the old checkbox form.
+    """
+    if raw is None:
+        values = []
+    elif isinstance(raw, str):
+        values = [part.strip() for part in re.split(r"[,\n;]+", raw)]
+    else:
+        values = [str(value).strip() for value in raw]
+
+    orators = []
+    for value in values:
+        if not value:
+            continue
+        orator = None
+        if value.isdigit():
+            orator = Orator.objects.filter(pk=int(value)).first()
+        if orator is None:
+            orator = Orator.objects.filter(name__iexact=value).first()
+        if orator is None:
+            base_slug = slugify(value) or "orator"
+            slug = base_slug
+            counter = 2
+            while Orator.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            orator = Orator.objects.create(name=value[:200], slug=slug)
+        if orator not in orators:
+            orators.append(orator)
+    return orators
 
 
 def _apply_categories_and_subcategories(video, form):
@@ -751,7 +796,7 @@ def video_edit(request, video_id):
             return render(
                 request,
                 "videos/edit.html",
-                {"video": video, "form": form},
+                {"video": video, "form": form, "orator_names": Orator.objects.order_by("order", "name").values_list("name", flat=True)},
                 status=400,
             )
 
@@ -787,7 +832,7 @@ def video_edit(request, video_id):
                 return render(
                     request,
                     "videos/edit.html",
-                    {"video": video, "form": form},
+                    {"video": video, "form": form, "orator_names": Orator.objects.order_by("order", "name").values_list("name", flat=True)},
                     status=400,
                 )
 
@@ -821,7 +866,7 @@ def video_edit(request, video_id):
                 return render(
                     request,
                     "videos/edit.html",
-                    {"video": video, "form": form},
+                    {"video": video, "form": form, "orator_names": Orator.objects.order_by("order", "name").values_list("name", flat=True)},
                     status=400,
                 )
 
@@ -842,7 +887,7 @@ def video_edit(request, video_id):
             video.save()
 
         _apply_categories_and_subcategories(video, form)
-        video.orators.set(form.cleaned_data.get("orators") or [])
+        video.orators.set(_resolve_orators(form.cleaned_data.get("orators")))
         return redirect(f"{reverse('videos:detail', args=[video.id])}?saved=1")
 
     return render(
@@ -856,10 +901,15 @@ def video_edit(request, video_id):
                     "description": video.description,
                     "categories": video.categories.all(),
                     "subcategories": video.subcategories.all(),
-                    "orators": video.orators.all(),
+                    "orators": ", ".join(
+                        orator.name for orator in video.orators.all()
+                    ),
                     "youtube_url": video.youtube_url,
                     "zoom_url": video.zoom_url,
                 }
+            ),
+            "orator_names": Orator.objects.order_by("order", "name").values_list(
+                "name", flat=True
             ),
         },
     )
