@@ -16,7 +16,7 @@ from django.utils import timezone
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Q
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils.text import slugify
@@ -551,12 +551,14 @@ def usage(request):
 
     top_views = list(
         day_logs.filter(kind=ActivityLog.KIND_VIEW)
+        .exclude(video__isnull=True)
         .values("video__id", "video__title")
         .annotate(count=Count("id"))
         .order_by("-count")[:10]
     )
     top_audio = list(
         day_logs.filter(kind=ActivityLog.KIND_AUDIO)
+        .exclude(video__isnull=True)
         .values("video__id", "video__title")
         .annotate(count=Count("id"))
         .order_by("-count")[:10]
@@ -578,11 +580,52 @@ def usage(request):
             }
         )
 
+    # Where the app is being used, all time: every recorded view, audio play
+    # and sign-in grouped by the visitor's country. Rows recorded before
+    # locations existed have no country and simply do not appear here.
+    country_stats = []
+    for row in (
+        ActivityLog.objects.exclude(country_code="")
+        .values("country_code")
+        .annotate(
+            country_name=Max("country_name"),
+            total=Count("id"),
+            views=Count("id", filter=Q(kind=ActivityLog.KIND_VIEW)),
+            audio=Count("id", filter=Q(kind=ActivityLog.KIND_AUDIO)),
+            logins=Count("id", filter=Q(kind=ActivityLog.KIND_LOGIN)),
+            users=Count("user", distinct=True),
+            last_seen=Max("created_at"),
+        )
+        .order_by("-total")
+    ):
+        country_stats.append(
+            {
+                "code": row["country_code"],
+                "name": row["country_name"] or row["country_code"],
+                "total": row["total"],
+                "views": row["views"],
+                "audio": row["audio"],
+                "logins": row["logins"],
+                "users": row["users"],
+                "last_seen": row["last_seen"].isoformat() if row["last_seen"] else "",
+            }
+        )
+
+    top_cities = list(
+        ActivityLog.objects.exclude(city="")
+        .values("city", "country_code", "country_name")
+        .annotate(total=Count("id"))
+        .order_by("-total")[:10]
+    )
+
     return render(
         request,
         "dashboard/usage.html",
         {
             "active_tab": "usage",
+            "country_stats": country_stats,
+            "country_stats_json": json.dumps(country_stats),
+            "top_cities": top_cities,
             "selected": selected,
             "today": today,
             "active_users": len(user_ids),

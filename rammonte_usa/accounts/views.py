@@ -19,6 +19,16 @@ from .models import Profile
 logger = logging.getLogger(__name__)
 
 
+def _record_sign_in(request, user):
+    """Note where an administrator signed in from, for the usage map."""
+    try:
+        from dashboard.models import ActivityLog
+
+        ActivityLog.record(kind=ActivityLog.KIND_LOGIN, user=user, request=request)
+    except Exception:  # noqa: BLE001 - usage logging must never block a sign-in
+        logger.debug("Could not record sign-in activity", exc_info=True)
+
+
 class RegisterView(CreateView):
     form_class = CustomUserCreationForm
     success_url = reverse_lazy('accounts:login')
@@ -35,6 +45,7 @@ class RegisterView(CreateView):
         # accounts are not superusers, so do not log them in automatically.
         if getattr(self.object, "is_superuser", False):
             login(self.request, self.object)
+            _record_sign_in(self.request, self.object)
             return redirect("/")
         messages.error(
             self.request, _("Only the administrator can sign in.")
@@ -51,7 +62,9 @@ class AdminLoginView(auth_views.LoginView):
         if not getattr(user, "is_superuser", False):
             form.add_error(None, _("Only the administrator can sign in."))
             return self.form_invalid(form)
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        _record_sign_in(self.request, user)
+        return response
 
 
 # --- User management (administrators) --------------------------------------

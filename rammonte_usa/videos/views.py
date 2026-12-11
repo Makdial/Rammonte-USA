@@ -80,10 +80,11 @@ def video_detail(request, video_id):
     try:
         from dashboard.models import ActivityLog
 
-        ActivityLog.objects.create(
+        ActivityLog.record(
             user=request.user if request.user.is_authenticated else None,
             video=video,
             kind=ActivityLog.KIND_VIEW,
+            request=request,
         )
     except Exception:
         logger.debug("Could not record view activity", exc_info=True)
@@ -319,10 +320,11 @@ def audio_stream(request, video_id):
         try:
             from dashboard.models import ActivityLog
 
-            ActivityLog.objects.create(
+            ActivityLog.record(
                 user=request.user if request.user.is_authenticated else None,
                 video=video,
                 kind=ActivityLog.KIND_AUDIO,
+                request=request,
             )
         except Exception:
             logger.debug("Could not record audio activity", exc_info=True)

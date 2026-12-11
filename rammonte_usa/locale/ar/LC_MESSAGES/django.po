@@ -1749,3 +1749,43 @@ msgstr "نعم"
 
 msgid "views"
 msgstr "مشاهدة"
+
+
+msgid "Activity"
+msgstr "النشاط"
+
+msgid "Admin"
+msgstr "الإدارة"
+
+msgid "Browse"
+msgstr "تصفح"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "Country"
+msgstr "الدولة"
+
+msgid "Django admin"
+msgstr "لوحة تحكم Django"
+
+msgid "Last seen"
+msgstr "آخر ظهور"
+
+msgid "No location data yet. Locations are recorded from the visitor's IP address and will appear here after the first views and plays."
+msgstr "لا توجد بيانات موقع بعد. تُسجل المواقع من عنوان IP الخاص بالزائر وستظهر هنا بعد أول المشاهدات ومرات التشغيل."
+
+msgid "Sign-ins"
+msgstr "تسجيلات الدخول"
+
+msgid "Top cities"
+msgstr "أهم المدن"
+
+msgid "Usage map"
+msgstr "خريطة الاستخدام"
+
+msgid "Views, audio plays and sign-ins by country, recorded from the visitor's IP address when a video is viewed, an audio track is played or an administrator signs in."
+msgstr "المشاهدات ومرات الاستماع وتسجيلات الدخول حسب الدولة، والمسجلة من عنوان IP الخاص بالزائر عند مشاهدة فيديو أو تشغيل مقطع صوتي أو تسجيل دخول مسؤول."
+
+msgid "Where the app is being used"
+msgstr "أين يتم استخدام التطبيق"

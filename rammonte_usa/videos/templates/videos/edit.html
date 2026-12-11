@@ -47,7 +47,9 @@
             <div class="form-group">
                 <label>{{ form.categories.label }}</label>
                 {{ form.categories }}
-                <p class="form-help">{{ form.categories.help_text }}</p>
+                <p class="form-help">{{ form.categories.help_text }}
+                    <a href="{% url 'dashboard:categories' %}">+ {% trans "Add new category" %}</a>
+                </p>
             </div>
 
             <div class="form-group">

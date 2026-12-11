@@ -134,20 +134,37 @@
                     <li><a href="{% url 'videos:upload' %}" class="nav-link btn-upload">{% trans "Upload" %}</a></li>
                 {% endif %}
                 {% comment %}Every visitor gets a guest account automatically, so these are available without signing in.{% endcomment %}
-                <li><a href="{% url 'videos:playlists' %}" class="nav-link">{% trans "Playlists" %}</a></li>
-                <li><a href="{% url 'library:list' %}" class="nav-link">{% trans "Library" %}</a></li>
                 <li><a href="{% url 'shorts:list' %}" class="nav-link">{% trans "Shorts" %}</a></li>
                 <li><a href="{% url 'orators:list' %}" class="nav-link">{% trans "Orators" %}</a></li>
                 <li><a href="{% url 'ask:page' %}" class="nav-link">{% trans "Ask DMWM" %}</a></li>
-                <li><a href="{% url 'videos:offline' %}" class="nav-link">{% trans "Offline" %}</a></li>
-<li><a href="{% url 'videos:trending' %}" class="nav-link">{% trans "Trending" %}</a></li>
-<li><a href="{% url 'videos:queue' %}" class="nav-link">{% trans "Queue" %} <span data-queue-badge class="queue-badge" style="display:none"></span></a></li>
-<li><a href="{% url 'videos:watchlater' %}" class="nav-link">{% trans "Watch later" %} <span data-watchlater-badge class="queue-badge" style="display:none"></span></a></li>
-<li><a href="{% url 'videos:history' %}" class="nav-link">{% trans "History" %}</a></li>
-<li><a href="{% url 'videos:liked' %}" class="nav-link">{% trans "Liked" %}</a></li>
+                <li><a href="{% url 'videos:queue' %}" class="nav-link">{% trans "Queue" %} <span data-queue-badge class="queue-badge" style="display:none"></span></a></li>
+                <li class="nav-item-dropdown" data-dropdown>
+                    <button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="browseMenu">
+                        {% trans "Browse" %} <span class="nav-caret" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="nav-dropdown-menu" id="browseMenu" role="menu" hidden>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'videos:playlists' %}">{% trans "Playlists" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'library:list' %}">{% trans "Library" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'videos:trending' %}">{% trans "Trending" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'videos:offline' %}">{% trans "Offline" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'videos:watchlater' %}">{% trans "Watch later" %} <span data-watchlater-badge class="queue-badge" style="display:none"></span></a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'videos:history' %}">{% trans "History" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'videos:liked' %}">{% trans "Liked" %}</a></li>
+                    </ul>
+                </li>
                 {% if can_read %}
-                    <li><a href="{% url 'dashboard:home' %}" class="nav-link">{% trans "Dashboard" %}</a></li>
-                    <li><a href="{% url 'accounts:manage_users' %}" class="nav-link">{% trans "Users" %}</a></li>
+                <li class="nav-item-dropdown" data-dropdown>
+                    <button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="adminMenu">
+                        {% trans "Admin" %} <span class="nav-caret" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="nav-dropdown-menu" id="adminMenu" role="menu" hidden>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'dashboard:home' %}">{% trans "Dashboard" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'dashboard:categories' %}">{% trans "Categories" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'dashboard:usage' %}">{% trans "Usage map" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'accounts:manage_users' %}">{% trans "Users" %}</a></li>
+                        <li role="none"><a role="menuitem" class="nav-dropdown-item" href="{% url 'admin:index' %}">{% trans "Django admin" %}</a></li>
+                    </ul>
+                </li>
                 {% endif %}
                 {% if user.is_authenticated and not is_guest %}
                     <li><span class="nav-username" title="{{ user.username }}"

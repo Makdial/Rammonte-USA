@@ -399,6 +399,10 @@ SUBTITLE_TRANSLATE_MODEL = os.environ.get("SUBTITLE_TRANSLATE_MODEL", "gpt-4o-mi
 # Ask DMWM chat model (OpenAI). Empty falls back to the translate model above.
 ASK_MODEL = os.environ.get("ASK_MODEL", "")
 
+# Dashboard usage map: resolve a visitor's country from their IP when an
+# activity is recorded. Set to 0 to record activity without looking locations up.
+USAGE_GEOIP_ENABLED = os.environ.get("USAGE_GEOIP_ENABLED", "1") not in ("0", "false", "False", "")
+
 # --- Google provider --------------------------------------------------------
 # One API key enables both Cloud Speech-to-Text and Cloud Translation.
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "")

@@ -1725,3 +1725,43 @@ msgstr "Waaw"
 
 msgid "views"
 msgstr "views"
+
+
+msgid "Activity"
+msgstr "Activity"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Browse"
+msgstr "Xool"
+
+msgid "City"
+msgstr "City"
+
+msgid "Country"
+msgstr "Country"
+
+msgid "Django admin"
+msgstr "Django admin"
+
+msgid "Last seen"
+msgstr "Last seen"
+
+msgid "No location data yet. Locations are recorded from the visitor's IP address and will appear here after the first views and plays."
+msgstr "No location data yet. Locations are recorded from the visitor's IP address and will appear here after the first views and plays."
+
+msgid "Sign-ins"
+msgstr "Sign-ins"
+
+msgid "Top cities"
+msgstr "Top cities"
+
+msgid "Usage map"
+msgstr "Usage map"
+
+msgid "Views, audio plays and sign-ins by country, recorded from the visitor's IP address when a video is viewed, an audio track is played or an administrator signs in."
+msgstr "Views, audio plays and sign-ins by country, recorded from the visitor's IP address when a video is viewed, an audio track is played or an administrator signs in."
+
+msgid "Where the app is being used"
+msgstr "Where the app is being used"

@@ -98,9 +98,11 @@ class ActivityLog(models.Model):
 
     KIND_VIEW = "view"
     KIND_AUDIO = "audio"
+    KIND_LOGIN = "login"
     KIND_CHOICES = [
         (KIND_VIEW, _("View")),
         (KIND_AUDIO, _("Audio")),
+        (KIND_LOGIN, _("Sign-in")),
     ]
 
     user = models.ForeignKey(
@@ -118,7 +120,34 @@ class ActivityLog(models.Model):
         related_name="activity_logs",
     )
     kind = models.CharField(max_length=10, choices=KIND_CHOICES, db_index=True)
+    # Where the visitor was, resolved from their IP (see dashboard.geo). Blank
+    # for rows recorded before this existed or when the lookup was unavailable.
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    country_code = models.CharField(max_length=2, blank=True, db_index=True)
+    country_name = models.CharField(max_length=100, blank=True)
+    city = models.CharField(max_length=100, blank=True)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    @classmethod
+    def record(cls, *, kind, user=None, video=None, request=None):
+        """Record an event, resolving the visitor's location from ``request``."""
+        ip_address = None
+        country_code = country_name = city = ""
+        if request is not None:
+            from .geo import location_for_request
+
+            ip_address, country_code, country_name, city = location_for_request(
+                request
+            )
+        return cls.objects.create(
+            kind=kind,
+            user=user,
+            video=video,
+            ip_address=ip_address,
+            country_code=country_code,
+            country_name=country_name,
+            city=city,
+        )
 
     class Meta:
         ordering = ["-created_at"]

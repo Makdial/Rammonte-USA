@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="{% static 'css/social.css' %}">
 <link rel="stylesheet" href="{% static 'css/manage.css' %}">
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 {% block content %}
 <div class="section-header">
@@ -42,6 +43,47 @@
         <span class="stat-label">{% trans "Audio plays" %}</span>
     </div>
 </div>
+
+<h2 class="dash-section-title">{% trans "Where the app is being used" %}</h2>
+<p class="section-subtitle">{% trans "Views, audio plays and sign-ins by country, recorded from the visitor's IP address when a video is viewed, an audio track is played or an administrator signs in." %}</p>
+
+{% if country_stats %}
+<div id="usage-map" class="usage-map" role="img" aria-label="{% trans 'Usage map' %}"></div>
+<script type="application/json" id="usageCountryData">{{ country_stats_json|safe }}</script>
+<div class="manage-table-wrap" style="margin-top: 16px;">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Country" %}</th><th>{% trans "Users" %}</th><th>{% trans "Video views" %}</th><th>{% trans "Audio plays" %}</th><th>{% trans "Sign-ins" %}</th><th>{% trans "Last seen" %}</th></tr></thead>
+        <tbody>
+            {% for row in country_stats %}
+            <tr>
+                <td>{{ row.name }} <span class="badge badge-secondary">{{ row.code }}</span></td>
+                <td>{{ row.users }}</td>
+                <td>{{ row.views }}</td>
+                <td>{{ row.audio }}</td>
+                <td>{{ row.logins }}</td>
+                <td>{{ row.last_seen|slice:":10" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if top_cities %}
+<h2 class="dash-section-title">{% trans "Top cities" %}</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "City" %}</th><th>{% trans "Country" %}</th><th>{% trans "Activity" %}</th></tr></thead>
+        <tbody>
+            {% for row in top_cities %}
+            <tr><td>{{ row.city }}</td><td>{{ row.country_name }}</td><td>{{ row.total }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% else %}
+<div class="empty-state"><p>{% trans "No location data yet. Locations are recorded from the visitor's IP address and will appear here after the first views and plays." %}</p></div>
+{% endif %}
 
 <h2 class="dash-section-title">{% trans "Top viewed videos" %}</h2>
 {% if top_views %}
@@ -97,4 +139,69 @@
         </tbody>
     </table>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+    var COORDS = {
+        SN: [14.7167, -17.4677], US: [39.8283, -98.5795], CA: [56.1304, -106.3468],
+        FR: [46.603, 2.2137], GB: [54.0, -2.5], IT: [42.8333, 12.8333],
+        ES: [40.4637, -3.5977], DE: [51.1657, 10.4515], BE: [50.5039, 4.4699],
+        NL: [52.1326, 5.2913], CH: [46.8182, 8.2275], SE: [60.1282, 18.6435],
+        NO: [60.472, -8.4689], DK: [56.2639, 9.5018], FI: [61.9241, 25.7482],
+        PT: [39.3999, -8.2245], IE: [53.4129, -8.2439], PL: [51.9194, 19.1451],
+        TR: [38.9637, 35.2433], MA: [31.7917, -7.0926], DZ: [28.0339, 1.6596],
+        TN: [33.8869, 9.5375], EG: [26.8206, 30.8025], LY: [26.3351, 17.2283],
+        ML: [17.5707, -2.9969], GN: [9.9456, -11.6966], CI: [7.54, -5.5471],
+        MR: [21.0079, -10.9408], GM: [13.4432, -16.5775], GW: [11.8037, -15.1804],
+        NG: [9.082, -8.6753], GH: [7.9465, -1.2123], CM: [5.651, -10.988],
+        BJ: [9.3077, 2.3158], BF: [12.2383, -1.6799], NE: [17.6078, 8.0817],
+        TD: [15.4542, 18.7322], CG: [-0.228, 15.8277], CD: [-2.88, 23.656],
+        GA: [-0.8037, 11.6094], ET: [9.145, 40.4897], KE: [-0.0236, 37.9062],
+        TZ: [-6.369, 34.8883], ZA: [-30.5595, 22.9375], AO: [-12.4988, 17.8677],
+        SD: [12.8628, 30.2176], SA: [23.8859, 45.0772], AE: [24.2, 54.4],
+        QA: [25.3548, 51.1839], LB: [33.8547, 35.8623], JO: [31.2468, 36.5979],
+        IQ: [33.2232, 43.6793], IR: [32.4279, 53.688], PK: [30.3753, 69.3451],
+        IN: [21.1275, 78.9629], CN: [35.8617, 104.1954], JP: [36.2048, 138.2529],
+        KR: [36.5, 127.9], AU: [-25.2744, 133.7751], NZ: [-41.7868, 172.7683],
+        BR: [-14.235, -51.9253], MX: [23.6345, -102.5528], AR: [-38.4169, -63.6167]
+    };
+    var el = document.getElementById("usage-map");
+    if (!el || typeof L === "undefined") return;
+    var stats = [];
+    try { stats = JSON.parse(document.getElementById("usageCountryData").textContent); } catch (e) { return; }
+    var map = L.map(el, {worldCopyJump: true}).setView([20, 0], 2);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 8
+    }).addTo(map);
+    var bounds = [];
+    stats.forEach(function (row) {
+        var latlng = COORDS[row.code];
+        if (!latlng) return;
+        bounds.push(latlng);
+        var popup = document.createElement("div");
+        var title = document.createElement("strong");
+        title.textContent = row.name + " (" + row.code + ")";
+        popup.appendChild(title);
+        [
+            "{% trans 'Video views' %}: " + row.views,
+            "{% trans 'Audio plays' %}: " + row.audio,
+            "{% trans 'Sign-ins' %}: " + row.logins,
+            "{% trans 'Users' %}: " + row.users,
+            "{% trans 'Last seen' %}: " + (row.last_seen || "").slice(0, 10)
+        ].forEach(function (line) {
+            popup.appendChild(document.createElement("br"));
+            popup.appendChild(document.createTextNode(line));
+        });
+        L.circleMarker(latlng, {
+            radius: Math.min(26, 6 + Math.sqrt(row.total) * 3),
+            color: "#b3001b", weight: 1.5, fillColor: "#e0243a", fillOpacity: 0.65
+        }).bindPopup(popup).addTo(map);
+    });
+    if (bounds.length) map.fitBounds(bounds, {padding: [30, 30], maxZoom: 4});
+})();
+</script>
 {% endblock %}

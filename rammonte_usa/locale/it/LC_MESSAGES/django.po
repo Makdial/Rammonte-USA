@@ -1727,3 +1727,43 @@ msgstr "Sì"
 
 msgid "views"
 msgstr "visualizzazioni"
+
+
+msgid "Activity"
+msgstr "Attività"
+
+msgid "Admin"
+msgstr "Amministrazione"
+
+msgid "Browse"
+msgstr "Sfoglia"
+
+msgid "City"
+msgstr "Città"
+
+msgid "Country"
+msgstr "Paese"
+
+msgid "Django admin"
+msgstr "Amministrazione Django"
+
+msgid "Last seen"
+msgstr "Ultima visita"
+
+msgid "No location data yet. Locations are recorded from the visitor's IP address and will appear here after the first views and plays."
+msgstr "Nessun dato di posizione ancora. Le posizioni vengono registrate dall'indirizzo IP del visitatore e appariranno qui dopo le prime visualizzazioni e ascolti."
+
+msgid "Sign-ins"
+msgstr "Accessi"
+
+msgid "Top cities"
+msgstr "Città principali"
+
+msgid "Usage map"
+msgstr "Mappa di utilizzo"
+
+msgid "Views, audio plays and sign-ins by country, recorded from the visitor's IP address when a video is viewed, an audio track is played or an administrator signs in."
+msgstr "Visualizzazioni, ascolti audio e accessi per paese, registrati dall'indirizzo IP del visitatore quando un video viene guardato, una traccia audio ascoltata o un amministratore accede."
+
+msgid "Where the app is being used"
+msgstr "Dove viene usata l'app"

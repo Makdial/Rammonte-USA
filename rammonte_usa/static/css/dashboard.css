@@ -455,3 +455,12 @@
         display: none;
     }
 }
+
+/* Usage map (where the app is being used, by country) */
+.usage-map {
+    height: 420px;
+    width: 100%;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: var(--radius-md, 12px);
+    z-index: 0;
+}

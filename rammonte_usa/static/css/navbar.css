@@ -222,6 +222,67 @@
     flex: none;
 }
 
+/* --- Grouped dropdown menus (Browse, Admin) ------------------------------ */
+
+.nav-item-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-toggle {
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.nav-caret {
+    font-size: 0.7em;
+    line-height: 1;
+    transition: transform var(--transition-fast);
+}
+
+.nav-item-dropdown.open .nav-caret {
+    transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    min-width: 220px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-secondary);
+    border: 1px solid var(--yt-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1001;
+}
+
+.nav-dropdown-menu[hidden] {
+    display: none;
+}
+
+.nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item:focus-visible {
+    background: var(--yt-hover);
+}
+
 /* --- Hamburger (hidden on desktop) --------------------------------------- */
 
 .nav-toggle {
@@ -321,6 +382,32 @@
         justify-content: center;
         text-align: center;
         padding: 12px 16px;
+    }
+
+    /* Grouped menus open inline in the mobile panel instead of floating. */
+    .nav-item-dropdown {
+        position: static;
+        width: 100%;
+    }
+
+    .nav-dropdown-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-dropdown-menu {
+        position: static;
+        min-width: 0;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 0 0 4px 16px;
+    }
+
+    .nav-dropdown-item {
+        justify-content: flex-start;
+        padding: 10px 12px;
     }
 
     .nav-username {

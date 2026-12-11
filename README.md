@@ -31,6 +31,10 @@ set). Only administrators can upload videos; every visitor can browse and play t
   the home page (`?category=<slug>` or `/category/<slug>/`). Administrators
   create, edit and delete categories from **Dashboard → Categories** (or Django
   admin) and assign them on the upload/edit forms; a video can carry several.
+- **Usage map**: Dashboard → Usage shows where the app is being used — video
+  views, audio plays and sign-ins by country (and top cities), resolved from
+  the visitor's IP address and plotted on a world map. Disable the lookups
+  with `USAGE_GEOIP_ENABLED=0`.
 - **Orators**: profile pages (`/orators/`) for the speakers behind the talks,
   with biography, achievements and their videos. Administrators link videos to
   an orator on the upload/edit forms or in Django admin.
