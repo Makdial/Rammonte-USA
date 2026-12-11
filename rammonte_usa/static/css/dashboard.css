@@ -471,3 +471,19 @@
     height: auto;
     padding: 16px;
 }
+
+/* Activity-count label pinned above each country marker */
+.usage-map-label {
+    background: #c81e1e;
+    border: none;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 1px 7px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.usage-map-label::before {
+    display: none;
+}

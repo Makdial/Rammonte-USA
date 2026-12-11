@@ -203,15 +203,20 @@
     // One whole-world view: never zoom in to the points, so connecting
     // countries are always seen in their place on the full map.
     var map = L.map(el, {worldCopyJump: true, minZoom: 2}).setView([20, 0], 2);
-    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    var tileSources = [
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+    ];
+    var tiles = L.tileLayer(tileSources[0], {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 8
+        maxZoom: 18,
+        subdomains: "abcd"
     });
-    var tileFallbackUsed = false;
+    var tileStage = 0;
     tiles.on("tileerror", function () {
-        if (tileFallbackUsed) return;
-        tileFallbackUsed = true;
-        tiles.setUrl("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");
+        tileStage++;
+        if (tileStage < tileSources.length) tiles.setUrl(tileSources[tileStage]);
     });
     tiles.addTo(map);
     stats.forEach(function (row) {
@@ -231,10 +236,15 @@
             popup.appendChild(document.createElement("br"));
             popup.appendChild(document.createTextNode(line));
         });
-        L.circleMarker(latlng, {
+        var marker = L.circleMarker(latlng, {
             radius: Math.min(26, 6 + Math.sqrt(row.total) * 3),
             color: "#b3001b", weight: 1.5, fillColor: "#e0243a", fillOpacity: 0.65
-        }).bindPopup(popup).addTo(map);
+        }).bindPopup(popup);
+        // Permanent label so the activity count is readable at a glance.
+        marker.bindTooltip(String(row.total), {
+            permanent: true, direction: "top", className: "usage-map-label", opacity: 1
+        });
+        marker.addTo(map);
     });
     } catch (e) { showFallback(); }
     }
