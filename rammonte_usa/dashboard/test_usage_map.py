@@ -119,6 +119,10 @@ class UsageMapTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Where the app is being used")
         self.assertContains(response, 'id="usage-map"')
+        # Exactly one map, always showing the whole world (never zoomed to the points).
+        self.assertEqual(response.content.decode().count('id="usage-map"'), 1)
+        self.assertContains(response, "minZoom: 2")
+        self.assertNotContains(response, "fitBounds")
         # Leaflet is self-hosted first, then CDN fallbacks — never a silent blank box.
         self.assertContains(response, "vendor/leaflet/leaflet")
         self.assertContains(response, "cdnjs.cloudflare.com/ajax/libs/leaflet")
