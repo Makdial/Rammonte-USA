@@ -11,6 +11,19 @@ from .subtitles import CAPTION_LANGUAGES, language_choices
 logger = logging.getLogger(__name__)
 
 
+# The default categories published on https://fazakkirdmwm.com, in display order.
+DEFAULT_CATEGORIES = [
+    ("Mawlid", "mawlid"),
+    ("UR", "ur"),
+    ("Eveil", "eveil"),
+    ("Nafar Ndund", "nafar-ndund"),
+    ("Unicite de Dieu", "unicite-de-dieu"),
+    ("Yawmoul Mourchid", "yawmoul-mourchid"),
+    ("Conferences", "conferences"),
+    ("Extraits < 30 mns", "extraits-30-mns"),
+]
+
+
 class Category(models.Model):
     """Categories for classifying videos, mirroring the Fazakkir website structure."""
     name = models.CharField(max_length=100, unique=True, verbose_name="Category name")
@@ -25,6 +38,38 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
+
+    @classmethod
+    def seed_defaults(cls):
+        """Bring back any missing default categories; return ``(created, existing)``.
+
+        Existing rows keep their name, description and — importantly — their
+        video assignments; only a missing default is recreated (with its
+        Fazakkir order), and an existing default's order is put back to the
+        published one. Categories an administrator created themselves are
+        never touched.
+        """
+        from django.db import IntegrityError
+
+        created = 0
+        existing = 0
+        for order, (name, slug) in enumerate(DEFAULT_CATEGORIES, start=1):
+            try:
+                category, was_created = cls.objects.get_or_create(
+                    slug=slug, defaults={"name": name, "order": order}
+                )
+            except IntegrityError:
+                # A category with this name already exists under another slug.
+                existing += 1
+                continue
+            if was_created:
+                created += 1
+            else:
+                existing += 1
+                if category.order != order:
+                    category.order = order
+                    category.save(update_fields=["order"])
+        return created, existing
 
 
 class Video(models.Model):

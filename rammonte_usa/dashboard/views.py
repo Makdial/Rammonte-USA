@@ -163,6 +163,26 @@ def categories(request):
 
 @write_required
 @require_POST
+def restore_default_categories(request):
+    """Bring back the default Fazakkir categories an admin may have deleted.
+
+    Existing categories (including ones created in the dashboard) and their
+    video assignments are left exactly as they are.
+    """
+    created, _existing = Category.seed_defaults()
+    if created:
+        messages.success(
+            request,
+            _("%(created)s of the default categories were missing and have been brought back.")
+            % {"created": created},
+        )
+    else:
+        messages.success(request, _("All default Fazakkir categories are already there."))
+    return redirect("dashboard:categories")
+
+
+@write_required
+@require_POST
 def delete_category(request):
     """Delete a category. Videos are kept; they just lose the category."""
     category_id = request.POST.get("id")

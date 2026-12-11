@@ -19,5 +19,6 @@ urlpatterns = [
     path("storage/settings/", views.settings_update, name="settings"),
     path("storage/test-email/", views.test_email, name="test_email"),
     path("categories/", views.categories, name="categories"),
+    path("categories/restore-defaults/", views.restore_default_categories, name="restore_default_categories"),
     path("categories/delete/", views.delete_category, name="delete_category"),
 ]

@@ -8,6 +8,15 @@ class CategoryAdmin(admin.ModelAdmin):
     list_display = ("name", "slug", "order")
     list_editable = ("order",)
     search_fields = ("name", "slug")
+    actions = ["restore_default_categories"]
+
+    @admin.action(description="Restore the default Fazakkir categories")
+    def restore_default_categories(self, request, queryset):
+        created, existing = Category.seed_defaults()
+        self.message_user(
+            request,
+            f"{created} default categories restored, {existing} already present.",
+        )
 
 
 @admin.register(Video)

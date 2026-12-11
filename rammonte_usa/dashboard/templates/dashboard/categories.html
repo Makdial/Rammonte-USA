@@ -16,6 +16,14 @@
 
 {% include 'dashboard/_tabs.html' %}
 
+{% if can_write %}
+<form method="post" action="{% url 'dashboard:restore_default_categories' %}" class="dash-form" style="margin-bottom: 16px;">
+    {% csrf_token %}
+    <button type="submit" class="btn-outline">{% trans "Restore the default Fazakkir categories" %}</button>
+    <span class="muted">{% trans "Bring back Mawlid, UR, Eveil, Nafar Ndund, Unicite de Dieu, Yawmoul Mourchid, Conferences and Extraits < 30 mns if they are missing. Categories you created are kept." %}</span>
+</form>
+{% endif %}
+
 <div class="manage-table-wrap">
     <table class="manage-table">
         <thead>

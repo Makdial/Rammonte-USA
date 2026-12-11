@@ -1768,3 +1768,16 @@ msgstr "Vues, écoutes audio et connexions par pays, enregistrées à partir de 
 
 msgid "Where the app is being used"
 msgstr "Où l'application est utilisée"
+
+
+msgid "%(created)s of the default categories were missing and have been brought back."
+msgstr "%(created)s des catégories par défaut manquaient et ont été restaurées."
+
+msgid "All default Fazakkir categories are already there."
+msgstr "Toutes les catégories Fazakkir par défaut sont déjà présentes."
+
+msgid "Bring back Mawlid, UR, Eveil, Nafar Ndund, Unicite de Dieu, Yawmoul Mourchid, Conferences and Extraits < 30 mns if they are missing. Categories you created are kept."
+msgstr "Ramène Mawlid, UR, Eveil, Nafar Ndund, Unicite de Dieu, Yawmoul Mourchid, Conferences et Extraits < 30 mns s'ils manquent. Vos catégories personnalisées sont conservées."
+
+msgid "Restore the default Fazakkir categories"
+msgstr "Restaurer les catégories Fazakkir par défaut"

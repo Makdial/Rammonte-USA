@@ -31,6 +31,9 @@ set). Only administrators can upload videos; every visitor can browse and play t
   the home page (`?category=<slug>` or `/category/<slug>/`). Administrators
   create, edit and delete categories from **Dashboard → Categories** (or Django
   admin) and assign them on the upload/edit forms; a video can carry several.
+  If the defaults ever go missing, Dashboard → Categories has a one-click
+  "Restore the default Fazakkir categories" (or run `manage.py seedcategories`);
+  categories admins created themselves are always kept.
 - **Usage map**: Dashboard → Usage shows where the app is being used — video
   views, audio plays and sign-ins by country (and top cities), resolved from
   the visitor's IP address and plotted on a world map. Disable the lookups

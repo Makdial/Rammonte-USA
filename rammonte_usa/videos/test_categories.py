@@ -1,6 +1,9 @@
 """Categories as on fazakkirdmwm.com: seeding, filtering, assignment, dashboard CRUD."""
 
+from io import StringIO
+
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -162,3 +165,60 @@ class DashboardCategoryTests(TestCase):
         self.assertFalse(Category.objects.filter(slug="mawlid").exists())
         self.assertTrue(Video.objects.filter(id=self.video.id).exists())
         self.assertEqual(self.video.categories.count(), 0)
+
+
+class RestoreDefaultCategoriesTests(TestCase):
+    """Bringing the same Fazakkir categories back after they were removed."""
+
+    def setUp(self):
+        self.admin = make_user("root", is_staff=True, is_superuser=True)
+
+    def test_seed_defaults_recreates_missing_ones(self):
+        Category.objects.filter(slug__in=["mawlid", "conferences"]).delete()
+        created, existing = Category.seed_defaults()
+        self.assertEqual((created, existing), (2, 6))
+        conferences = Category.objects.get(slug="conferences")
+        self.assertEqual((conferences.name, conferences.order), ("Conferences", 7))
+        # Idempotent: a second run recreates nothing.
+        self.assertEqual(Category.seed_defaults(), (0, 8))
+
+    def test_seed_defaults_keeps_custom_categories_and_names(self):
+        custom = Category.objects.create(name="My Talks", slug="my-talks", order=42)
+        mawlid = Category.objects.get(slug="mawlid")
+        mawlid.name = "Mawlid Renamed"
+        mawlid.order = 99
+        mawlid.save(update_fields=["name", "order"])
+
+        Category.seed_defaults()
+
+        self.assertTrue(Category.objects.filter(id=custom.id).exists())
+        mawlid.refresh_from_db()
+        self.assertEqual(mawlid.name, "Mawlid Renamed")  # admin's name kept
+        self.assertEqual(mawlid.order, 1)  # published order put back
+
+    def test_dashboard_restore_button_brings_them_back(self):
+        Category.objects.filter(slug__in=["ur", "eveil"]).delete()
+        self.client.login(username="root", password="pw12345678")
+        response = self.client.post(reverse("dashboard:restore_default_categories"))
+        self.assertRedirects(response, reverse("dashboard:categories"))
+        for slug in ("ur", "eveil"):
+            self.assertTrue(Category.objects.filter(slug=slug).exists(), slug)
+
+    def test_member_cannot_restore_defaults(self):
+        Category.objects.filter(slug="ur").delete()
+        make_user("member")
+        self.client.login(username="member", password="pw12345678")
+        self.client.post(reverse("dashboard:restore_default_categories"))
+        self.assertFalse(Category.objects.filter(slug="ur").exists())
+
+    def test_categories_page_offers_restore_to_admins(self):
+        self.client.login(username="root", password="pw12345678")
+        response = self.client.get(reverse("dashboard:categories"))
+        self.assertContains(response, "Restore the default Fazakkir categories")
+
+    def test_seedcategories_command(self):
+        Category.objects.filter(slug="eveil").delete()
+        out = StringIO()
+        call_command("seedcategories", stdout=out)
+        self.assertTrue(Category.objects.filter(slug="eveil").exists())
+        self.assertIn("Restored 1", out.getvalue())
