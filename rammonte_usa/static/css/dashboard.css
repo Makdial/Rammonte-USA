@@ -487,3 +487,27 @@
 .usage-map-label::before {
     display: none;
 }
+
+/* Bulk categorize toolbar on the dashboard Videos page */
+.bulk-categorize {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+.bulk-categorize label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.bulk-categorize .bulk-action {
+    flex-direction: row;
+    align-items: center;
+    font-weight: 400;
+    padding-bottom: 8px;
+}

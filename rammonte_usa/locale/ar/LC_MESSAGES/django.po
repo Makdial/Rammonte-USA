@@ -1898,3 +1898,31 @@ msgstr "تم تحديث الفئة الفرعية."
 
 msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
 msgstr "هذا يحذف الفئة الفرعية. وتبقى مقاطع الفيديو كما هي؛ فهي تفقد هذه الفئة الفرعية فقط."
+
+
+msgid "%(count)s videos updated."
+msgstr "تم تحديث %(count)s مقطع فيديو."
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Categorize selected"
+msgstr "تصنيف المحدد"
+
+msgid "Choose a category or a subcategory first."
+msgstr "اختر فئة أو فئة فرعية أولًا."
+
+msgid "No subcategory"
+msgstr "لا توجد فئة فرعية"
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Select all"
+msgstr "تحديد الكل"
+
+msgid "Select at least one video."
+msgstr "اختر مقطع فيديو واحدًا على الأقل."

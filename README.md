@@ -37,7 +37,9 @@ set). Only administrators can upload videos; every visitor can browse and play t
   categories admins created themselves are always kept. Every category can
   also have optional **subcategories** (managed on the same dashboard page,
   assigned on upload/edit forms, offered as a second filter row under the
-  selected category); no video ever has to carry one.
+  selected category); no video ever has to carry one. Existing videos can also
+  be categorized in bulk from Dashboard → Videos (tick videos, pick a category
+  and/or subcategory, then Add, Replace or Remove).
 - **Usage map**: Dashboard → Usage shows where the app is being used — video
   views, audio plays and sign-ins by country (and top cities), resolved from
   the visitor's IP address and plotted on a world map. Disable the lookups

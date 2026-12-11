@@ -1876,3 +1876,31 @@ msgstr "Sottocategoria aggiornata."
 
 msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
 msgstr "Questo elimina la sottocategoria. I video vengono conservati; perdono solo questa sottocategoria."
+
+
+msgid "%(count)s videos updated."
+msgstr "%(count)s video aggiornati."
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "Apply"
+msgstr "Applica"
+
+msgid "Categorize selected"
+msgstr "Categorizza selezionati"
+
+msgid "Choose a category or a subcategory first."
+msgstr "Scegli prima una categoria o sottocategoria."
+
+msgid "No subcategory"
+msgstr "Nessuna sottocategoria"
+
+msgid "Replace"
+msgstr "Sostituisci"
+
+msgid "Select all"
+msgstr "Seleziona tutto"
+
+msgid "Select at least one video."
+msgstr "Seleziona almeno un video."

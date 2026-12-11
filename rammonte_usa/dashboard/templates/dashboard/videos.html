@@ -81,10 +81,41 @@
 </form>
 
 {% if rows %}
+{% if can_write %}
+<form method="post" action="{% url 'dashboard:bulk_categorize' %}" id="bulkCategorizeForm">
+    {% csrf_token %}
+    <div class="bulk-categorize">
+        <strong>{% trans "Categorize selected" %}</strong>
+        <label>
+            <span>{% trans "Category" %}</span>
+            <select name="category_id" class="form-input">
+                <option value="">—</option>
+                {% for cat in categories %}<option value="{{ cat.id }}">{{ cat.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>{% trans "Subcategory" %}</span>
+            <select name="subcategory_id" class="form-input">
+                <option value="">{% trans "No subcategory" %}</option>
+                {% regroup subcategory_list by category as subcategory_groups %}
+                {% for group in subcategory_groups %}
+                <optgroup label="{{ group.grouper.name }}">
+                    {% for sub in group.list %}<option value="{{ sub.id }}">{{ sub.name }}</option>{% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="bulk-action"><input type="radio" name="action" value="add" checked> {% trans "Add" %}</label>
+        <label class="bulk-action"><input type="radio" name="action" value="replace"> {% trans "Replace" %}</label>
+        <label class="bulk-action"><input type="radio" name="action" value="remove"> {% trans "Remove" %}</label>
+        <button type="submit" class="btn-small btn-primary">{% trans "Apply" %}</button>
+    </div>
+{% endif %}
 <div class="manage-table-wrap">
     <table class="manage-table">
         <thead>
             <tr>
+                {% if can_write %}<th><input type="checkbox" data-select-all aria-label="{% trans 'Select all' %}"></th>{% endif %}
                 <th>{% trans "Video" %}</th>
                 <th>{% trans "Uploader" %}</th>
                 <th>{% trans "Views" %}</th>
@@ -99,6 +130,7 @@
         <tbody>
             {% for row in rows %}
             <tr data-video="{{ row.video.id }}">
+                {% if can_write %}<td><input type="checkbox" name="video_ids" value="{{ row.video.id }}" class="bulk-video-select"></td>{% endif %}
                 <td>
                     <a href="{% url 'videos:detail' row.video.id %}">{{ row.video.title }}</a>
                 </td>
@@ -137,6 +169,7 @@
         </tbody>
     </table>
 </div>
+{% if can_write %}</form>{% endif %}
 {% else %}
 <div class="empty-state">
     <span class="empty-icon">🎬</span>
@@ -230,6 +263,24 @@ if (generateSubtitlesBtn) {
             .then(r => r.json())
             .then(() => pollSubtitles())
             .catch(() => { generateSubtitlesBtn.disabled = false; });
+    });
+}
+
+// --- Bulk categorize ---------------------------------------------------------
+const bulkSelectAll = document.querySelector("[data-select-all]");
+const bulkBoxes = () => [...document.querySelectorAll(".bulk-video-select")];
+if (bulkSelectAll) {
+    bulkSelectAll.addEventListener("change", () => {
+        bulkBoxes().forEach(box => { box.checked = bulkSelectAll.checked; });
+    });
+}
+const bulkForm = document.getElementById("bulkCategorizeForm");
+if (bulkForm) {
+    bulkForm.addEventListener("submit", (event) => {
+        if (!bulkBoxes().some(box => box.checked)) {
+            event.preventDefault();
+            alert("{% trans 'Select at least one video.' %}");
+        }
     });
 }
 </script>

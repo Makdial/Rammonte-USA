@@ -461,6 +461,9 @@ def video_manage(request):
             Q(title__icontains=query) | Q(user__username__icontains=query)
         )
     videos, sort_key = apply_sort(videos, request.GET.get("sort"))
+    subcategory_list = SubCategory.objects.select_related("category").order_by(
+        "category__order", "category__name", "order", "name"
+    )
 
     rows = []
     for video in videos:
@@ -490,12 +493,76 @@ def video_manage(request):
             "query": query,
             "sort": sort_key,
             "sort_options": sort_options(),
+            "categories": Category.objects.order_by("order", "name"),
+            "subcategory_list": subcategory_list,
             "total_videos": len(rows),
             "missing_audio": eligible_audio_queryset().count(),
             "no_audio_count": Video.objects.filter(audio_status="none").count(),
             "active_tab": "videos",
         },
     )
+
+
+@write_required
+@require_POST
+def bulk_categorize(request):
+    """Categorize many existing videos at once from the Videos page.
+
+    ``action=add`` adds the chosen category/subcategory, ``replace`` sets
+    exactly the chosen ones, and ``remove`` takes the chosen ones away.
+    A subcategory always implies its parent category.
+    """
+    ids = []
+    for raw in request.POST.getlist("video_ids"):
+        try:
+            ids.append(int(raw))
+        except (TypeError, ValueError):
+            continue
+    videos = Video.objects.filter(id__in=ids)
+    if not videos.exists():
+        messages.error(request, _("Select at least one video."))
+        return redirect("dashboard:videos")
+
+    action = request.POST.get("action") or "add"
+    if action not in ("add", "replace", "remove"):
+        action = "add"
+
+    category = Category.objects.filter(pk=request.POST.get("category_id")).first()
+    subcategory = (
+        SubCategory.objects.select_related("category")
+        .filter(pk=request.POST.get("subcategory_id"))
+        .first()
+    )
+    if not category and not subcategory:
+        messages.error(request, _("Choose a category or a subcategory first."))
+        return redirect("dashboard:videos")
+
+    count = videos.count()
+    for video in videos:
+        if action == "add":
+            if category:
+                video.categories.add(category)
+            if subcategory:
+                video.subcategories.add(subcategory)
+                video.categories.add(subcategory.category)
+        elif action == "replace":
+            category_ids = set()
+            if category:
+                category_ids.add(category.id)
+            if subcategory:
+                category_ids.add(subcategory.category_id)
+            video.subcategories.set([subcategory] if subcategory else [])
+            video.categories.set(category_ids)
+        else:  # remove
+            if subcategory:
+                video.subcategories.remove(subcategory)
+            if category:
+                # A subcategory without its parent category would be orphaned.
+                video.subcategories.remove(*category.subcategories.all())
+                video.categories.remove(category)
+
+    messages.success(request, _("%(count)s videos updated.") % {"count": count})
+    return redirect("dashboard:videos")
 
 
 @read_required

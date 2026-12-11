@@ -7,6 +7,7 @@ app_name = "dashboard"
 urlpatterns = [
     path("", views.home, name="home"),
     path("videos/", views.video_manage, name="videos"),
+    path("videos/categorize/", views.bulk_categorize, name="bulk_categorize"),
     path("videos/order/", views.video_order, name="video_order"),
     path("videos/order/save/", views.video_order_save, name="video_order_save"),
     path("videos/audio/generate/", views.audio_generate, name="audio_generate"),

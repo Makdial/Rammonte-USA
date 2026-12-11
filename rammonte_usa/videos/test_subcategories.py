@@ -1,6 +1,9 @@
 """Optional subcategories under every category: CRUD, assignment, filtering."""
 
+from unittest import mock
+
 from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
@@ -188,3 +191,117 @@ class SubCategoryAssignmentAndFilterTests(TestCase):
         response = self.client.get(reverse("videos:detail", args=[self.with_sub.id]))
         self.assertContains(response, "Ziaara")
         self.assertContains(response, "subcategory=ziaara")
+
+
+class BulkCategorizeTests(TestCase):
+    """Dashboard bulk categorize for existing videos."""
+
+    def setUp(self):
+        self.admin = make_user("root", is_staff=True, is_superuser=True)
+        self.client.login(username="root", password="pw12345678")
+        self.mawlid = Category.objects.get(slug="mawlid")
+        self.ur = Category.objects.get(slug="ur")
+        self.ziaara = SubCategory.objects.create(
+            category=self.mawlid, name="Ziaara", slug="ziaara"
+        )
+        self.one = make_video(self.admin, "One")
+        self.two = make_video(self.admin, "Two")
+        self.three = make_video(self.admin, "Three")
+
+    def bulk(self, ids, **extra):
+        payload = {"video_ids": [str(i) for i in ids]}
+        payload.update(extra)
+        return self.client.post(reverse("dashboard:bulk_categorize"), payload)
+
+    def test_add_category_and_subcategory_to_selected_only(self):
+        response = self.bulk(
+            [self.one.id, self.two.id],
+            action="add",
+            category_id=str(self.mawlid.id),
+            subcategory_id=str(self.ziaara.id),
+        )
+        self.assertRedirects(response, reverse("dashboard:videos"))
+        for video in (self.one, self.two):
+            self.assertEqual([c.slug for c in video.categories.all()], ["mawlid"])
+            self.assertEqual(list(video.subcategories.all()), [self.ziaara])
+        self.assertEqual(self.three.categories.count(), 0)
+
+    def test_replace_with_only_subcategory_adds_parent(self):
+        self.one.categories.add(self.ur)
+        self.bulk([self.one.id], action="replace", subcategory_id=str(self.ziaara.id))
+        self.one.refresh_from_db()
+        self.assertEqual([c.slug for c in self.one.categories.all()], ["mawlid"])
+        self.assertEqual(list(self.one.subcategories.all()), [self.ziaara])
+
+    def test_remove_subcategory_then_category(self):
+        self.one.categories.add(self.mawlid)
+        self.one.subcategories.add(self.ziaara)
+        self.bulk([self.one.id], action="remove", subcategory_id=str(self.ziaara.id))
+        self.assertEqual(self.one.subcategories.count(), 0)
+        self.assertEqual([c.slug for c in self.one.categories.all()], ["mawlid"])
+
+        self.one.subcategories.add(self.ziaara)
+        self.bulk([self.one.id], action="remove", category_id=str(self.mawlid.id))
+        self.assertEqual(self.one.categories.count(), 0)
+        self.assertEqual(self.one.subcategories.count(), 0)
+
+    def test_no_selection_changes_nothing(self):
+        self.bulk([], action="add", category_id=str(self.mawlid.id))
+        self.assertEqual(self.one.categories.count(), 0)
+
+    def test_member_cannot_bulk_categorize(self):
+        self.client.logout()
+        make_user("member")
+        self.client.login(username="member", password="pw12345678")
+        self.bulk([self.one.id], action="add", category_id=str(self.mawlid.id))
+        self.assertEqual(self.one.categories.count(), 0)
+
+
+class UploadCategorizationTests(TestCase):
+    """Category/subcategory choices made on the upload form are kept."""
+
+    def setUp(self):
+        self.admin = make_user("uploader", is_staff=True, is_superuser=True)
+        self.client.login(username="uploader", password="pw12345678")
+        self.mawlid = Category.objects.get(slug="mawlid")
+        self.ur = Category.objects.get(slug="ur")
+        self.ziaara = SubCategory.objects.create(
+            category=self.mawlid, name="Ziaara", slug="ziaara"
+        )
+
+    def audio_post(self, **extra):
+        payload = {
+            "media_type": "audio",
+            "title": "Categorised upload",
+            "description": "",
+            "audio_file": SimpleUploadedFile(
+                "talk.mp3", b"ID3\x03\x00fake", content_type="audio/mpeg"
+            ),
+        }
+        payload.update(extra)
+        return self.client.post(reverse("videos:upload_submit"), payload)
+
+    @mock.patch("videos.views.get_duration", return_value=0.0)
+    @mock.patch("videos.views.upload_audio")
+    def test_upload_keeps_category_and_subcategory(self, upload_audio, _duration):
+        upload_audio.return_value = {"path": "audio/talk.mp3", "url": ""}
+        response = self.audio_post(
+            categories=[str(self.ur.id)], subcategories=[str(self.ziaara.id)]
+        )
+        self.assertTrue(response.json()["success"])
+        video = Video.objects.get()
+        self.assertEqual(list(video.subcategories.all()), [self.ziaara])
+        # The subcategory's parent (Mawlid) is added alongside the chosen UR.
+        self.assertEqual(
+            sorted(c.slug for c in video.categories.all()), ["mawlid", "ur"]
+        )
+
+    @mock.patch("videos.views.get_duration", return_value=0.0)
+    @mock.patch("videos.views.upload_audio")
+    def test_upload_without_categories_is_fine(self, upload_audio, _duration):
+        upload_audio.return_value = {"path": "audio/talk.mp3", "url": ""}
+        response = self.audio_post()
+        self.assertTrue(response.json()["success"])
+        video = Video.objects.get()
+        self.assertEqual(video.categories.count(), 0)
+        self.assertEqual(video.subcategories.count(), 0)
