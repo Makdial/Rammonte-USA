@@ -1830,3 +1830,7 @@ msgstr "ترتيب حسب"
 
 msgid "Title Z–A"
 msgstr "العنوان ي–أ"
+
+
+msgid "The map could not be loaded. The table below shows the same data."
+msgstr "تعذر تحميل الخريطة. يعرض الجدول أدناه نفس البيانات."

@@ -26,6 +26,15 @@ class GeoLookupTests(TestCase):
         request = self.factory.get("/", HTTP_X_FORWARDED_FOR="203.0.113.9, 10.0.0.1")
         self.assertEqual(geo.client_ip(request), "203.0.113.9")
 
+    def test_client_ip_prefers_first_public_hop(self):
+        # A proxy that prepends its own private address must not hide the
+        # real visitor behind it (that was yielding no country at all).
+        request = self.factory.get(
+            "/", HTTP_X_FORWARDED_FOR="192.168.1.1, 8.8.8.8, 10.0.0.1",
+            REMOTE_ADDR="127.0.0.1",
+        )
+        self.assertEqual(geo.client_ip(request), "8.8.8.8")
+
     def test_client_ip_falls_back_to_remote_addr(self):
         request = self.factory.get("/", REMOTE_ADDR="198.51.100.4")
         self.assertEqual(geo.client_ip(request), "198.51.100.4")
@@ -110,6 +119,10 @@ class UsageMapTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Where the app is being used")
         self.assertContains(response, 'id="usage-map"')
+        # Leaflet is loaded from a CDN with fallbacks, never a silent blank box.
+        self.assertContains(response, "cdnjs.cloudflare.com/ajax/libs/leaflet")
+        self.assertContains(response, "cdn.jsdelivr.net/npm/leaflet")
+        self.assertContains(response, "map could not be loaded")
         self.assertContains(response, "Senegal")
         self.assertContains(response, "United States")
         self.assertContains(response, "Dakar")

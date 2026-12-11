@@ -1809,3 +1809,7 @@ msgstr "Trier par"
 
 msgid "Title Z–A"
 msgstr "Titre Z–A"
+
+
+msgid "The map could not be loaded. The table below shows the same data."
+msgstr "La carte n'a pas pu être chargée. Le tableau ci-dessous présente les mêmes données."

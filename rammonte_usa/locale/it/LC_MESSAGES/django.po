@@ -1808,3 +1808,7 @@ msgstr "Ordina per"
 
 msgid "Title Z–A"
 msgstr "Titolo Z–A"
+
+
+msgid "The map could not be loaded. The table below shows the same data."
+msgstr "Impossibile caricare la mappa. La tabella qui sotto mostra gli stessi dati."

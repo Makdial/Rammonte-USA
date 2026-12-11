@@ -23,7 +23,12 @@ _LOOKUP_URL = "http://ip-api.com/json/{ip}?fields=status,country,countryCode,cit
 
 
 def client_ip(request):
-    """The visitor's IP address, honouring a proxy's X-Forwarded-For header."""
+    """The visitor's IP address, honouring a proxy's X-Forwarded-For header.
+
+    Behind a proxy the chain is ``client, proxy, proxy…``, but some proxies
+    prepend their own internal address, so the first *public* address in the
+    chain wins; if every hop is private, the first valid address is used.
+    """
     if request is None:
         return None
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR") or ""
@@ -31,12 +36,16 @@ def client_ip(request):
     remote = (request.META.get("REMOTE_ADDR") or "").strip()
     if remote:
         candidates.append(remote)
+    valid = []
     for candidate in candidates:
         try:
-            return str(ipaddress.ip_address(candidate))
+            valid.append(ipaddress.ip_address(candidate))
         except ValueError:
             continue
-    return None
+    for address in valid:
+        if address.is_global:
+            return str(address)
+    return str(valid[0]) if valid else None
 
 
 @lru_cache(maxsize=4096)

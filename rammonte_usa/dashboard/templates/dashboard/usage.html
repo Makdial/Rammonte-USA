@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="{% static 'css/social.css' %}">
 <link rel="stylesheet" href="{% static 'css/manage.css' %}">
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 {% block content %}
@@ -142,9 +143,34 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
+    var LEAFLET_SOURCES = [
+        "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+        "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    ];
+    var FALLBACK_MESSAGE = "{% trans 'The map could not be loaded. The table below shows the same data.' %}";
+    var el = document.getElementById("usage-map");
+    if (!el) return;
+
+    function showFallback() {
+        el.textContent = FALLBACK_MESSAGE;
+        el.classList.add("usage-map-fallback");
+    }
+
+    function loadLeaflet(index) {
+        if (typeof L !== "undefined") { initMap(); return; }
+        if (index >= LEAFLET_SOURCES.length) { showFallback(); return; }
+        var script = document.createElement("script");
+        script.src = LEAFLET_SOURCES[index];
+        script.onload = function () {
+            if (typeof L !== "undefined") initMap();
+            else loadLeaflet(index + 1);
+        };
+        script.onerror = function () { loadLeaflet(index + 1); };
+        document.head.appendChild(script);
+    }
     var COORDS = {
         SN: [14.7167, -17.4677], US: [39.8283, -98.5795], CA: [56.1304, -106.3468],
         FR: [46.603, 2.2137], GB: [54.0, -2.5], IT: [42.8333, 12.8333],
@@ -168,15 +194,22 @@
         KR: [36.5, 127.9], AU: [-25.2744, 133.7751], NZ: [-41.7868, 172.7683],
         BR: [-14.235, -51.9253], MX: [23.6345, -102.5528], AR: [-38.4169, -63.6167]
     };
-    var el = document.getElementById("usage-map");
-    if (!el || typeof L === "undefined") return;
+    function initMap() {
+    try {
     var stats = [];
-    try { stats = JSON.parse(document.getElementById("usageCountryData").textContent); } catch (e) { return; }
+    try { stats = JSON.parse(document.getElementById("usageCountryData").textContent); } catch (e) { showFallback(); return; }
     var map = L.map(el, {worldCopyJump: true}).setView([20, 0], 2);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 8
-    }).addTo(map);
+    });
+    var tileFallbackUsed = false;
+    tiles.on("tileerror", function () {
+        if (tileFallbackUsed) return;
+        tileFallbackUsed = true;
+        tiles.setUrl("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");
+    });
+    tiles.addTo(map);
     var bounds = [];
     stats.forEach(function (row) {
         var latlng = COORDS[row.code];
@@ -202,6 +235,9 @@
         }).bindPopup(popup).addTo(map);
     });
     if (bounds.length) map.fitBounds(bounds, {padding: [30, 30], maxZoom: 4});
+    } catch (e) { showFallback(); }
+    }
+    loadLeaflet(0);
 })();
 </script>
 {% endblock %}

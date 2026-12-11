@@ -463,4 +463,11 @@
     border: 1px solid var(--border-color, #ddd);
     border-radius: var(--radius-md, 12px);
     z-index: 0;
+    /* Leaflet misplaces its panes in a right-to-left page; pin the map LTR. */
+    direction: ltr;
+}
+
+.usage-map-fallback {
+    height: auto;
+    padding: 16px;
 }
