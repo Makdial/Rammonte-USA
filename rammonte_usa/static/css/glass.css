@@ -34,8 +34,11 @@
 }
 .nav-link:hover { transform: translateY(-1px); }
 
-/* Surfaces: any element whose class contains these tokens becomes glass */
-[class*="card"],
+/* Surfaces: any element whose class contains these tokens becomes glass.
+   The video card's own pieces are excluded: videos.css gives the wrap its
+   surface and the avatar its gradient (the blanket rule used to paint the
+   avatar glass-white, hiding its letter). */
+[class*="card"]:not(.video-card-wrap):not(.video-card):not(.video-card-body):not(.video-card-text):not(.video-card-avatar),
 [class*="panel"],
 [class*="container"],
 [class*="wrapper"],
@@ -76,32 +79,31 @@
 .manage-table tr:hover td { background: var(--yt-hover) !important; }
 
 /* Wrappers stay transparent to avoid double glass */
-.video-card-wrap, .thumb-wrapper { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-/* Uniform card sizing */
+.thumb-wrapper { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* Uniform card sizing (the wrap's own surface lives in videos.css) */
 .video-card-wrap { min-height: 100%; display: flex; flex-direction: column; }
-.video-card { flex: 1 1 auto; display: flex; flex-direction: column; }
+.video-card-body { flex: 1 1 auto; }
 .video-thumbnail { flex: 0 0 auto; }
-.video-info { flex: 1 1 auto; }
 .video-title { min-height: 2.7em; }
 .video-meta { min-height: 1.4em; }
 /* Keep the MP3 download pill readable */
 .card-download { background: rgba(0,0,0,0.75) !important; border: none !important; }
 .card-download:hover, .card-download:focus-visible { background: var(--accent-red) !important; }
 
-/* Video cards hover lift */
-.video-card, .related-card, .playlist-card, .save-item, .offline-item {
+/* Related/playlist/save hover lift (video cards lift as a whole wrap in videos.css) */
+.related-card, .playlist-card, .save-item, .offline-item {
     transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-fast) !important;
     overflow: hidden;
 }
-.video-card:hover, .related-card:hover, .playlist-card:hover, .save-item:hover, .offline-item:hover {
+.related-card:hover, .playlist-card:hover, .save-item:hover, .offline-item:hover {
     transform: translateY(-4px);
     box-shadow: var(--glass-glow), var(--glass-shadow);
     border-color: rgba(139, 92, 246, 0.4) !important;
 }
-.video-thumbnail img, .related-thumb img, .playlist-cover, .channel-header-avatar img {
+.related-thumb img, .playlist-cover, .channel-header-avatar img {
     transition: transform var(--transition-slow);
 }
-.video-card:hover .video-thumbnail img { transform: scale(1.05); }
+.related-card:hover .related-thumb img { transform: scale(1.05); }
 
 /* Buttons */
 .btn, .btn-primary, .btn-secondary, .btn-small, .btn-submit, .btn-cancel,

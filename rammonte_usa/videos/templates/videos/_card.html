@@ -1,0 +1,55 @@
+{% load static i18n %}
+{% comment %}
+One video/audio card, used by every listing (home, category, trending,
+channel, search, orator profiles). Keep the hooks the shared scripts rely
+on: .video-card[data-preview-url] for hover previews, .video-title and
+.card-download for the queue/watch-later buttons. The thumbnail and the
+title are separate links (never nested), so the orator chips below can be
+links of their own.
+{% endcomment %}
+<div class="video-card-wrap">
+    <div class="video-thumb-wrap">
+        <a href="{% url 'videos:detail' video.id %}" class="video-card" data-preview-url="{{ video.playback_url }}" aria-label="{{ video.title }}">
+            <div class="video-thumbnail">
+                {% if video.display_thumbnail_url %}
+                    <img src="{{ video.display_thumbnail_url }}" alt="" loading="lazy">
+                {% else %}
+                    <span class="thumbnail-placeholder">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    </span>
+                {% endif %}
+                {% if video.is_audio_only %}
+                <span class="audio-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    {% trans "Audio" %}
+                </span>
+                {% endif %}
+                {% if video.duration_seconds %}
+                <span class="video-duration">{{ video.duration_formatted }}</span>
+                {% endif %}
+                <span class="play-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                </span>
+            </div>
+        </a>
+        {% if video.has_audio %}
+        <a class="card-download" href="{{ video.audio_download_url }}" download
+           title="{% trans 'Download MP3' %}" aria-label="{% trans 'Download MP3' %}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            MP3
+        </a>
+        {% endif %}
+    </div>
+    <div class="video-card-body">
+        <span class="video-card-avatar" aria-hidden="true">{{ video.user.username|slice:":1" }}</span>
+        <div class="video-card-text">
+            <a class="video-title-link" href="{% url 'videos:detail' video.id %}">
+                <h3 class="video-title">{{ video.title }}</h3>
+            </a>
+            <p class="video-meta"><span class="video-meta-uploader">{{ video.user.username }}</span> · {% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %} · {{ video.created_at|date:"Y" }}</p>
+            {% if video.orators.all %}
+            <p class="video-meta-orator"><span class="orator-label">{% trans "Orator" %}</span>{% for orator in video.orators.all %}<a class="orator-chip" href="{{ orator.get_absolute_url }}">{{ orator.name }}</a>{% endfor %}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
