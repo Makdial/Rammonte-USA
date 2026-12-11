@@ -1834,3 +1834,67 @@ msgstr "العنوان ي–أ"
 
 msgid "The map could not be loaded. The table below shows the same data."
 msgstr "تعذر تحميل الخريطة. يعرض الجدول أدناه نفس البيانات."
+
+
+msgid "A subcategory with that name or slug already exists in this category."
+msgstr "توجد بالفعل فئة فرعية بهذا الاسم أو الرابط في هذه الفئة."
+
+msgid "Choose a category for this subcategory."
+msgstr "اختر فئة لهذه الفئة الفرعية."
+
+msgid "Create subcategory"
+msgstr "إنشاء فئة فرعية"
+
+msgid "Delete this subcategory?"
+msgstr "حذف هذه الفئة الفرعية؟"
+
+msgid "Edit subcategory"
+msgstr "تعديل الفئة الفرعية"
+
+msgid "Give the subcategory a name and a slug."
+msgstr "أعطِ الفئة الفرعية اسمًا ورابطًا."
+
+msgid "Invalid subcategory."
+msgstr "فئة فرعية غير صحيحة."
+
+msgid "No subcategories yet."
+msgstr "لا توجد فئات فرعية بعد."
+
+msgid "Optional. Pick subcategories to narrow this video down further."
+msgstr "اختياري. اختر فئات فرعية لتضييق نطاق هذا الفيديو أكثر."
+
+msgid "Parent category"
+msgstr "الفئة الأم"
+
+msgid "Save subcategory"
+msgstr "حفظ الفئة الفرعية"
+
+msgid "Subcategories"
+msgstr "الفئات الفرعية"
+
+msgid "Subcategories are optional: create one under any category when you need to split it further. Videos never have to carry one."
+msgstr "الفئات الفرعية اختيارية: أنشئ واحدة تحت أي فئة عندما تحتاج إلى تقسيمها أكثر. ولا يلزم أن تحمل مقاطع الفيديو أي فئة فرعية."
+
+msgid "Subcategory"
+msgstr "Subcategory"
+
+msgid "Subcategory ID required."
+msgstr "معرف الفئة الفرعية مطلوب."
+
+msgid "Subcategory created."
+msgstr "تم إنشاء الفئة الفرعية."
+
+msgid "Subcategory deleted."
+msgstr "تم حذف الفئة الفرعية."
+
+msgid "Subcategory name"
+msgstr "اسم الفئة الفرعية"
+
+msgid "Subcategory not found."
+msgstr "الفئة الفرعية غير موجودة."
+
+msgid "Subcategory updated."
+msgstr "تم تحديث الفئة الفرعية."
+
+msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
+msgstr "هذا يحذف الفئة الفرعية. وتبقى مقاطع الفيديو كما هي؛ فهي تفقد هذه الفئة الفرعية فقط."

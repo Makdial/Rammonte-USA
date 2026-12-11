@@ -1812,3 +1812,67 @@ msgstr "Título Z–A"
 
 msgid "The map could not be loaded. The table below shows the same data."
 msgstr "No se pudo cargar el mapa. La tabla siguiente muestra los mismos datos."
+
+
+msgid "A subcategory with that name or slug already exists in this category."
+msgstr "Ya existe una subcategoría con ese nombre o slug en esta categoría."
+
+msgid "Choose a category for this subcategory."
+msgstr "Elige una categoría para esta subcategoría."
+
+msgid "Create subcategory"
+msgstr "Crear subcategoría"
+
+msgid "Delete this subcategory?"
+msgstr "¿Eliminar esta subcategoría?"
+
+msgid "Edit subcategory"
+msgstr "Editar subcategoría"
+
+msgid "Give the subcategory a name and a slug."
+msgstr "Dale un nombre y un slug a la subcategoría."
+
+msgid "Invalid subcategory."
+msgstr "Subcategoría no válida."
+
+msgid "No subcategories yet."
+msgstr "Aún no hay subcategorías."
+
+msgid "Optional. Pick subcategories to narrow this video down further."
+msgstr "Opcional. Elige subcategorías para acotar más este video."
+
+msgid "Parent category"
+msgstr "Categoría principal"
+
+msgid "Save subcategory"
+msgstr "Guardar subcategoría"
+
+msgid "Subcategories"
+msgstr "Subcategorías"
+
+msgid "Subcategories are optional: create one under any category when you need to split it further. Videos never have to carry one."
+msgstr "Las subcategorías son opcionales: crea una bajo cualquier categoría cuando necesites dividirla más. Ningún video tiene que tener una."
+
+msgid "Subcategory"
+msgstr "Subcategory"
+
+msgid "Subcategory ID required."
+msgstr "Se requiere el ID de la subcategoría."
+
+msgid "Subcategory created."
+msgstr "Subcategoría creada."
+
+msgid "Subcategory deleted."
+msgstr "Subcategoría eliminada."
+
+msgid "Subcategory name"
+msgstr "Nombre de la subcategoría"
+
+msgid "Subcategory not found."
+msgstr "Subcategoría no encontrada."
+
+msgid "Subcategory updated."
+msgstr "Subcategoría actualizada."
+
+msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
+msgstr "Esto elimina la subcategoría. Los videos se conservan; solo pierden esta subcategoría."

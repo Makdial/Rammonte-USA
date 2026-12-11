@@ -72,6 +72,43 @@ class Category(models.Model):
         return created, existing
 
 
+class SubCategory(models.Model):
+    """An optional subdivision of a :class:`Category`, created by admins.
+
+    Every category can have any number of subcategories, and no video has to
+    carry one — it simply narrows a listing further when both are set (for
+    example category *Mawlid* → subcategory *Ziaara*).
+    """
+
+    category = models.ForeignKey(
+        Category, on_delete=models.CASCADE, related_name="subcategories"
+    )
+    name = models.CharField(max_length=100, verbose_name="Subcategory name")
+    slug = models.SlugField(max_length=100, help_text="URL-friendly identifier")
+    description = models.TextField(blank=True, verbose_name="Description")
+    order = models.PositiveIntegerField(default=0, help_text="Lower numbers appear first")
+
+    class Meta:
+        ordering = ["category__order", "category__name", "order", "name"]
+        verbose_name = "Subcategory"
+        verbose_name_plural = "Subcategories"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["category", "slug"],
+                name="unique_subcategory_slug_per_category",
+            ),
+            models.UniqueConstraint(
+                fields=["category", "name"],
+                name="unique_subcategory_name_per_category",
+            ),
+        ]
+
+    def __str__(self):
+        if self.category_id:
+            return f"{self.category.name} — {self.name}"
+        return self.name
+
+
 class Video(models.Model):
     # ``user`` is the administrator who uploaded the video. Videos are public
     # and visible to every visitor regardless of who uploaded them.
@@ -84,6 +121,14 @@ class Video(models.Model):
         blank=True,
         related_name="videos",
         help_text="Select one or more categories for this video.",
+    )
+    # Optional subdivisions of the categories above. Assigning one also
+    # implies its parent category (handled when videos are saved).
+    subcategories = models.ManyToManyField(
+        "SubCategory",
+        blank=True,
+        related_name="videos",
+        help_text="Optional. Narrow this video down further within its categories.",
     )
     description = models.TextField(blank=True)
 

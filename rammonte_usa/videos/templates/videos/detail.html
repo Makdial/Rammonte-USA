@@ -231,10 +231,13 @@
         <div class="video-details">
             <h1>{{ video.title }}</h1>
 
-            {% if video.categories.all or video.orators.all %}
+            {% if video.categories.all or video.subcategories.all or video.orators.all %}
             <div class="video-tags">
                 {% for cat in video.categories.all %}
                 <a class="filter-btn" href="{% url 'videos:list' %}?category={{ cat.slug }}">{{ cat.name }}</a>
+                {% endfor %}
+                {% for sub in video.subcategories.all %}
+                <a class="filter-btn" href="{% url 'videos:list' %}?category={{ sub.category.slug }}&subcategory={{ sub.slug }}">{{ sub.name }}</a>
                 {% endfor %}
                 {% for orator in video.orators.all %}
                 <a class="filter-btn" href="{{ orator.get_absolute_url }}">{{ orator.name }}</a>

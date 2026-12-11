@@ -33,6 +33,7 @@ from .models import (
     Comment,
     Playlist,
     PlaylistItem,
+    SubCategory,
     SubtitleTrack,
     Video,
     VideoLike,
@@ -184,23 +185,38 @@ def trending(request):
             "videos": videos,
             "category_slug": "",
             "categories": Category.objects.all(),
+            "subcategory_slug": "",
+            "subcategories": SubCategory.objects.none(),
             "sort": sort_key,
             "sort_options": sort_options(),
         },
     )
 
 
-def video_list(request, category_slug=None):
-    """Video list with optional category filtering.
+def video_list(request, category_slug=None, subcategory_slug=None):
+    """Video list with optional category and subcategory filtering.
 
     The category comes from ``/category/<slug>/`` or from ``?category=<slug>``
-    (the form fazakkirdmwm.com uses); only videos in that category are shown.
+    (the form fazakkirdmwm.com uses); an optional subcategory narrows it
+    further via ``?subcategory=<slug>`` or ``/subcategory/<slug>/``.
     """
     category_slug = category_slug or request.GET.get("category") or ""
+    subcategory_slug = subcategory_slug or request.GET.get("subcategory") or ""
     videos = Video.objects.select_related("user")
 
     if category_slug:
         videos = videos.filter(categories__slug=category_slug).distinct()
+    if subcategory_slug:
+        videos = videos.filter(subcategories__slug=subcategory_slug).distinct()
+
+    # Subcategory chips are offered only under the selected category.
+    subcategories = (
+        SubCategory.objects.filter(category__slug=category_slug).select_related(
+            "category"
+        )
+        if category_slug
+        else SubCategory.objects.none()
+    )
 
     videos, sort_key = apply_sort(videos, request.GET.get("sort"))
 
@@ -214,6 +230,8 @@ def video_list(request, category_slug=None):
             "videos": videos,
             "category_slug": category_slug,
             "categories": Category.objects.all(),
+            "subcategory_slug": subcategory_slug,
+            "subcategories": subcategories,
             "sort": sort_key,
             "sort_options": sort_options(),
         },
@@ -571,7 +589,7 @@ def video_upload(request):
             audio_status="ready",
             duration_seconds=duration,
         )
-        video.categories.set(form.cleaned_data.get("categories") or [])
+        _apply_categories_and_subcategories(video, form)
         video.orators.set(form.cleaned_data.get("orators") or [])
         _notify_storage_after_upload()
         payload = {
@@ -624,7 +642,7 @@ def video_upload(request):
         audio_status=audio_status,
         duration_seconds=duration,
     )
-    video.categories.set(form.cleaned_data.get("categories") or [])
+    _apply_categories_and_subcategories(video, form)
     video.orators.set(form.cleaned_data.get("orators") or [])
 
     _notify_storage_after_upload()
@@ -637,6 +655,20 @@ def video_upload(request):
     if warning:
         payload["warning"] = warning
     return JsonResponse(payload)
+
+
+def _apply_categories_and_subcategories(video, form):
+    """Save the chosen categories and (optional) subcategories of a video.
+
+    A subcategory implies its parent category, so ticking a subcategory is
+    enough — the parent is added automatically instead of forcing the
+    uploader to tick both boxes.
+    """
+    subcategories = list(form.cleaned_data.get("subcategories") or [])
+    video.subcategories.set(subcategories)
+    category_ids = {category.id for category in form.cleaned_data.get("categories") or []}
+    category_ids.update(sub.category_id for sub in subcategories)
+    video.categories.set(category_ids)
 
 
 def _notify_storage_after_upload() -> None:
@@ -803,7 +835,7 @@ def video_edit(request, video_id):
         else:
             video.save()
 
-        video.categories.set(form.cleaned_data.get("categories") or [])
+        _apply_categories_and_subcategories(video, form)
         video.orators.set(form.cleaned_data.get("orators") or [])
         return redirect(f"{reverse('videos:detail', args=[video.id])}?saved=1")
 
@@ -817,6 +849,7 @@ def video_edit(request, video_id):
                     "title": video.title,
                     "description": video.description,
                     "categories": video.categories.all(),
+                    "subcategories": video.subcategories.all(),
                     "orators": video.orators.all(),
                     "youtube_url": video.youtube_url,
                     "zoom_url": video.zoom_url,

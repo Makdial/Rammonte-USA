@@ -1810,3 +1810,67 @@ msgstr "Title Z–A"
 
 msgid "The map could not be loaded. The table below shows the same data."
 msgstr "The map could not be loaded. The table below shows the same data."
+
+
+msgid "A subcategory with that name or slug already exists in this category."
+msgstr "A subcategory with that name or slug already exists in this category."
+
+msgid "Choose a category for this subcategory."
+msgstr "Choose a category for this subcategory."
+
+msgid "Create subcategory"
+msgstr "Create subcategory"
+
+msgid "Delete this subcategory?"
+msgstr "Delete this subcategory?"
+
+msgid "Edit subcategory"
+msgstr "Edit subcategory"
+
+msgid "Give the subcategory a name and a slug."
+msgstr "Give the subcategory a name and a slug."
+
+msgid "Invalid subcategory."
+msgstr "Invalid subcategory."
+
+msgid "No subcategories yet."
+msgstr "No subcategories yet."
+
+msgid "Optional. Pick subcategories to narrow this video down further."
+msgstr "Optional. Pick subcategories to narrow this video down further."
+
+msgid "Parent category"
+msgstr "Parent category"
+
+msgid "Save subcategory"
+msgstr "Save subcategory"
+
+msgid "Subcategories"
+msgstr "Subcategories"
+
+msgid "Subcategories are optional: create one under any category when you need to split it further. Videos never have to carry one."
+msgstr "Subcategories are optional: create one under any category when you need to split it further. Videos never have to carry one."
+
+msgid "Subcategory"
+msgstr "Subcategory"
+
+msgid "Subcategory ID required."
+msgstr "Subcategory ID required."
+
+msgid "Subcategory created."
+msgstr "Subcategory created."
+
+msgid "Subcategory deleted."
+msgstr "Subcategory deleted."
+
+msgid "Subcategory name"
+msgstr "Subcategory name"
+
+msgid "Subcategory not found."
+msgstr "Subcategory not found."
+
+msgid "Subcategory updated."
+msgstr "Subcategory updated."
+
+msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
+msgstr "This deletes the subcategory. Videos are kept; they just lose this subcategory."

@@ -22,6 +22,15 @@
 </div>
 {% endif %}
 
+{% if subcategories %}
+<div class="category-filters glass bottom-micro">
+    <a href="?category={{ category_slug }}" class="filter-btn{% if not subcategory_slug %} active{% endif %}">{% trans "All" %}</a>
+    {% for sub in subcategories %}
+        <a href="?category={{ category_slug }}&subcategory={{ sub.slug }}" class="filter-btn{% if subcategory_slug == sub.slug %} active{% endif %}">{{ sub.name }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% if videos %}
 <form method="get" class="sort-form">
     {% if category_slug %}<input type="hidden" name="category" value="{{ category_slug }}">{% endif %}

@@ -21,5 +21,8 @@ urlpatterns = [
     path("categories/", views.categories, name="categories"),
     path("categories/restore-defaults/", views.restore_default_categories, name="restore_default_categories"),
     path("categories/<int:category_id>/edit/", views.category_edit, name="category_edit"),
+    path("categories/subcategories/", views.subcategory_create, name="subcategory_create"),
+    path("categories/subcategories/<int:subcategory_id>/edit/", views.subcategory_edit, name="subcategory_edit"),
+    path("categories/subcategories/delete/", views.subcategory_delete, name="subcategory_delete"),
     path("categories/delete/", views.delete_category, name="delete_category"),
 ]

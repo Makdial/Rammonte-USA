@@ -1812,3 +1812,67 @@ msgstr "Titolo Z–A"
 
 msgid "The map could not be loaded. The table below shows the same data."
 msgstr "Impossibile caricare la mappa. La tabella qui sotto mostra gli stessi dati."
+
+
+msgid "A subcategory with that name or slug already exists in this category."
+msgstr "Esiste già una sottocategoria con questo nome o slug in questa categoria."
+
+msgid "Choose a category for this subcategory."
+msgstr "Scegli una categoria per questa sottocategoria."
+
+msgid "Create subcategory"
+msgstr "Crea sottocategoria"
+
+msgid "Delete this subcategory?"
+msgstr "Eliminare questa sottocategoria?"
+
+msgid "Edit subcategory"
+msgstr "Modifica sottocategoria"
+
+msgid "Give the subcategory a name and a slug."
+msgstr "Dai un nome e uno slug alla sottocategoria."
+
+msgid "Invalid subcategory."
+msgstr "Sottocategoria non valida."
+
+msgid "No subcategories yet."
+msgstr "Nessuna sottocategoria ancora."
+
+msgid "Optional. Pick subcategories to narrow this video down further."
+msgstr "Facoltativo. Scegli sottocategorie per restringere ulteriormente questo video."
+
+msgid "Parent category"
+msgstr "Categoria principale"
+
+msgid "Save subcategory"
+msgstr "Salva sottocategoria"
+
+msgid "Subcategories"
+msgstr "Sottocategorie"
+
+msgid "Subcategories are optional: create one under any category when you need to split it further. Videos never have to carry one."
+msgstr "Le sottocategorie sono facoltative: creane una sotto qualsiasi categoria quando vuoi suddividerla ulteriormente. Nessun video deve averne una."
+
+msgid "Subcategory"
+msgstr "Subcategory"
+
+msgid "Subcategory ID required."
+msgstr "ID sottocategoria richiesto."
+
+msgid "Subcategory created."
+msgstr "Sottocategoria creata."
+
+msgid "Subcategory deleted."
+msgstr "Sottocategoria eliminata."
+
+msgid "Subcategory name"
+msgstr "Nome della sottocategoria"
+
+msgid "Subcategory not found."
+msgstr "Sottocategoria non trovata."
+
+msgid "Subcategory updated."
+msgstr "Sottocategoria aggiornata."
+
+msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
+msgstr "Questo elimina la sottocategoria. I video vengono conservati; perdono solo questa sottocategoria."

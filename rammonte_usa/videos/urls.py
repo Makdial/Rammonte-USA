@@ -6,6 +6,7 @@ app_name = "videos"
 urlpatterns = [
     path("", views.video_list, name="list"),
     path("category/<slug:category_slug>/", views.video_list, name="category"),
+    path("subcategory/<slug:subcategory_slug>/", views.video_list, name="subcategory"),
     path("trending/", views.trending, name="trending"),
     path("search/", views.video_search, name="search"),
     path("offline/", views.offline_library, name="offline"),

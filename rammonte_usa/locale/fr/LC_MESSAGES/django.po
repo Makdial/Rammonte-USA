@@ -1813,3 +1813,67 @@ msgstr "Titre Z–A"
 
 msgid "The map could not be loaded. The table below shows the same data."
 msgstr "La carte n'a pas pu être chargée. Le tableau ci-dessous présente les mêmes données."
+
+
+msgid "A subcategory with that name or slug already exists in this category."
+msgstr "Une sous-catégorie portant ce nom ou ce slug existe déjà dans cette catégorie."
+
+msgid "Choose a category for this subcategory."
+msgstr "Choisissez une catégorie pour cette sous-catégorie."
+
+msgid "Create subcategory"
+msgstr "Créer une sous-catégorie"
+
+msgid "Delete this subcategory?"
+msgstr "Supprimer cette sous-catégorie ?"
+
+msgid "Edit subcategory"
+msgstr "Modifier la sous-catégorie"
+
+msgid "Give the subcategory a name and a slug."
+msgstr "Donnez un nom et un slug à la sous-catégorie."
+
+msgid "Invalid subcategory."
+msgstr "Sous-catégorie invalide."
+
+msgid "No subcategories yet."
+msgstr "Aucune sous-catégorie pour le moment."
+
+msgid "Optional. Pick subcategories to narrow this video down further."
+msgstr "Facultatif. Choisissez des sous-catégories pour préciser cette vidéo."
+
+msgid "Parent category"
+msgstr "Catégorie parente"
+
+msgid "Save subcategory"
+msgstr "Enregistrer la sous-catégorie"
+
+msgid "Subcategories"
+msgstr "Sous-catégories"
+
+msgid "Subcategories are optional: create one under any category when you need to split it further. Videos never have to carry one."
+msgstr "Les sous-catégories sont facultatives : créez-en une sous n'importe quelle catégorie pour la subdiviser davantage. Aucune vidéo n'est obligée d'en avoir une."
+
+msgid "Subcategory"
+msgstr "Subcategory"
+
+msgid "Subcategory ID required."
+msgstr "L'identifiant de la sous-catégorie est requis."
+
+msgid "Subcategory created."
+msgstr "Sous-catégorie créée."
+
+msgid "Subcategory deleted."
+msgstr "Sous-catégorie supprimée."
+
+msgid "Subcategory name"
+msgstr "Nom de la sous-catégorie"
+
+msgid "Subcategory not found."
+msgstr "Sous-catégorie introuvable."
+
+msgid "Subcategory updated."
+msgstr "Sous-catégorie mise à jour."
+
+msgid "This deletes the subcategory. Videos are kept; they just lose this subcategory."
+msgstr "Cela supprime la sous-catégorie. Les vidéos sont conservées ; elles perdent simplement cette sous-catégorie."

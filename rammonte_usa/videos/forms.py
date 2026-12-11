@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import Category
+from .models import Category, SubCategory
 from orators.models import Orator
 
 MAX_VIDEO_SIZE = 3 * 1024 * 1024 * 1024  # 3 GB
@@ -61,6 +61,15 @@ class VideoUploadForm(forms.Form):
         label=_("Categories"),
         widget=forms.CheckboxSelectMultiple,
         help_text=_("Optional. Pick one or more Fazakkir categories for this video."),
+    )
+    subcategories = forms.ModelMultipleChoiceField(
+        queryset=SubCategory.objects.select_related("category").order_by(
+            "category__order", "category__name", "order", "name"
+        ),
+        required=False,
+        label=_("Subcategories"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick subcategories to narrow this video down further."),
     )
     orators = forms.ModelMultipleChoiceField(
         queryset=Orator.objects.order_by("order", "name"),
@@ -185,6 +194,15 @@ class VideoEditForm(forms.Form):
         label=_("Categories"),
         widget=forms.CheckboxSelectMultiple,
         help_text=_("Optional. Pick one or more Fazakkir categories for this video."),
+    )
+    subcategories = forms.ModelMultipleChoiceField(
+        queryset=SubCategory.objects.select_related("category").order_by(
+            "category__order", "category__name", "order", "name"
+        ),
+        required=False,
+        label=_("Subcategories"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick subcategories to narrow this video down further."),
     )
     orators = forms.ModelMultipleChoiceField(
         queryset=Orator.objects.order_by("order", "name"),

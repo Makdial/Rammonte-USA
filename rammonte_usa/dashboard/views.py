@@ -30,7 +30,7 @@ from videos.audio_tasks import (
     eligible_audio_queryset,
     start_audio_sweep,
 )
-from videos.models import Category, Comment, Video
+from videos.models import Category, Comment, SubCategory, Video
 from videos.sorting import apply_sort, sort_options
 from videos.transcription import (
     audio_sweep_status as subtitle_sweep_status,
@@ -152,11 +152,18 @@ def categories(request):
         video_count=Count("videos")
     ).order_by("order", "name")
 
+    subcategory_list = (
+        SubCategory.objects.select_related("category")
+        .annotate(video_count=Count("videos"))
+        .order_by("category__order", "category__name", "order", "name")
+    )
+
     return render(
         request,
         "dashboard/categories.html",
         {
             "category_list": category_list,
+            "subcategory_list": subcategory_list,
             "active_tab": "categories",
         },
     )
@@ -262,6 +269,136 @@ def delete_category(request):
     if ajax:
         return JsonResponse({"success": True, "message": _("Category deleted.")})
     messages.success(request, _("Category deleted."))
+    return redirect("dashboard:categories")
+
+
+@write_required
+@require_POST
+def subcategory_create(request):
+    """Create an (optional) subcategory under the chosen category."""
+    try:
+        category = Category.objects.get(pk=request.POST.get("category_id"))
+    except (Category.DoesNotExist, TypeError, ValueError):
+        messages.error(request, _("Choose a category for this subcategory."))
+        return redirect("dashboard:categories")
+
+    name = (request.POST.get("name") or "").strip()
+    slug = slugify(request.POST.get("slug") or name)
+    if not name or not slug:
+        messages.error(request, _("Give the subcategory a name and a slug."))
+        return redirect("dashboard:categories")
+
+    clash = SubCategory.objects.filter(category=category).filter(
+        Q(slug=slug) | Q(name=name)
+    )
+    if clash.exists():
+        messages.error(
+            request,
+            _("A subcategory with that name or slug already exists in this category."),
+        )
+        return redirect("dashboard:categories")
+
+    try:
+        SubCategory.objects.create(
+            category=category,
+            name=name,
+            slug=slug,
+            description=(request.POST.get("description") or "").strip(),
+            order=_to_int(request.POST.get("order"), 0),
+        )
+    except IntegrityError:
+        messages.error(
+            request,
+            _("A subcategory with that name or slug already exists in this category."),
+        )
+        return redirect("dashboard:categories")
+    messages.success(request, _("Subcategory created."))
+    return redirect("dashboard:categories")
+
+
+@write_required
+def subcategory_edit(request, subcategory_id):
+    """Edit one subcategory on its own page, including moving it to another category."""
+    subcategory = get_object_or_404(SubCategory, pk=subcategory_id)
+
+    if request.method == "POST":
+        try:
+            category = Category.objects.get(pk=request.POST.get("category_id"))
+        except (Category.DoesNotExist, TypeError, ValueError):
+            messages.error(request, _("Choose a category for this subcategory."))
+            return redirect("dashboard:subcategory_edit", subcategory_id=subcategory.id)
+
+        name = (request.POST.get("name") or "").strip()
+        slug = slugify(request.POST.get("slug") or name)
+        if not name or not slug:
+            messages.error(request, _("Give the subcategory a name and a slug."))
+            return redirect("dashboard:subcategory_edit", subcategory_id=subcategory.id)
+
+        clash = (
+            SubCategory.objects.filter(category=category)
+            .filter(Q(slug=slug) | Q(name=name))
+            .exclude(pk=subcategory.id)
+        )
+        if clash.exists():
+            messages.error(
+                request,
+                _("A subcategory with that name or slug already exists in this category."),
+            )
+            return redirect("dashboard:subcategory_edit", subcategory_id=subcategory.id)
+
+        subcategory.category = category
+        subcategory.name = name
+        subcategory.slug = slug
+        subcategory.description = (request.POST.get("description") or "").strip()
+        subcategory.order = _to_int(request.POST.get("order"), 0)
+        try:
+            subcategory.save()
+        except IntegrityError:
+            messages.error(
+                request,
+                _("A subcategory with that name or slug already exists in this category."),
+            )
+            return redirect("dashboard:subcategory_edit", subcategory_id=subcategory.id)
+        messages.success(request, _("Subcategory updated."))
+        return redirect("dashboard:categories")
+
+    return render(
+        request,
+        "dashboard/subcategory_edit.html",
+        {
+            "subcategory": subcategory,
+            "categories": Category.objects.order_by("order", "name"),
+            "active_tab": "categories",
+        },
+    )
+
+
+@write_required
+@require_POST
+def subcategory_delete(request):
+    """Delete a subcategory. Videos are kept; they just lose it."""
+    ajax = request.POST.get("via") == "ajax"
+
+    def fail(message, status):
+        if ajax:
+            return JsonResponse({"success": False, "error": message}, status=status)
+        messages.error(request, message)
+        return redirect("dashboard:categories")
+
+    subcategory_id = request.POST.get("id")
+    if not subcategory_id:
+        return fail(_("Subcategory ID required."), 400)
+
+    try:
+        SubCategory.objects.get(id=subcategory_id).delete()
+    except SubCategory.DoesNotExist:
+        return fail(_("Subcategory not found."), 404)
+    except (TypeError, ValueError):
+        return fail(_("Invalid subcategory."), 400)
+
+    if ajax:
+        return JsonResponse({"success": True, "message": _("Subcategory deleted.")})
+    messages.success(request, _("Subcategory deleted."))
     return redirect("dashboard:categories")
 
 

@@ -34,7 +34,10 @@ set). Only administrators can upload videos; every visitor can browse and play t
   admin) and assign them on the upload/edit forms; a video can carry several.
   If the defaults ever go missing, Dashboard → Categories has a one-click
   "Restore the default Fazakkir categories" (or run `manage.py seedcategories`);
-  categories admins created themselves are always kept.
+  categories admins created themselves are always kept. Every category can
+  also have optional **subcategories** (managed on the same dashboard page,
+  assigned on upload/edit forms, offered as a second filter row under the
+  selected category); no video ever has to carry one.
 - **Usage map**: Dashboard → Usage shows where the app is being used — video
   views, audio plays and sign-ins by country (and top cities), resolved from
   the visitor's IP address and plotted on a world map. Disable the lookups
