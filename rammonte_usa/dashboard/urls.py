@@ -20,5 +20,6 @@ urlpatterns = [
     path("storage/test-email/", views.test_email, name="test_email"),
     path("categories/", views.categories, name="categories"),
     path("categories/restore-defaults/", views.restore_default_categories, name="restore_default_categories"),
+    path("categories/<int:category_id>/edit/", views.category_edit, name="category_edit"),
     path("categories/delete/", views.delete_category, name="delete_category"),
 ]

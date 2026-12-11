@@ -18,7 +18,7 @@ from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Max, Q
 from django.http import JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 from django.utils.translation import gettext, gettext as _
 from django.views.decorators.http import require_POST
@@ -182,9 +182,64 @@ def restore_default_categories(request):
 
 
 @write_required
+def category_edit(request, category_id):
+    """Edit one category on its own page (read & write staff only)."""
+    category = get_object_or_404(Category, pk=category_id)
+
+    if request.method == "POST":
+        name = (request.POST.get("name") or "").strip()
+        slug = slugify(request.POST.get("slug") or name)
+        description = (request.POST.get("description") or "").strip()
+        order = _to_int(request.POST.get("order"), 0)
+
+        if not name or not slug:
+            messages.error(request, _("Give the category a name and a slug."))
+            return redirect("dashboard:category_edit", category_id=category.id)
+
+        clash = Category.objects.filter(Q(slug=slug) | Q(name=name)).exclude(
+            pk=category.id
+        )
+        if clash.exists():
+            messages.error(
+                request, _("A category with that name or slug already exists.")
+            )
+            return redirect("dashboard:category_edit", category_id=category.id)
+
+        category.name = name
+        category.slug = slug
+        category.description = description
+        category.order = order
+        try:
+            category.save()
+        except IntegrityError:
+            messages.error(request, _("That category could not be saved."))
+            return redirect("dashboard:category_edit", category_id=category.id)
+        messages.success(request, _("Category updated."))
+        return redirect("dashboard:categories")
+
+    return render(
+        request,
+        "dashboard/category_edit.html",
+        {"category": category, "active_tab": "categories"},
+    )
+
+
+@write_required
 @require_POST
 def delete_category(request):
-    """Delete a category. Videos are kept; they just lose the category."""
+    """Delete a category. Videos are kept; they just lose the category.
+
+    The dashboard script posts with ``via=ajax`` and gets JSON back; a plain
+    form post (no JavaScript) redirects to the list with a message instead.
+    """
+    ajax = request.POST.get("via") == "ajax"
+
+    def fail(message, status):
+        if ajax:
+            return JsonResponse({"success": False, "error": message}, status=status)
+        messages.error(request, message)
+        return redirect("dashboard:categories")
+
     category_id = request.POST.get("id")
     if not category_id:
         try:
@@ -194,21 +249,19 @@ def delete_category(request):
         if isinstance(payload, dict):
             category_id = payload.get("id")
     if not category_id:
-        return JsonResponse(
-            {"success": False, "error": _("Category ID required.")}, status=400
-        )
+        return fail(_("Category ID required."), 400)
 
     try:
         Category.objects.get(id=category_id).delete()
     except Category.DoesNotExist:
-        return JsonResponse(
-            {"success": False, "error": _("Category not found.")}, status=404
-        )
+        return fail(_("Category not found."), 404)
     except (TypeError, ValueError):
-        return JsonResponse(
-            {"success": False, "error": _("Invalid category.")}, status=400
-        )
-    return JsonResponse({"success": True, "message": _("Category deleted.")})
+        return fail(_("Invalid category."), 400)
+
+    if ajax:
+        return JsonResponse({"success": True, "message": _("Category deleted.")})
+    messages.success(request, _("Category deleted."))
+    return redirect("dashboard:categories")
 
 
 @read_required

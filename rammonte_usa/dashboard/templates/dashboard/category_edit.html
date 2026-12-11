@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Edit category" %} - Rammonte USA Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Edit category" %}</h1>
+    <p class="section-subtitle">{{ category.name }} <span class="badge badge-secondary">{{ category.slug|upper }}</span></p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="dash-panel" style="margin-top: 32px;">
+    <form method="post" action="{% url 'dashboard:category_edit' category.id %}" class="dash-form">
+        {% csrf_token %}
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "Category name" %}</span>
+                <input type="text" name="name" class="form-input" value="{{ category.name }}" required>
+            </label>
+            <label>
+                <span>{% trans "Slug (URL-friendly)" %}</span>
+                <input type="text" name="slug" class="form-input" value="{{ category.slug }}" required>
+            </label>
+            <label>
+                <span>{% trans "Description" %}</span>
+                <textarea name="description" class="form-input" rows="3">{{ category.description }}</textarea>
+            </label>
+            <label>
+                <span>{% trans "Order" %}</span>
+                <input type="number" name="order" class="form-input" min="0" value="{{ category.order }}">
+                <small>{% trans "Lower numbers appear first on the homepage." %}</small>
+            </label>
+        </div>
+        <div class="dash-form-actions">
+            <button type="submit" class="btn-primary">{% trans "Save category" %}</button>
+            <a href="{% url 'dashboard:categories' %}" class="btn-outline">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

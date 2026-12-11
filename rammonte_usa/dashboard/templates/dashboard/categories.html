@@ -43,14 +43,12 @@
                 <td class="col-actions">
                     {% if can_write %}
                     <a href="{% url 'videos:list' %}?category={{ cat.slug }}" class="btn-small btn-outline">{% trans "View videos" %}</a>
-                    <button type="button" class="btn-small btn-outline"
-                            data-edit-category
-                            data-id="{{ cat.id }}"
-                            data-name="{{ cat.name }}"
-                            data-slug="{{ cat.slug }}"
-                            data-description="{{ cat.description }}"
-                            data-order="{{ cat.order }}">{% trans "Edit" %}</button>
-                    <button type="button" class="btn-small btn-danger" data-delete-category data-id="{{ cat.id }}" data-name="{{ cat.name }}">{% trans "Delete" %}</button>
+                    <a href="{% url 'dashboard:category_edit' cat.id %}" class="btn-small btn-outline">{% trans "Edit" %}</a>
+                    <form method="post" action="{% url 'dashboard:delete_category' %}" style="display:inline;" data-delete-form data-name="{{ cat.name }}" onsubmit="return confirm('{% trans "Delete this category?" %}')">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ cat.id }}">
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
                     {% else %}<span class="muted">—</span>{% endif %}
                 </td>
             </tr>
@@ -70,29 +68,27 @@
     </div>
     <form method="post" action="{% url 'dashboard:categories' %}" class="dash-form" id="categoryForm">
         {% csrf_token %}
-        <input type="hidden" name="id" id="catId" value="">
         <div class="dash-form-grid">
             <label>
                 <span>{% trans "Category name" %}</span>
-                <input type="text" name="name" id="catName" class="form-input" required>
+                <input type="text" name="name" class="form-input" required>
             </label>
             <label>
                 <span>{% trans "Slug (URL-friendly)" %}</span>
-                <input type="text" name="slug" id="catSlug" class="form-input" placeholder="e.g. mawlid" required>
+                <input type="text" name="slug" class="form-input" placeholder="e.g. mawlid" required>
             </label>
             <label>
                 <span>{% trans "Description" %}</span>
-                <textarea name="description" id="catDescription" class="form-input" rows="3" placeholder="{% trans "Optional description" %}"></textarea>
+                <textarea name="description" class="form-input" rows="3" placeholder="{% trans "Optional description" %}"></textarea>
             </label>
             <label>
                 <span>{% trans "Order" %}</span>
-                <input type="number" name="order" id="catOrder" class="form-input" min="0" value="0">
+                <input type="number" name="order" class="form-input" min="0" value="0">
                 <small>{% trans "Lower numbers appear first on the homepage." %}</small>
             </label>
         </div>
         <div class="dash-form-actions">
-            <button type="submit" class="btn-primary" id="categoryFormSubmit">{% trans "Create category" %}</button>
-            <button type="button" class="btn-outline" id="categoryFormCancel" hidden>{% trans "Cancel" %}</button>
+            <button type="submit" class="btn-primary">{% trans "Create category" %}</button>
         </div>
     </form>
 </div>
@@ -101,42 +97,12 @@
 
 {% block extra_js %}
 <script>
-const csrfToken = '{{ csrf_token }}';
-const DELETE_CATEGORY_URL = "{% url 'dashboard:delete_category' %}";
-const ADD_TITLE = "{% trans 'Add new category' %}";
-const EDIT_TITLE = "{% trans 'Edit category' %}";
-const CREATE_LABEL = "{% trans 'Create category' %}";
-const SAVE_LABEL = "{% trans 'Save category' %}";
-
-function resetCategoryForm() {
-    document.getElementById("categoryForm").reset();
-    document.getElementById("catId").value = "";
-    document.getElementById("catOrder").value = "0";
-    document.getElementById("categoryFormTitle").textContent = ADD_TITLE;
-    document.getElementById("categoryFormSubmit").textContent = CREATE_LABEL;
-    document.getElementById("categoryFormCancel").hidden = true;
-}
-
-document.querySelectorAll("[data-edit-category]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        document.getElementById("catId").value = btn.dataset.id;
-        document.getElementById("catName").value = btn.dataset.name || "";
-        document.getElementById("catSlug").value = btn.dataset.slug || "";
-        document.getElementById("catDescription").value = btn.dataset.description || "";
-        document.getElementById("catOrder").value = btn.dataset.order || "0";
-        document.getElementById("categoryFormTitle").textContent = EDIT_TITLE;
-        document.getElementById("categoryFormSubmit").textContent = SAVE_LABEL;
-        document.getElementById("categoryFormCancel").hidden = false;
-        document.getElementById("categoryFormPanel").scrollIntoView({behavior: "smooth"});
-    });
-});
-
-const cancelBtn = document.getElementById("categoryFormCancel");
-if (cancelBtn) cancelBtn.addEventListener("click", resetCategoryForm);
-
-document.querySelectorAll("[data-delete-category]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        const name = btn.dataset.name || "";
+// Progressive enhancement: without JavaScript the delete forms above are
+// plain posts that redirect back here; with it, confirm nicely and reload.
+document.querySelectorAll("[data-delete-form]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = form.dataset.name || "";
         const ask = window.fazakkirConfirm
             ? window.fazakkirConfirm({
                 title: "{% trans 'Delete this category?' %}",
@@ -146,20 +112,23 @@ document.querySelectorAll("[data-delete-category]").forEach(function (btn) {
             : Promise.resolve(window.confirm("{% trans 'Delete this category?' %}"));
         ask.then(function (ok) {
             if (!ok) return;
-            fetch(DELETE_CATEGORY_URL, {
+            fetch("{% url 'dashboard:delete_category' %}", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded",
-                    "X-CSRFToken": csrfToken,
+                    "X-CSRFToken": '{{ csrf_token }}',
                 },
-                body: new URLSearchParams({id: btn.dataset.id}).toString(),
+                body: new URLSearchParams({
+                    id: form.querySelector("[name=id]").value,
+                    via: "ajax",
+                }).toString(),
             })
                 .then(function (r) { return r.json(); })
                 .then(function (data) {
                     if (data.success) { location.reload(); }
                     else { alert(data.error || "{% trans 'Failed.' %}"); }
                 })
-                .catch(function () { alert("{% trans 'Failed.' %}"); });
+                .catch(function () { form.submit(); });
         });
     });
 });

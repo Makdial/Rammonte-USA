@@ -159,7 +159,8 @@ class DashboardCategoryTests(TestCase):
     def test_admin_deletes_category_but_keeps_video(self):
         self.login_admin()
         response = self.client.post(
-            reverse("dashboard:delete_category"), {"id": str(self.mawlid.id)}
+            reverse("dashboard:delete_category"),
+            {"id": str(self.mawlid.id), "via": "ajax"},
         )
         self.assertTrue(response.json()["success"])
         self.assertFalse(Category.objects.filter(slug="mawlid").exists())
@@ -222,3 +223,62 @@ class RestoreDefaultCategoriesTests(TestCase):
         call_command("seedcategories", stdout=out)
         self.assertTrue(Category.objects.filter(slug="eveil").exists())
         self.assertIn("Restored 1", out.getvalue())
+
+
+class CategoryEditPageTests(TestCase):
+    """The dedicated edit page and the no-JavaScript delete form."""
+
+    def setUp(self):
+        self.admin = make_user("root", is_staff=True, is_superuser=True)
+        self.category = Category.objects.get(slug="mawlid")
+
+    def test_edit_page_prefilled_for_admin(self):
+        self.client.login(username="root", password="pw12345678")
+        response = self.client.get(
+            reverse("dashboard:category_edit", args=[self.category.id])
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Mawlid")
+        self.assertContains(response, "Save category")
+
+    def test_edit_page_saves_changes(self):
+        self.client.login(username="root", password="pw12345678")
+        response = self.client.post(
+            reverse("dashboard:category_edit", args=[self.category.id]),
+            {
+                "name": "Mawlid Night",
+                "slug": "mawlid night",
+                "description": "Evening talks",
+                "order": "3",
+            },
+        )
+        self.assertRedirects(response, reverse("dashboard:categories"))
+        self.category.refresh_from_db()
+        self.assertEqual(self.category.name, "Mawlid Night")
+        self.assertEqual(self.category.slug, "mawlid-night")
+        self.assertEqual(self.category.order, 3)
+
+    def test_member_cannot_open_or_save_edit_page(self):
+        make_user("member")
+        self.client.login(username="member", password="pw12345678")
+        url = reverse("dashboard:category_edit", args=[self.category.id])
+        self.assertNotEqual(self.client.get(url).status_code, 200)
+        self.client.post(url, {"name": "Hacked", "slug": "hacked", "order": "1"})
+        self.category.refresh_from_db()
+        self.assertEqual(self.category.name, "Mawlid")
+
+    def test_plain_form_delete_redirects_and_deletes(self):
+        self.client.login(username="root", password="pw12345678")
+        response = self.client.post(
+            reverse("dashboard:delete_category"), {"id": str(self.category.id)}
+        )
+        self.assertRedirects(response, reverse("dashboard:categories"))
+        self.assertFalse(Category.objects.filter(id=self.category.id).exists())
+
+    def test_member_cannot_delete(self):
+        make_user("member")
+        self.client.login(username="member", password="pw12345678")
+        self.client.post(
+            reverse("dashboard:delete_category"), {"id": str(self.category.id)}
+        )
+        self.assertTrue(Category.objects.filter(id=self.category.id).exists())

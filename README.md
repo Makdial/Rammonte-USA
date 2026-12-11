@@ -29,7 +29,8 @@ set). Only administrators can upload videos; every visitor can browse and play t
 - **Categories** (as on fazakkirdmwm.com): Mawlid, UR, Eveil, Nafar Ndund,
   Unicite de Dieu, Yawmoul Mourchid, Conferences and Extraits < 30 mns filter
   the home page (`?category=<slug>` or `/category/<slug>/`). Administrators
-  create, edit and delete categories from **Dashboard → Categories** (or Django
+  create, edit (on each category's own page) and delete categories from
+  **Dashboard → Categories** (or Django
   admin) and assign them on the upload/edit forms; a video can carry several.
   If the defaults ever go missing, Dashboard → Categories has a one-click
   "Restore the default Fazakkir categories" (or run `manage.py seedcategories`);
