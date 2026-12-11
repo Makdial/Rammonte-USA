@@ -119,7 +119,8 @@ class UsageMapTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Where the app is being used")
         self.assertContains(response, 'id="usage-map"')
-        # Leaflet is loaded from a CDN with fallbacks, never a silent blank box.
+        # Leaflet is self-hosted first, then CDN fallbacks — never a silent blank box.
+        self.assertContains(response, "vendor/leaflet/leaflet")
         self.assertContains(response, "cdnjs.cloudflare.com/ajax/libs/leaflet")
         self.assertContains(response, "cdn.jsdelivr.net/npm/leaflet")
         self.assertContains(response, "map could not be loaded")

@@ -5,8 +5,9 @@
 <link rel="stylesheet" href="{% static 'css/social.css' %}">
 <link rel="stylesheet" href="{% static 'css/manage.css' %}">
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% comment %}Leaflet is self-hosted (static/vendor) so the map works even when every CDN is unreachable; the CDN copy below is a second source for the stylesheet.{% endcomment %}
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 {% block content %}
 <div class="section-header">
@@ -146,6 +147,7 @@
 <script>
 (function () {
     var LEAFLET_SOURCES = [
+        "{% static 'vendor/leaflet/leaflet.js' %}",
         "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
         "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
         "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
