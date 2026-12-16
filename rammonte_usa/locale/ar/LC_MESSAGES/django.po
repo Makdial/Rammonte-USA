@@ -2009,3 +2009,18 @@ msgstr "اكتب أسماء الخطباء مفصولة بفواصل. الأسم
 
 msgid "Write orator names, separated by commas"
 msgstr "اكتب أسماء الخطباء، مفصولة بفواصل"
+
+msgid "Like"
+msgstr "أعجبني"
+
+msgid "Manage this video"
+msgstr "إدارة هذا الفيديو"
+
+msgid "Queued"
+msgstr "في قائمة الانتظار"
+
+msgid "Subtitles, captions and other tools for people who look after this recording. Visitors never see this section."
+msgstr "الترجمة والتوضيحات النصية وأدوات أخرى لمن يعتنون بهذا التسجيل. لا يرى الزوار هذا القسم أبدًا."
+
+msgid "Theater"
+msgstr "مسرح"

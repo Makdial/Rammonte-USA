@@ -2,38 +2,25 @@
  * Video styles - grid, cards, player, upload form
  */
 
-/* Video Grid - YouTube's fluid column count, 16px gutters, taller row gap so
-   each caption has room to breathe. */
+/* Video grid: fluid columns with generous gutters so the bare thumbnail
+   tiles have room to breathe. */
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-    column-gap: 16px;
-    row-gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+    column-gap: 20px;
+    row-gap: 32px;
 }
 
-/* Cards are elevated surfaces: thumbnail on top, then avatar + title,
-   one tidy meta line, and the orator chips. The wrapper (not the card link)
-   carries the surface so title/orator links can live beside the thumbnail
-   link without nesting anchors. */
+/* Cards are bare tiles, not boxes: a rounded thumbnail with the caption
+   underneath, YouTube-style. The wrapper carries no surface of its own, so
+   the title, uploader and orator links can live beside the thumbnail link
+   without nesting anchors. */
 .video-card-wrap {
     position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
-}
-
-@media (hover: hover) {
-    .video-card-wrap:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--accent-red-light);
-    }
+    min-width: 0;
 }
 
 .video-thumb-wrap {
@@ -44,11 +31,14 @@
     display: block;
     text-decoration: none;
     color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
 }
 
 .video-card:focus-visible {
     outline: 2px solid var(--accent-red);
-    outline-offset: -2px;
+    outline-offset: 3px;
 }
 
 .video-thumbnail {
@@ -56,6 +46,8 @@
     aspect-ratio: 16 / 9;
     background: var(--yt-thumb-bg);
     overflow: hidden;
+    border-radius: 12px;
+    transition: box-shadow var(--transition-normal);
 }
 
 .video-thumbnail img {
@@ -73,6 +65,15 @@
     }
 }
 
+/* Lift the thumbnail (not the whole tile) on hover or keyboard focus, so the
+   affordance is clear without the caption jumping around. */
+@media (hover: hover) {
+    .video-card-wrap:hover .video-thumbnail,
+    .video-card-wrap:focus-within .video-thumbnail {
+        box-shadow: var(--shadow-md), 0 0 0 1px var(--glass-border);
+    }
+}
+
 .thumbnail-placeholder {
     position: absolute;
     top: 50%;
@@ -86,12 +87,12 @@
 /* Duration badge, bottom-right of the thumbnail, like YouTube's "12:34". */
 .video-duration {
     position: absolute;
-    inset-inline-end: 8px;
-    bottom: 8px;
+    inset-inline-end: 10px;
+    bottom: 10px;
     z-index: 2;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.8);
+    padding: 2px 7px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.75);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 600;
@@ -99,35 +100,42 @@
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
     pointer-events: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
 /* Audio-only uploads say so at a glance, at the thumbnail's top-left. */
 .audio-badge {
     position: absolute;
-    top: 8px;
-    inset-inline-start: 8px;
+    top: 10px;
+    inset-inline-start: 10px;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: var(--radius-full);
-    background: var(--accent-red);
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-red-hover));
     color: #fff;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     pointer-events: none;
+    box-shadow: var(--shadow-sm);
 }
 
+/* Play chip hugs the leading edge of the thumbnail rather than sitting in
+   the middle over the subject, and only appears while hovering or tabbing
+   to the card. */
 .play-icon {
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.85);
-    width: 52px;
-    height: 52px;
-    background: rgba(0, 0, 0, 0.65);
+    left: 12px;
+    transform: translateY(-50%) scale(0.8);
+    width: 44px;
+    height: 44px;
+    background: rgba(8, 8, 18, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -136,13 +144,19 @@
     opacity: 0;
     transition: opacity var(--transition-normal), transform var(--transition-normal);
     pointer-events: none;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.play-icon svg {
+    margin-inline-start: 2px;
 }
 
 @media (hover: hover) {
     .video-card:hover .play-icon,
     .video-card:focus-visible .play-icon {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
+        transform: translateY(-50%) scale(1);
     }
 }
 
@@ -157,54 +171,135 @@
 /* MP3 pill sits on the thumbnail's bottom-left, clear of the duration. */
 .card-download {
     position: absolute;
-    bottom: 8px;
-    inset-inline-start: 8px;
-    z-index: 3;
+    bottom: 10px;
+    inset-inline-start: 10px;
+    z-index: 4;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    min-height: 32px;
-    padding: 6px 12px;
+    gap: 5px;
+    min-height: 36px;
+    padding: 7px 13px;
     border-radius: var(--radius-full);
-    background: rgba(0, 0, 0, 0.8);
-    border: none;
+    background: rgba(8, 8, 18, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     color: #fff;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--transition-fast);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
 .card-download:hover,
 .card-download:focus-visible {
     background: var(--accent-red);
+    border-color: transparent;
+    color: #fff;
 }
 
-/* Body: avatar beside a text column that truncates instead of wrapping. */
+/* Queue / watch-later shortcuts injected by queue.js onto every card.
+   Circular glass icon buttons at the thumbnail's top-right, revealed on
+   hover or keyboard focus on pointer devices and always visible (with a
+   comfortable tap target) on touch devices. */
+.queue-add-btn,
+.wl-add-btn {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 8, 18, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    cursor: pointer;
+    transition: opacity var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.wl-add-btn {
+    inset-inline-end: 56px;
+}
+
+.queue-add-btn:hover,
+.wl-add-btn:hover,
+.queue-add-btn:focus-visible,
+.wl-add-btn:focus-visible {
+    background: var(--accent-red);
+    color: #fff;
+}
+
+.queue-add-btn.queued,
+.wl-add-btn.saved {
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-cyan));
+    border-color: transparent;
+    color: #fff;
+}
+
+@media (hover: hover) {
+    .queue-add-btn,
+    .wl-add-btn {
+        opacity: 0;
+        transform: translateY(-4px);
+        pointer-events: none;
+    }
+
+    .video-card-wrap:hover .queue-add-btn,
+    .video-card-wrap:hover .wl-add-btn,
+    .video-card-wrap:focus-within .queue-add-btn,
+    .video-card-wrap:focus-within .wl-add-btn {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .queue-add-btn.queued,
+    .wl-add-btn.saved {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+/* Caption: avatar beside a text column that truncates instead of wrapping.
+   Sits directly under the thumbnail with no surface of its own. */
 .video-card-body {
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    padding: 12px 14px 14px;
+    padding: 12px 2px 0;
     flex: 1;
 }
 
 .video-card-avatar {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-light) 100%);
     color: #fff;
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: 700;
+    font-size: 1rem;
     text-transform: uppercase;
+    text-decoration: none;
     display: flex;
     align-items: center;
     justify-content: center;
     flex: none;
-    margin-top: 2px;
+    margin-top: 1px;
+    transition: box-shadow var(--transition-fast);
+}
+
+a.video-card-avatar:hover,
+a.video-card-avatar:focus-visible {
+    box-shadow: 0 0 0 3px var(--glass-border);
+    color: #fff;
 }
 
 .video-card-text {
@@ -225,69 +320,82 @@
 }
 
 .video-title {
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.35;
-    margin: 0 0 4px;
+    margin: 0 0 3px;
     color: var(--text-primary);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    /* Reserve two lines so meta/orator rows line up across a grid row. */
-    min-height: 2.7em;
 }
 
 .video-title-link:hover .video-title,
-.video-title-link:focus-visible .video-title {
+.video-title-link:focus-visible .video-title,
+.video-card-wrap:hover .video-title {
     color: var(--accent-red);
 }
 
 .video-meta {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--text-secondary);
     margin: 0;
-    line-height: 1.4;
+    line-height: 1.45;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .video-meta-uploader {
-    color: var(--text-primary);
-    font-weight: 600;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
 }
 
-/* Orator chips under the meta line: compact, wrap-friendly, tappable. */
+.video-meta-uploader:hover,
+.video-meta-uploader:focus-visible {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Orator chips under the meta lines: compact, wrap-friendly, tappable. The
+   "Orator" label is available to screen readers but not shown; the chips
+   speak for themselves. */
 .video-meta-orator {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
-    margin: 7px 0 0;
+    gap: 5px;
+    margin: 8px 0 0;
 }
 
-.orator-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-inline-end: 2px;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .orator-chip {
     display: inline-flex;
     align-items: center;
     max-width: 100%;
-    padding: 2px 9px;
+    min-height: 26px;
+    padding: 3px 10px;
     border-radius: var(--radius-full);
     background: var(--yt-chip);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.4;
     text-decoration: none;
     /* Long orator names wrap inside the pill instead of being cut off. */
     white-space: normal;
@@ -302,14 +410,42 @@
     color: #fff;
 }
 
+/* "Load more" sits below the grid it extends. */
+.load-more-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 32px auto 0;
+    min-height: 46px;
+    padding: 11px 26px;
+    border-radius: var(--radius-full);
+    background: var(--yt-chip);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.load-more-btn:hover,
+.load-more-btn:focus-visible {
+    background: var(--accent-red);
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
 @media (max-width: 480px) {
     .video-card-body {
-        padding: 10px 12px 12px;
+        padding: 10px 2px 0;
     }
 
     .video-card-avatar {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
     }
 
     .play-icon {
@@ -319,14 +455,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .video-card-wrap,
+    .video-thumbnail,
     .video-thumbnail img,
-    .play-icon {
+    .play-icon,
+    .queue-add-btn,
+    .wl-add-btn {
         transition: none;
-    }
-
-    .video-card-wrap:hover {
-        transform: none;
     }
 
     .video-card-wrap:hover .video-thumbnail img {
@@ -334,260 +468,19 @@
     }
 }
 
-/* ------------------------------------------------------------------ */
-/* Watch layout (YouTube-style): picture and details on the left, the  */
-/* "Up next" list down the right.                                     */
-/* ------------------------------------------------------------------ */
+/* The watch page layout, player chrome and "Up next" rail live in
+   watch.css, which only the video detail page loads. */
 
-.watch-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 402px);
-    column-gap: 20px;
-    row-gap: 16px;
-    align-items: start;
-}
-
-.watch-main {
-    min-width: 0;
-}
-
-.watch-aside {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.watch-aside-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin: 0;
-    color: var(--text-primary);
-}
-
-.related-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    text-decoration: none;
-    color: inherit;
-}
-
-@media (hover: hover) {
-    .related-card:hover .related-title {
-        color: var(--text-secondary);
-    }
-}
-
-.related-thumb {
-    flex: none;
-    position: relative;
-    width: 168px;
-    aspect-ratio: 16 / 9;
-    background: var(--yt-thumb-bg);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-.related-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.related-info {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.related-title {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.related-meta {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.3;
-}
-
-/* ------------------------------------------------------------------ */
-/* Video Player Page                                                   */
-/* ------------------------------------------------------------------ */
-
+/* Positioning context for the player's control bar (also declared in
+   videoplayer.css, next to the bar itself, because the two stylesheets
+   load separately). Without it the bar anchors to the page and lands over
+   the comments far below the picture. */
 .video-player-container {
     width: 100%;
     margin: 0;
-    /* The control bar is absolutely positioned against this box. Without this
-       it resolves against some ancestor further up the page, which made the bar
-       span the full window width and overlap the download buttons. */
     position: relative;
 }
 
-.video-player {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin-bottom: 24px;
-}
-
-.video-player video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.video-details {
-    background: var(--bg-secondary);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    border: 1px solid var(--border-color);
-}
-
-.video-details h1 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 0 0 14px;
-    line-height: 1.35;
-}
-
-.video-stats {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border-color);
-    margin-bottom: 16px;
-}
-
-.video-stats-left {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-.video-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.vote-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: var(--yt-chip);
-    border: none;
-    border-radius: var(--radius-full);
-    color: var(--text-primary);
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: background var(--transition-normal);
-}
-
-.vote-btn:hover {
-    background: var(--yt-chip-hover);
-}
-
-.vote-btn.active {
-    background: var(--accent-red);
-    color: #fff;
-}
-
-.video-channel {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.channel-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-light) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
-.channel-name {
-    font-weight: 600;
-    color: var(--text-primary);
-    text-decoration: none;
-}
-
-.channel-name:hover {
-    color: var(--accent-red);
-}
-
-.video-description {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    white-space: pre-wrap;
-    margin: 0;
-}
-
-/* External links attached to a recording: the same video on YouTube and a
-   connected Zoom meeting. Both open in a new tab. */
-.video-external-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 16px 0 0;
-}
-
-.external-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 18px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
-    color: var(--text-primary);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: all var(--transition-normal);
-}
-
-.external-link:hover {
-    transform: translateY(-1px);
-}
-
-.external-youtube:hover {
-    border-color: #ff0000;
-    color: #ff0000;
-}
-
-.external-zoom:hover {
-    border-color: #2d8cff;
-    color: #2d8cff;
-}
-
-.external-link-icon {
-    font-size: 0.95rem;
-    line-height: 1;
-}
 
 /* ------------------------------------------------------------------ */
 /* Upload Form                                                         */
@@ -789,8 +682,11 @@
 }
 
 .filter-btn {
-    padding: 6px 12px;
-    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
     font-size: 0.85rem;
     font-weight: 500;
     text-decoration: none;
@@ -845,12 +741,6 @@
 /* Responsive (tablet and phones)                                     */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 1000px) {
-    .watch-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 768px) {
     .video-grid {
         column-gap: 16px;
@@ -862,26 +752,10 @@
         padding: 8px 12px;
     }
 
-    .video-card-body {
-        padding: 10px 12px 12px;
-    }
-
-    .video-details {
-        padding: 16px;
-        border-radius: var(--radius-md);
-    }
-
-    .video-details h1 {
-        font-size: 1.15rem;
-        margin-bottom: 12px;
-    }
-
-    .video-stats {
-        gap: 12px;
-    }
-
-    .vote-btn {
-        min-height: 44px;
+    .queue-add-btn,
+    .wl-add-btn {
+        width: 40px;
+        height: 40px;
     }
 
     .upload-container {
@@ -922,14 +796,6 @@
 }
 
 @media (max-width: 480px) {
-    .video-details {
-        padding: 14px;
-    }
-
-    .related-thumb {
-        width: 120px;
-    }
-
     .upload-card {
         padding: 20px 16px;
     }
@@ -948,31 +814,17 @@
     }
 }
 /* --- Watch queue (YouTube-style Up Next) --- */
-.queue-add-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 3;
-  background: rgba(0,0,0,.6);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 12px;
-  cursor: pointer;
-  line-height: 1;
-}
-.queue-add-btn.queued { background: #e50914; }
-.video-card-wrap { position: relative; }
 .queue-badge {
   display: inline-block;
-  min-width: 16px;
-  padding: 0 4px;
-  margin-left: 4px;
-  background: #e50914;
+  min-width: 18px;
+  padding: 1px 5px;
+  margin-inline-start: 5px;
+  vertical-align: 1px;
+  background: var(--accent-red);
   color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-full);
   font-size: 11px;
+  font-weight: 700;
   line-height: 16px;
   text-align: center;
 }
@@ -980,11 +832,15 @@
   position: fixed;
   bottom: 24px;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: rgba(0,0,0,.85);
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(10, 10, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
   opacity: 0;
   transition: opacity .25s ease, transform .25s ease;
   z-index: 100000;
@@ -998,15 +854,12 @@
   gap: 10px;
   padding: 8px;
   background: var(--card-bg, rgba(255,255,255,.05));
-  border-radius: 8px;
+  border-radius: 12px;
 }
 .queue-index { width: 22px; text-align: center; opacity: .6; }
-.queue-thumb { width: 64px; height: 36px; object-fit: cover; border-radius: 4px; background: #222; }
+.queue-thumb { width: 64px; height: 36px; object-fit: cover; border-radius: 8px; background: #222; }
 .queue-info { flex: 1; min-width: 0; }
 .queue-title { display: block; font-weight: 600; text-decoration: none; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .queue-dur { font-size: 12px; opacity: .6; }
 .queue-remove { background: none; border: none; color: inherit; cursor: pointer; font-size: 16px; opacity: .6; }
-.queue-remove:hover { opacity: 1; color: #e50914; }
-/* Theater mode: widen the player, hide the Up next sidebar */
-.watch-layout.theater { grid-template-columns: 1fr; }
-.watch-layout.theater .watch-aside { display: none; }
+.queue-remove:hover { opacity: 1; color: var(--accent-red); }

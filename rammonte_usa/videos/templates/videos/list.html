@@ -40,20 +40,20 @@
     </select>
 </form>
 
-{% if videos|length > 12 %}
-<a href="javascript:void(0)" class="load-more-btn" id="loadMoreBtn">
-    {% trans "Load more videos" %}
-    <svg class="svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14M12 5l7 7-7 7"></path>
-    </svg>
-</a>
-{% endif %}
-
 <div class="video-grid" id="videoGrid">
     {% for video in videos %}
         {% include "videos/_card.html" %}
     {% endfor %}
 </div>
+
+{% if videos|length > 12 %}
+<button type="button" class="load-more-btn" id="loadMoreBtn">
+    {% trans "Load more videos" %}
+    <svg class="svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"></path>
+    </svg>
+</button>
+{% endif %}
 
 {% if videos|length > 12 %}
 <script>

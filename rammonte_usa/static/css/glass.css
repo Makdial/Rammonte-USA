@@ -38,9 +38,9 @@
    The video card's own pieces are excluded: videos.css gives the wrap its
    surface and the avatar its gradient (the blanket rule used to paint the
    avatar glass-white, hiding its letter). */
-[class*="card"]:not(.video-card-wrap):not(.video-card):not(.video-card-body):not(.video-card-text):not(.video-card-avatar),
+[class*="card"]:not(.video-card-wrap):not(.video-card):not(.video-card-body):not(.video-card-text):not(.video-card-avatar):not(.related-card),
 [class*="panel"],
-[class*="container"],
+[class*="container"]:not(.video-player-container),
 [class*="wrapper"],
 .auth-container,
 .offline-page,
@@ -55,11 +55,6 @@
 .save-item,
 .offline-item,
 .order-item,
-.cc-item,
-.auto-sub-panel,
-.subtitle-form,
-.subtitle-list,
-.subtitle-admin,
 .upload-card,
 .upload-type-choice,
 .upload-type-option,
@@ -84,18 +79,17 @@
 .video-card-wrap { min-height: 100%; display: flex; flex-direction: column; }
 .video-card-body { flex: 1 1 auto; }
 .video-thumbnail { flex: 0 0 auto; }
-.video-title { min-height: 2.7em; }
-.video-meta { min-height: 1.4em; }
 /* Keep the MP3 download pill readable */
 .card-download { background: rgba(0,0,0,0.75) !important; border: none !important; }
 .card-download:hover, .card-download:focus-visible { background: var(--accent-red) !important; }
 
-/* Related/playlist/save hover lift (video cards lift as a whole wrap in videos.css) */
-.related-card, .playlist-card, .save-item, .offline-item {
+/* Playlist/save hover lift (video cards and related cards are styled in
+   videos.css and watch.css respectively) */
+.playlist-card, .save-item, .offline-item {
     transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-fast) !important;
     overflow: hidden;
 }
-.related-card:hover, .playlist-card:hover, .save-item:hover, .offline-item:hover {
+.playlist-card:hover, .save-item:hover, .offline-item:hover {
     transform: translateY(-4px);
     box-shadow: var(--glass-glow), var(--glass-shadow);
     border-color: rgba(139, 92, 246, 0.4) !important;
@@ -106,9 +100,13 @@
 .related-card:hover .related-thumb img { transform: scale(1.05); }
 
 /* Buttons */
+/* Watch-page actions (.vote-btn, .download-btn, .player-btn, .mode-btn,
+   .cc-btn and the CC menu items) are styled by watch.css/videoplayer.css:
+   forcing the generic glass button look on them fought the pill and
+   circular icon-button designs those sheets define. */
 .btn, .btn-primary, .btn-secondary, .btn-small, .btn-submit, .btn-cancel,
-.btn-comment, .vote-btn, .download-btn, .offline-btn, .offline-remove,
-.player-btn, .icon-btn, .mode-btn, .cc-btn, .cc-item, .chip,
+.btn-comment, .offline-remove,
+.icon-btn, .chip,
 .save-new, .order-move, .order-handle, .dash-tab {
     background: var(--glass-bg-strong) !important;
     backdrop-filter: blur(8px);
@@ -158,8 +156,11 @@ textarea, select {
 }
 .form-group label { color: var(--text-secondary); font-weight: 600; }
 
-/* Player container */
-.video-player-container, .player-bar, .audio-player {
+/* Player chrome: the container and control bar define their own surfaces
+   in videoplayer.css (the bar floats over the picture on a dark gradient,
+   and painting it glass-white washed out its labels); only the native
+   audio element keeps the glass treatment here. */
+.audio-player {
     background: var(--glass-bg) !important;
     backdrop-filter: blur(var(--glass-blur)) !important;
     -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
@@ -167,7 +168,6 @@ textarea, select {
     border-radius: var(--radius-lg);
     box-shadow: var(--glass-shadow);
 }
-.video-player video { border-radius: var(--radius-md); }
 
 /* Comments */
 .comment { transition: transform var(--transition-fast); }
@@ -257,7 +257,7 @@ a:hover { color: var(--accent-cyan); }
 h1, h2, .section-header { 
     letter-spacing: -0.02em;
 }
-.video-details h1, .channel-header h1, .upload-card h1, .auth-header h1 {
+.channel-header h1, .upload-card h1, .auth-header h1 {
     background: linear-gradient(135deg, var(--text-primary), var(--accent-red-light));
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -271,7 +271,6 @@ h1, h2, .section-header {
 [data-theme="light"] .library-hero h1 {
     background: linear-gradient(135deg, var(--text-primary), var(--accent-red), var(--accent-cyan));
 }
-[data-theme="light"] .video-details h1,
 [data-theme="light"] .channel-header h1,
 [data-theme="light"] .upload-card h1,
 [data-theme="light"] .auth-header h1 {

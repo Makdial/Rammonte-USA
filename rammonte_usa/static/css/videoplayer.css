@@ -10,13 +10,14 @@
     background: #000;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
 }
 
 .video-player video {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    display: block;
 }
 
 /* Large centred play button, shown whenever playback is paused. */
@@ -26,26 +27,36 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
-    width: 76px;
-    height: 76px;
+    width: 72px;
+    height: 72px;
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-cyan));
+    box-shadow: 0 10px 34px rgba(139, 92, 246, 0.5);
     color: #fff;
-    font-size: 1.9rem;
     line-height: 1;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-left: 5px;
-    transition: transform 0.15s ease, background 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.player-bigplay svg {
+    width: 32px;
+    height: 32px;
+    margin-inline-start: 3px;
 }
 
 .player-bigplay:hover {
-    background: rgba(0, 0, 0, 0.78);
-    transform: translate(-50%, -50%) scale(1.06);
+    transform: translate(-50%, -50%) scale(1.07);
+    box-shadow: 0 12px 40px rgba(139, 92, 246, 0.65);
+}
+
+.player-bigplay:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 .player-bigplay[hidden] {
@@ -60,6 +71,8 @@
         background: transparent;
         box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
         text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
     }
 
     .player-bigplay:hover {
@@ -76,10 +89,20 @@
    must not drift apart: without it the bar anchors to the page instead and
    ends up over the comments far below the video. */
 .video-player-container {
-    position: sticky;
-    top: 56px;
-    z-index: 5;
+    width: 100%;
     /* Keep a positioning context for the absolutely-positioned control bar. */
+    position: relative;
+}
+
+/* On a wide screen the player sticks under the navbar while the viewer
+   scrolls the details and comments; on narrower screens it simply sits
+   in the flow above them. */
+@media (min-width: 769px) {
+    .video-player-container {
+        position: sticky;
+        top: 56px;
+        z-index: 5;
+    }
 }
 
 /* Full-bleed tap target over the picture. It shows and hides the bar, and is
@@ -146,18 +169,68 @@
     z-index: 1;
 }
 
+/* Custom seek slider: a thin track with the played portion filled in the
+   accent colour. The script keeps --seek-pct in step with the playhead (and
+   with the thumb while scrubbing), which is what paints the fill. */
 .player-seek {
+    --seek-pct: 0%;
     width: 100%;
     height: 20px;
     margin: 0;
-    accent-color: var(--accent-color, #ff4444);
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+.player-seek::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--accent-red-light) var(--seek-pct), rgba(255, 255, 255, 0.35) var(--seek-pct));
+}
+
+.player-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    transition: transform var(--transition-fast);
+}
+
+.player-seek:hover::-webkit-slider-thumb,
+.player-seek:active::-webkit-slider-thumb {
+    transform: scale(1.3);
+}
+
+.player-seek::-moz-range-track {
+    height: 5px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.player-seek::-moz-range-progress {
+    height: 5px;
+    border-radius: var(--radius-full);
+    background: var(--accent-red-light);
+}
+
+.player-seek::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
 .player-bar-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 
@@ -165,49 +238,134 @@
     background: var(--bar-btn);
     border: none;
     color: var(--bar-fg);
-    border-radius: var(--radius-sm, 6px);
-    min-width: 38px;
-    height: 34px;
-    padding: 0 8px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     font-size: 0.95rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 2px;
+    flex: none;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
 .player-btn:hover {
     background: var(--bar-btn-hover);
+    transform: scale(1.07);
+}
+
+.player-btn:active {
+    transform: scale(0.96);
+}
+
+.player-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.player-btn svg {
+    display: block;
+    flex: none;
 }
 
 .player-btn span {
-    font-size: 0.62rem;
+    font-size: 0.66rem;
+    font-weight: 800;
     line-height: 1;
+}
+
+/* The ±10s buttons pair a circular-arrow icon with its number. */
+.player-skip {
+    width: auto;
+    min-width: 52px;
+    padding: 0 10px;
+    border-radius: var(--radius-full);
+    gap: 3px;
+}
+
+/* CC and fullscreen sit at the far end of the bar; everything else groups
+   at the start. Keeping this to a margin (rather than a wrapper element)
+   keeps the bar's flat structure intact. */
+.player-bar-row .cc-menu {
+    margin-inline-start: auto;
 }
 
 .player-time {
     color: var(--bar-fg);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    margin-inline-start: 4px;
 }
 
+/* Volume matches the seek slider in miniature. */
 .player-volume {
-    width: 80px;
-    accent-color: var(--bar-fg);
+    --vol-pct: 100%;
+    width: 82px;
+    height: 20px;
+    margin: 0;
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+.player-volume::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--bar-fg) var(--vol-pct), rgba(255, 255, 255, 0.35) var(--vol-pct));
+}
+
+.player-volume::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--bar-fg);
+    border: none;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.player-volume::-moz-range-track {
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.player-volume::-moz-range-progress {
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--bar-fg);
+}
+
+.player-volume::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bar-fg);
 }
 
 .player-rate {
     background: var(--bar-field);
     color: var(--bar-fg);
     border: none;
-    border-radius: var(--radius-sm, 6px);
-    height: 34px;
-    padding: 0 6px;
-    font-size: 0.82rem;
+    border-radius: var(--radius-full);
+    height: 36px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
     cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
 .player-rate option {
@@ -215,7 +373,8 @@
 }
 
 @media (max-width: 560px) {
-    .player-volume {
+    .player-volume,
+    .player-speed-icon {
         display: none;
     }
 
@@ -275,6 +434,24 @@
     .player-bar .player-seek,
     .player-bar .player-volume {
         height: 26px;
+    }
+
+    /* On the page-themed bar the pale track fill would vanish, so the
+       unplayed remainder uses the theme's chip colour instead. */
+    .player-bar .player-seek::-webkit-slider-runnable-track {
+        background: linear-gradient(90deg, var(--accent-red) var(--seek-pct), var(--yt-chip-hover) var(--seek-pct));
+    }
+
+    .player-bar .player-seek::-moz-range-track {
+        background: var(--yt-chip-hover);
+    }
+
+    .player-bar .player-volume::-webkit-slider-runnable-track {
+        background: linear-gradient(90deg, var(--bar-fg) var(--vol-pct), var(--yt-chip-hover) var(--vol-pct));
+    }
+
+    .player-bar .player-volume::-moz-range-track {
+        background: var(--yt-chip-hover);
     }
 
     /* Below the picture the bar is part of the page flow, so the language list
@@ -458,168 +635,9 @@ video::cue {
     display: block;
 }
 
-/* Playback-mode toggle + download buttons */
-.player-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: -8px 0 24px;
-}
+/* The playback-mode toggle, download buttons and the page-level caption
+   picker live in watch.css with the rest of the under-player toolbar. */
 
-.mode-toggle {
-    display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
-}
-
-.mode-btn {
-    padding: 8px 18px;
-    border: none;
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    transition: all var(--transition-normal);
-}
-
-.mode-btn:hover {
-    color: var(--text-primary);
-}
-
-.mode-btn.active {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: #fff;
-}
-
-.player-downloads {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.download-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
-    color: var(--text-primary);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all var(--transition-normal);
-}
-
-.download-btn:hover {
-    border-color: var(--accent-red);
-    color: var(--accent-red);
-}
-
-/* The "Save offline" button reuses the download button look. */
-.offline-btn {
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.offline-btn.is-saved {
-    border-color: var(--accent-red);
-    color: var(--accent-red);
-}
-
-/* Subtitle / lyrics viewer control, always visible below the player so nobody
-   has to tap the video to find it. */
-.subtitle-controls {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: -8px 0 24px;
-}
-
-/* The page-level CC menu is on the page background, not over the picture, so it
-   reads light-on-dark no more: it borrows the theme's own colours. */
-.subtitle-cc-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--transition-normal);
-}
-
-.subtitle-cc-btn:hover {
-    border-color: var(--accent-red);
-}
-
-.subtitle-cc-btn .cc-badge {
-    padding: 1px 6px;
-    border: 1.5px solid currentColor;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-}
-
-.subtitle-cc-btn .cc-current {
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.subtitle-cc-btn .cc-caret {
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-}
-
-.subtitle-cc-btn.active {
-    border-color: var(--accent-red);
-}
-
-.subtitle-cc-btn.active .cc-badge {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: #fff;
-}
-
-.subtitle-cc-btn.active .cc-current {
-    color: var(--text-primary);
-}
-
-/* The page-level list drops down into the page, not up over the video. */
-.subtitle-cc .cc-list {
-    top: calc(100% + 8px);
-    bottom: auto;
-    left: 0;
-    right: auto;
-    background: var(--bg-secondary);
-    border-color: var(--border-color);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-
-.subtitle-cc .cc-item {
-    color: var(--text-primary);
-}
-
-.subtitle-cc .cc-item:hover {
-    background: var(--bg-tertiary);
-}
 
 /* CC button + language menu, inside the control bar so captions can be turned
    on (and the language chosen) while watching, including fullscreen and the
@@ -774,131 +792,12 @@ video::cue {
     background: rgba(255, 255, 255, 0.14);
 }
 
-/* Subtitle admin panel (staff only) */
-.subtitle-admin {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-color);
-}
-
-.subtitle-admin h2 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 0 0 6px;
-}
-
-.subtitle-hint {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    margin: 0 0 16px;
-}
-
-.subtitle-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 16px;
-}
-
-.subtitle-form .form-input {
-    flex: 1 1 180px;
-    padding: 8px 12px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: inherit;
-}
-
-.subtitle-form .btn-submit {
-    padding: 8px 18px;
-    white-space: nowrap;
-}
-
-.subtitle-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.subtitle-list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 12px;
-    background: var(--bg-tertiary);
-    border-radius: var(--radius-md);
-    font-size: 0.9rem;
-}
-
-.subtitle-empty {
-    color: var(--text-secondary);
-    justify-content: flex-start !important;
-}
+/* The subtitle admin panel and automatic-subtitle controls are styled in
+   watch.css, inside the owner's manage panel. */
 
 /* ------------------------------------------------------------------ */
 /* Responsive (tablet and phones)                                     */
 /* ------------------------------------------------------------------ */
-
-@media (max-width: 768px) {
-    .player-controls {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-
-    .mode-toggle {
-        display: flex;
-        width: 100%;
-    }
-
-    .mode-btn {
-        flex: 1;
-        min-height: 44px;
-    }
-
-    .player-downloads {
-        width: 100%;
-    }
-
-    .download-btn {
-        flex: 1 1 140px;
-        justify-content: center;
-        min-height: 44px;
-    }
-
-    .subtitle-controls {
-        gap: 8px;
-    }
-
-    .subtitle-cc-btn {
-        min-height: 40px;
-        padding: 9px 16px;
-    }
-
-    .subtitle-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .subtitle-form .form-input {
-        flex: 1 1 auto;
-        width: 100%;
-    }
-
-    .subtitle-form .btn-submit {
-        width: 100%;
-    }
-
-    .subtitle-list li {
-        flex-wrap: wrap;
-    }
-}
 
 @media (max-width: 480px) {
     .video-player {
@@ -908,115 +807,14 @@ video::cue {
     .audio-player {
         width: 94%;
     }
-
-    .download-btn {
-        flex: 1 1 100%;
-    }
-
-    .audio-status {
-        flex-direction: column;
-        text-align: center;
-        gap: 8px;
-    }
-
-    .audio-status .download-btn {
-        width: auto;
-        margin-left: 0;
-    }
 }
 
-/* Audio generation status (shown while MP3 is being prepared) */
-.audio-status {
-    display: flex;
+/* The audio-generation status banner and automatic-subtitle panel are
+   styled in watch.css with the rest of the under-player chrome. */
+
+.player-speed-icon {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    margin: 0 0 16px;
-    padding: 12px 16px;
-    border-radius: var(--radius-md);
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    font-size: 0.95rem;
+    color: var(--bar-fg);
+    margin-inline-end: 2px;
 }
-
-.audio-spinner {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    border-top-color: var(--text-secondary);
-    animation: spin 0.8s linear infinite;
-    flex: 0 0 16px;
-}
-
-.audio-status-error {
-    background: rgba(244, 67, 54, 0.18);
-    color: var(--text-primary);
-    border: 1px solid rgba(244, 67, 54, 0.55);
-}
-
-.audio-status-muted {
-    background: var(--bg-tertiary);
-    color: var(--text-muted);
-}
-
-.audio-status .download-btn {
-    margin-left: auto;
-    min-height: 40px;
-    padding: 8px 16px;
-    font-size: 0.9rem;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Automatic subtitles panel (staff only) */
-.auto-sub-panel {
-    margin: 16px 0;
-    padding: 14px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    background: var(--bg-secondary);
-}
-
-.auto-sub-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.auto-sub-title {
-    font-weight: 600;
-}
-
-.auto-sub-hint {
-    margin: 6px 0 10px;
-    color: var(--text-secondary);
-    font-size: 0.88rem;
-}
-
-.auto-sub-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.auto-sub-message {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-}
-
-.auto-sub-panel .badge {
-    margin-left: 0;
-}
-
-.btn-small[disabled] {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.player-speed-icon { display: inline-flex; align-items: center; color: var(--bar-fg); margin-right: 2px; }

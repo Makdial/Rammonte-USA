@@ -1987,3 +1987,18 @@ msgstr "Escribe los nombres de los oradores separados por comas. Los nombres nue
 
 msgid "Write orator names, separated by commas"
 msgstr "Escribe los nombres de los oradores, separados por comas"
+
+msgid "Like"
+msgstr "Me gusta"
+
+msgid "Manage this video"
+msgstr "Administrar este video"
+
+msgid "Queued"
+msgstr "En cola"
+
+msgid "Subtitles, captions and other tools for people who look after this recording. Visitors never see this section."
+msgstr "Subtítulos, leyendas y otras herramientas para quienes cuidan esta grabación. Los visitantes nunca ven esta sección."
+
+msgid "Theater"
+msgstr "Cine"

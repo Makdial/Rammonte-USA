@@ -1,11 +1,11 @@
 {% load static i18n %}
 {% comment %}
-One video/audio card, used by every listing (home, category, trending,
-channel, search, orator profiles). Keep the hooks the shared scripts rely
-on: .video-card[data-preview-url] for hover previews, .video-title and
-.card-download for the queue/watch-later buttons. The thumbnail and the
-title are separate links (never nested), so the orator chips below can be
-links of their own.
+One video/audio tile, used by every listing (home, category, trending,
+channel, search, orator profiles, liked). Keep the hooks the shared scripts
+rely on: .video-card[data-preview-url] for hover previews, .video-title and
+.card-download for the queue/watch-later buttons queue.js injects. The
+thumbnail, title, avatar/uploader and orator chips are separate links (never
+nested), so each stays independently tappable and focusable.
 {% endcomment %}
 <div class="video-card-wrap">
     <div class="video-thumb-wrap">
@@ -28,7 +28,7 @@ links of their own.
                 <span class="video-duration">{{ video.duration_formatted }}</span>
                 {% endif %}
                 <span class="play-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
                 </span>
             </div>
         </a>
@@ -41,14 +41,15 @@ links of their own.
         {% endif %}
     </div>
     <div class="video-card-body">
-        <span class="video-card-avatar" aria-hidden="true">{{ video.user.username|slice:":1" }}</span>
+        <a class="video-card-avatar" href="{% url 'videos:channel' video.user.username %}" aria-label="{{ video.user.username }}" tabindex="-1">{{ video.user.username|slice:":1" }}</a>
         <div class="video-card-text">
             <a class="video-title-link" href="{% url 'videos:detail' video.id %}">
                 <h3 class="video-title">{{ video.title }}</h3>
             </a>
-            <p class="video-meta"><span class="video-meta-uploader">{{ video.user.username }}</span> · {% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %} · {{ video.created_at|date:"Y" }}</p>
+            <p class="video-meta"><a class="video-meta-uploader" href="{% url 'videos:channel' video.user.username %}">{{ video.user.username }}</a></p>
+            <p class="video-meta">{% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %} <span aria-hidden="true">·</span> {{ video.created_at|date:"M d, Y" }}</p>
             {% if video.orators.all %}
-            <p class="video-meta-orator"><span class="orator-label">{% trans "Orator" %}</span>{% for orator in video.orators.all %}<a class="orator-chip" href="{{ orator.get_absolute_url }}">{{ orator.name }}</a>{% endfor %}</p>
+            <p class="video-meta-orator"><span class="orator-label sr-only">{% trans "Orator" %}</span>{% for orator in video.orators.all %}<a class="orator-chip" href="{{ orator.get_absolute_url }}">{{ orator.name }}</a>{% endfor %}</p>
             {% endif %}
         </div>
     </div>

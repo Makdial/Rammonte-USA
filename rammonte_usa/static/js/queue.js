@@ -93,12 +93,13 @@
       if (!wrap || wrap.querySelector(".queue-add-btn")) return;
       const data = cardData(card);
       if (!data.id) return;
-      // queue button
+      // queue button (list with a plus; styled in videos.css)
       const qbtn = document.createElement("button");
       qbtn.type = "button";
       qbtn.className = "queue-add-btn";
       qbtn.title = "Add to queue";
-      qbtn.innerHTML = "☰+";
+      qbtn.setAttribute("aria-label", "Add to queue");
+      qbtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="15" y2="18"></line><line x1="3" y1="18" x2="7" y2="18"></line><line x1="5" y1="16" x2="5" y2="20"></line></svg>';
       qbtn.addEventListener("click", (e) => {
         e.preventDefault(); e.stopPropagation();
         const added = Queue.add(data);
@@ -106,13 +107,13 @@
         showToast(added ? "Added to queue" : "Already in queue");
       });
       if (Queue.has(data.id)) qbtn.classList.add("queued");
-      // watch later button
+      // watch later button (clock; styled in videos.css)
       const wbtn = document.createElement("button");
       wbtn.type = "button";
       wbtn.className = "wl-add-btn";
       wbtn.title = "Save to Watch later";
-      wbtn.innerHTML = "⏱";
-      wbtn.style.cssText = "position:absolute;top:8px;right:40px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:6px;padding:2px 6px;font-size:12px;cursor:pointer;";
+      wbtn.setAttribute("aria-label", "Save to Watch later");
+      wbtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
       wbtn.addEventListener("click", (e) => {
         e.preventDefault(); e.stopPropagation();
         const added = WatchLater.add(data);
@@ -134,8 +135,8 @@
       const list = L.list();
       container.innerHTML = "";
       const title = listName === "queue" ? "Queue is empty" : (listName === "watchlater" ? "Watch later is empty" : "History is empty");
-      const hint = listName === "queue" ? "Add videos with the “☰+” button on any video card." :
-                   (listName === "watchlater" ? "Save videos with the “⏱” button on any video card." : "Videos you watch appear here.");
+      const hint = listName === "queue" ? "Add videos with the queue button on any video card." :
+                   (listName === "watchlater" ? "Save videos with the clock button on any video card." : "Videos you watch appear here.");
       if (!list.length) {
         container.innerHTML = '<div class="empty-state"><span class="empty-icon">☰</span><h2>' + title + '</h2><p>' + hint + '</p></div>';
         addQueueExportButton(container, listName);

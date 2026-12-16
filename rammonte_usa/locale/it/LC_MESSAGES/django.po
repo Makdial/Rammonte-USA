@@ -1987,3 +1987,18 @@ msgstr "Scrivi i nomi degli oratori separati da virgole. I nomi nuovi creano un 
 
 msgid "Write orator names, separated by commas"
 msgstr "Scrivi i nomi degli oratori, separati da virgole"
+
+msgid "Like"
+msgstr "Mi piace"
+
+msgid "Manage this video"
+msgstr "Gestisci questo video"
+
+msgid "Queued"
+msgstr "In coda"
+
+msgid "Subtitles, captions and other tools for people who look after this recording. Visitors never see this section."
+msgstr "Sottotitoli, didascalie e altri strumenti per chi si prende cura di questa registrazione. I visitatori non vedono mai questa sezione."
+
+msgid "Theater"
+msgstr "Cinema"

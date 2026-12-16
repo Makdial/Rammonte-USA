@@ -1985,3 +1985,18 @@ msgstr "Write orator names separated by commas. New names create a new orator."
 
 msgid "Write orator names, separated by commas"
 msgstr "Write orator names, separated by commas"
+
+msgid "Like"
+msgstr "Like"
+
+msgid "Manage this video"
+msgstr "Manage this video"
+
+msgid "Queued"
+msgstr "Queued"
+
+msgid "Subtitles, captions and other tools for people who look after this recording. Visitors never see this section."
+msgstr "Subtitles, captions and other tools for people who look after this recording. Visitors never see this section."
+
+msgid "Theater"
+msgstr "Theater"
