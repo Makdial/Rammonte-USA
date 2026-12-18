@@ -2043,5 +2043,20 @@ msgstr "Yóbbal foto ngir wondeko ci profilu orateur bi. Dina dalu foto bu cosaa
 msgid "Remove uploaded photo"
 msgstr "Faral foto bu yóbbu"
 
+msgid "Our other sites"
+msgstr "Sunu yene site yi"
+
+msgid "More web apps built by DMWM. Tap a card to visit."
+msgstr "Yene site yu DMWM sos. Natt kàart bi ngir dugg."
+
+msgid "Talks, orators and library from Fazakkir DMWM."
+msgstr "Wax yi, orateur yi ak librairi bu Fazakkir DMWM."
+
+msgid "Visit site"
+msgstr "Duggu site bi"
+
+msgid "opens in a new tab"
+msgstr "ki ubbi bene tab"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

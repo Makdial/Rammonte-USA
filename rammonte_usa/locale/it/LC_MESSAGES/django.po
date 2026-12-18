@@ -2045,5 +2045,20 @@ msgstr "Carica una foto da mostrare nel profilo di questo oratore. Sostituisce i
 msgid "Remove uploaded photo"
 msgstr "Rimuovi foto caricata"
 
+msgid "Our other sites"
+msgstr "Gli altri nostri siti"
+
+msgid "More web apps built by DMWM. Tap a card to visit."
+msgstr "Altre web app create da DMWM. Tocca una card per visitarla."
+
+msgid "Talks, orators and library from Fazakkir DMWM."
+msgstr "Discorsi, oratori e biblioteca di Fazakkir DMWM."
+
+msgid "Visit site"
+msgstr "Visita il sito"
+
+msgid "opens in a new tab"
+msgstr "si apre in una nuova scheda"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Crea prima una categoria, poi ordina qui i suoi video."

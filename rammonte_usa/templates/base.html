@@ -195,6 +195,30 @@
         {% block content %}{% endblock %}
     </main>
 
+    {% if sister_sites %}
+    <footer class="site-footer">
+        <section class="sister-sites" aria-labelledby="sisterSitesTitle">
+            <div class="sister-sites-head">
+                <h2 id="sisterSitesTitle">{% trans "Our other sites" %}</h2>
+                <p>{% trans "More web apps built by DMWM. Tap a card to visit." %}</p>
+            </div>
+            <div class="sister-sites-grid">
+                {% for site in sister_sites %}
+                <a class="sister-site-card" href="{{ site.url }}" target="_blank" rel="noopener">
+                    <span class="sister-site-top">
+                        <span class="sister-site-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span>
+                        <span class="sister-site-name">{{ site.name }}</span>
+                    </span>
+                    <span class="sister-site-host">{{ site.host }}</span>
+                    {% if site.description %}<span class="sister-site-desc">{{ site.description }}</span>{% endif %}
+                    <span class="sister-site-visit">{% trans "Visit site" %} <span class="sister-site-visit-arrow" aria-hidden="true">→</span><span class="sr-only">({% trans "opens in a new tab" %})</span></span>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+    </footer>
+    {% endif %}
+
     <script src="{% static 'js/theme.js' %}"></script>
     {# Loaded before offline.js so a page can confirm a removal straight away. #}
     <script src="{% static 'js/confirm.js' %}"></script>

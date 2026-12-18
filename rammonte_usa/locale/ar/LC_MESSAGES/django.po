@@ -2067,5 +2067,20 @@ msgstr "ارفع صورة لتظهر في ملف هذا الخطيب. ستستب
 msgid "Remove uploaded photo"
 msgstr "إزالة الصورة المرفوعة"
 
+msgid "Our other sites"
+msgstr "مواقعنا الأخرى"
+
+msgid "More web apps built by DMWM. Tap a card to visit."
+msgstr "تطبيقات ويب أخرى بناها DMWM. انقر على بطاقة للزيارة."
+
+msgid "Talks, orators and library from Fazakkir DMWM."
+msgstr "محاضرات وخطباء ومكتبة من فازاكير DMWM."
+
+msgid "Visit site"
+msgstr "زيارة الموقع"
+
+msgid "opens in a new tab"
+msgstr "يفتح في علامة تبويب جديدة"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

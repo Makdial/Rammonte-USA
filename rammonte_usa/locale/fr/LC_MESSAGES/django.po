@@ -2046,5 +2046,20 @@ msgstr "Téléversez une photo à afficher sur le profil de cet orateur. Elle re
 msgid "Remove uploaded photo"
 msgstr "Retirer la photo téléversée"
 
+msgid "Our other sites"
+msgstr "Nos autres sites"
+
+msgid "More web apps built by DMWM. Tap a card to visit."
+msgstr "D'autres applications web créées par DMWM. Touchez une carte pour visiter."
+
+msgid "Talks, orators and library from Fazakkir DMWM."
+msgstr "Discours, orateurs et bibliothèque de Fazakkir DMWM."
+
+msgid "Visit site"
+msgstr "Visiter le site"
+
+msgid "opens in a new tab"
+msgstr "s'ouvre dans un nouvel onglet"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."
