@@ -85,6 +85,19 @@ def resolve_location(ip):
     return _lookup(str(address))
 
 
+def country_centroid(code):
+    """``[latitude, longitude]`` for an ISO country code, or ``None``.
+
+    Centroids come from :mod:`dashboard.country_coords` (generated from
+    public-domain Natural Earth data), so the usage map can plot every
+    recorded country without a hand-maintained list in the template.
+    """
+    from .country_coords import COUNTRY_COORDS
+
+    point = COUNTRY_COORDS.get((code or "").strip().upper())
+    return list(point) if point else None
+
+
 def location_for_request(request):
     """``(ip, country_code, country_name, city)`` for the current visitor."""
     ip = client_ip(request)

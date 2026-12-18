@@ -126,8 +126,11 @@ class UsageMapTests(TestCase):
         # Leaflet is self-hosted first, then CDN fallbacks — never a silent blank box.
         self.assertContains(response, "vendor/leaflet/leaflet")
         self.assertContains(response, "cdnjs.cloudflare.com/ajax/libs/leaflet")
-        # Tile failover and permanent count labels on the markers.
-        self.assertContains(response, "basemaps.cartocdn.com")
+        # Self-hosted world landmass (no tile server) and permanent count
+        # labels on the markers.
+        self.assertContains(response, "vendor/world/land-110m")
+        self.assertNotContains(response, "tile.openstreetmap.org")
+        self.assertNotContains(response, "basemaps.cartocdn.com")
         self.assertContains(response, "bindTooltip")
         self.assertContains(response, "usage-map-label")
         self.assertContains(response, "cdn.jsdelivr.net/npm/leaflet")

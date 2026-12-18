@@ -486,6 +486,15 @@
     direction: ltr;
 }
 
+/* Ocean background behind the self-hosted landmass polygons (no tiles). */
+.usage-map.leaflet-container {
+    background: linear-gradient(180deg, #d7e6f0, #edf3f7);
+}
+
+[data-theme="dark"] .usage-map.leaflet-container {
+    background: linear-gradient(180deg, #131d29, #1a2736);
+}
+
 .usage-map-fallback {
     height: auto;
     padding: 16px;

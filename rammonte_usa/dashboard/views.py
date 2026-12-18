@@ -1183,6 +1183,8 @@ def usage(request):
     # Where the app is being used, all time: every recorded view, audio play
     # and sign-in grouped by the visitor's country. Rows recorded before
     # locations existed have no country and simply do not appear here.
+    from .geo import country_centroid
+
     country_stats = []
     for row in (
         ActivityLog.objects.exclude(country_code="")
@@ -1198,10 +1200,13 @@ def usage(request):
         )
         .order_by("-total")
     ):
+        centroid = country_centroid(row["country_code"])
         country_stats.append(
             {
                 "code": row["country_code"],
                 "name": row["country_name"] or row["country_code"],
+                "lat": centroid[0] if centroid else None,
+                "lon": centroid[1] if centroid else None,
                 "total": row["total"],
                 "views": row["views"],
                 "audio": row["audio"],

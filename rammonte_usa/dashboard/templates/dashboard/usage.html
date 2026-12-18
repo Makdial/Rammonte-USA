@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 {% comment %}Leaflet is self-hosted (static/vendor) so the map works even when every CDN is unreachable; the CDN copy below is a second source for the stylesheet.{% endcomment %}
 <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 {% endblock %}
 {% block content %}
 <div class="section-header">
@@ -203,24 +202,35 @@
     // One whole-world view: never zoom in to the points, so connecting
     // countries are always seen in their place on the full map.
     var map = L.map(el, {worldCopyJump: true, minZoom: 2}).setView([20, 0], 2);
-    var tileSources = [
-        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-    ];
-    var tiles = L.tileLayer(tileSources[0], {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 18,
-        subdomains: "abcd"
-    });
-    var tileStage = 0;
-    tiles.on("tileerror", function () {
-        tileStage++;
-        if (tileStage < tileSources.length) tiles.setUrl(tileSources[tileStage]);
-    });
-    tiles.addTo(map);
+    // The coastline is a self-hosted Natural Earth landmass file, drawn as
+    // vector polygons — no tile server is involved, so the world map shows
+    // even when every external service is unreachable. If it cannot load,
+    // the markers still plot on the ocean background.
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution("Natural Earth");
+    fetch("{% static 'vendor/world/land-110m.geojson' %}")
+        .then(function (response) {
+            if (!response.ok) throw new Error("landmass " + response.status);
+            return response.json();
+        })
+        .then(function (data) {
+            L.geoJSON(data, {
+                interactive: false,
+                style: {
+                    color: "#5f7c8c",
+                    weight: 1,
+                    fillColor: "#8aa5b5",
+                    fillOpacity: 0.55
+                }
+            }).addTo(map);
+        })
+        .catch(function () { /* markers below still show the data */ });
     stats.forEach(function (row) {
-        var latlng = COORDS[row.code];
+        // Server-side centroid for every recorded country where available;
+        // the hand-listed COORDS above remain as a fallback.
+        var latlng = (typeof row.lat === "number" && typeof row.lon === "number")
+            ? [row.lat, row.lon]
+            : COORDS[row.code];
         if (!latlng) return;
         var popup = document.createElement("div");
         var title = document.createElement("strong");
