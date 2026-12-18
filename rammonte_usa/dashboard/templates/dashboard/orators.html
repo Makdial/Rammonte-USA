@@ -58,7 +58,7 @@
     <div class="dash-panel-head">
         <h2>{% trans "Add new orator" %}</h2>
     </div>
-    <form method="post" action="{% url 'dashboard:orators' %}" class="dash-form">
+    <form method="post" enctype="multipart/form-data" action="{% url 'dashboard:orators' %}" class="dash-form">
         {% csrf_token %}
         <div class="dash-form-grid">
             <label>
@@ -81,6 +81,11 @@
                 <span>{% trans "Portrait path" %}</span>
                 <input type="text" name="image" class="form-input" placeholder="img/orators/name.jpg">
                 <small>{% trans "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait." %}</small>
+            </label>
+            <label>
+                <span>{% trans "Profile photo" %}</span>
+                <input type="file" name="portrait" accept="image/*" class="form-input">
+                <small>{% trans "Upload a photo to show on this orator's profile. It replaces the portrait path above." %}</small>
             </label>
             <label>
                 <span>{% trans "Order" %}</span>

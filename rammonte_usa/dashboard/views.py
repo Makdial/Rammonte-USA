@@ -411,6 +411,53 @@ def subcategory_delete(request):
     return redirect("dashboard:categories")
 
 
+MAX_ORATOR_PHOTO_BYTES = 12 * 1024 * 1024  # 12 MB, like video thumbnails
+
+
+def _save_orator_portrait(request, orator):
+    """Apply an uploaded profile photo (or its removal) to ``orator``.
+
+    Returns an error message to show the administrator, or ``None`` when
+    the photo was stored (or no photo field was submitted). The picture
+    goes to object storage like thumbnails; an administrator never has to
+    redeploy the site to change a portrait.
+    """
+    upload = request.FILES.get("portrait")
+    if upload:
+        if upload.size and upload.size > MAX_ORATOR_PHOTO_BYTES:
+            return _("That picture is too large. Please choose a smaller one.")
+        raw = upload.read()
+        if not raw or not r2_storage.is_image(raw):
+            return _("That file is not a picture the site can show. Please choose a JPEG or PNG image.")
+        try:
+            result = r2_storage.upload_thumbnail(
+                raw, upload.name or "portrait", folder="orators"
+            )
+        except r2_storage.StorageError as exc:
+            return str(exc)
+        old_file_id = orator.profile_photo_file_id
+        orator.profile_photo_file_id = result["path"]
+        orator.profile_photo_url = result["url"]
+        orator.save(update_fields=["profile_photo_file_id", "profile_photo_url"])
+        if old_file_id and old_file_id != result["path"]:
+            try:
+                r2_storage.delete_file(old_file_id)
+            except Exception:  # noqa: BLE001 - cleanup must never block the save
+                pass
+        return None
+
+    if request.POST.get("clear_portrait") and orator.profile_photo_file_id:
+        old_file_id = orator.profile_photo_file_id
+        orator.profile_photo_file_id = ""
+        orator.profile_photo_url = ""
+        orator.save(update_fields=["profile_photo_file_id", "profile_photo_url"])
+        try:
+            r2_storage.delete_file(old_file_id)
+        except Exception:  # noqa: BLE001 - cleanup must never block the save
+            pass
+    return None
+
+
 @read_required
 def orators(request):
     """Dashboard page for managing orators (add new ones, see their totals).
@@ -437,7 +484,7 @@ def orators(request):
             return redirect("dashboard:orators")
 
         try:
-            Orator.objects.create(
+            orator = Orator.objects.create(
                 name=name,
                 slug=slug,
                 tagline=(request.POST.get("tagline") or "").strip(),
@@ -452,6 +499,10 @@ def orators(request):
             messages.error(
                 request, _("An orator with that name or slug already exists.")
             )
+            return redirect("dashboard:orators")
+        photo_error = _save_orator_portrait(request, orator)
+        if photo_error:
+            messages.error(request, photo_error)
             return redirect("dashboard:orators")
         messages.success(request, _("Orator created."))
         return redirect("dashboard:orators")
@@ -502,6 +553,10 @@ def orator_edit(request, orator_id):
             messages.error(
                 request, _("An orator with that name or slug already exists.")
             )
+            return redirect("dashboard:orator_edit", orator_id=orator.id)
+        photo_error = _save_orator_portrait(request, orator)
+        if photo_error:
+            messages.error(request, photo_error)
             return redirect("dashboard:orator_edit", orator_id=orator.id)
         messages.success(request, _("Orator updated."))
         return redirect("dashboard:orators")

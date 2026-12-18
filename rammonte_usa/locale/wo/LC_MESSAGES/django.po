@@ -2034,5 +2034,14 @@ msgstr "Amul video fi léegi"
 msgid "Videos assigned to this category or subcategory will appear here."
 msgstr "Video yu ñu jox xeet wala xeet bu ndaw bi dina feeñ fi."
 
+msgid "Profile photo"
+msgstr "Foto bu profil"
+
+msgid "Upload a photo to show on this orator's profile. It replaces the portrait path above."
+msgstr "Yóbbal foto ngir wondeko ci profilu orateur bi. Dina dalu foto bu cosaan bu kaw."
+
+msgid "Remove uploaded photo"
+msgstr "Faral foto bu yóbbu"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

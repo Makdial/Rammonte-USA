@@ -26,6 +26,16 @@ class Orator(models.Model):
         blank=True,
         help_text="Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg.",
     )
+    # An uploaded profile photo in object storage (R2), like video
+    # thumbnails. When set it wins over the static portrait path above, so
+    # an administrator can change the photo from the dashboard without a
+    # redeploy.
+    profile_photo_file_id = models.CharField(
+        max_length=200, blank=True, default="", help_text="Uploaded profile photo (storage path)."
+    )
+    profile_photo_url = models.URLField(
+        max_length=500, blank=True, default="", help_text="Stored URL of the uploaded profile photo."
+    )
     order = models.PositiveIntegerField(default=0, help_text="Lower numbers appear first")
     videos = models.ManyToManyField(
         "videos.Video",
@@ -47,16 +57,33 @@ class Orator(models.Model):
     def image_path(self):
         return self.image or f"img/orators/{self.slug}.jpg"
 
+    def delete(self, *args, **kwargs):
+        # Remove the uploaded photo from storage with the orator, so a
+        # deleted profile does not leave its picture behind in the bucket.
+        if self.profile_photo_file_id:
+            try:
+                from videos.r2_storage import delete_file
+
+                delete_file(self.profile_photo_file_id)
+            except Exception:  # noqa: BLE001 - cleanup must never block a delete
+                pass
+        return super().delete(*args, **kwargs)
+
     @property
     def portrait_url(self):
         """URL of the portrait, or "" when no portrait file exists.
 
-        Orators created by writing a name on an upload form have no file at
-        ``img/orators/<slug>.jpg``, and ``{% static %}`` raises under the
-        manifest staticfiles storage instead of 404ing — so templates must
-        not render ``image_path`` directly. "", and the template shows the
-        initials fallback instead.
+        An uploaded profile photo wins; otherwise the static portrait is
+        used. Orators created by writing a name on an upload form may have
+        neither, and ``{% static %}`` raises under the manifest staticfiles
+        storage instead of 404ing — so templates must not render
+        ``image_path`` directly. "", and the template shows the initials
+        fallback instead.
         """
+        if self.profile_photo_file_id or self.profile_photo_url:
+            from videos.r2_storage import resolve_url
+
+            return resolve_url(self.profile_photo_file_id, self.profile_photo_url)
         from django.contrib.staticfiles import finders
         from django.contrib.staticfiles.storage import staticfiles_storage
         from django.templatetags.static import get_static_prefix

@@ -17,7 +17,7 @@
 {% include 'dashboard/_tabs.html' %}
 
 <div class="dash-panel" style="margin-top: 32px;">
-    <form method="post" action="{% url 'dashboard:orator_edit' orator.id %}" class="dash-form">
+    <form method="post" enctype="multipart/form-data" action="{% url 'dashboard:orator_edit' orator.id %}" class="dash-form">
         {% csrf_token %}
         <div class="dash-form-grid">
             <label>
@@ -41,6 +41,15 @@
                 <input type="text" name="image" class="form-input" value="{{ orator.image }}">
                 <small>{% trans "Portrait path under static/, e.g. img/orators/sy-al-maktoum.jpg. Leave empty for the default portrait." %}</small>
             </label>
+            <div>
+                <span>{% trans "Profile photo" %}</span>
+                {% if orator.portrait_url %}<img class="orator-edit-photo" src="{{ orator.portrait_url }}" alt="{{ orator.name }}">{% endif %}
+                <input type="file" name="portrait" accept="image/*" class="form-input">
+                <small>{% trans "Upload a photo to show on this orator's profile. It replaces the portrait path above." %}</small>
+                {% if orator.profile_photo_file_id %}
+                <label><input type="checkbox" name="clear_portrait" value="1"> {% trans "Remove uploaded photo" %}</label>
+                {% endif %}
+            </div>
             <label>
                 <span>{% trans "Order" %}</span>
                 <input type="number" name="order" class="form-input" min="0" value="{{ orator.order }}">

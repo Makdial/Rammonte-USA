@@ -2037,5 +2037,14 @@ msgstr "Aucune vidéo ici pour le moment."
 msgid "Videos assigned to this category or subcategory will appear here."
 msgstr "Les vidéos attribuées à cette catégorie ou sous-catégorie apparaîtront ici."
 
+msgid "Profile photo"
+msgstr "Photo de profil"
+
+msgid "Upload a photo to show on this orator's profile. It replaces the portrait path above."
+msgstr "Téléversez une photo à afficher sur le profil de cet orateur. Elle remplace le chemin de portrait ci-dessus."
+
+msgid "Remove uploaded photo"
+msgstr "Retirer la photo téléversée"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

@@ -2058,5 +2058,14 @@ msgstr "لا توجد فيديوهات هنا بعد."
 msgid "Videos assigned to this category or subcategory will appear here."
 msgstr "ستظهر هنا الفيديوهات المخصصة لهذه الفئة أو الفئة الفرعية."
 
+msgid "Profile photo"
+msgstr "الصورة الشخصية"
+
+msgid "Upload a photo to show on this orator's profile. It replaces the portrait path above."
+msgstr "ارفع صورة لتظهر في ملف هذا الخطيب. ستستبدل مسار الصورة أعلاه."
+
+msgid "Remove uploaded photo"
+msgstr "إزالة الصورة المرفوعة"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."
