@@ -50,7 +50,6 @@
     position: relative;
     overflow: hidden;
     text-align: center;
-    padding: clamp(36px, 6vw, 64px) 20px;
     margin-bottom: 8px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--glass-border);
@@ -60,6 +59,14 @@
         linear-gradient(160deg, var(--glass-bg-strong), var(--glass-bg));
     box-shadow: var(--shadow-sm);
 }
+/* The banner keeps its natural 851x315 ratio at every width, so the whole
+   picture (both portraits and the lettering) always fits without cropping. */
+.blog-hero-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.blog-hero-content { padding: clamp(26px, 4vw, 44px) 20px clamp(30px, 4vw, 48px); }
 .blog-eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.14em;

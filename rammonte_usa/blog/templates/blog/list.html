@@ -10,18 +10,23 @@
 
 {% block content %}
 <section class="blog-hero">
-    <p class="blog-eyebrow">{% trans "DMWM USA Blog" %}</p>
-    <h1>{% trans "Explore Knowledge, Discover Wisdom" %}</h1>
-    <p class="blog-hero-text">{% trans "Articles, reflections and reminders from the DMWM USA community — written to help every reader grow in knowledge and faith." %}</p>
-    <form method="get" action="{% url 'blog:list' %}" class="blog-search" role="search">
-        <label class="sr-only" for="blogSearchInput">{% trans "Search articles" %}</label>
-        <input id="blogSearchInput" type="search" name="q" value="{{ query }}" list="blogSuggestions" placeholder="{% trans 'Search articles by title, keyword or author…' %}">
-        <datalist id="blogSuggestions">
-            {% for title in suggestions %}<option value="{{ title }}"></option>{% endfor %}
-        </datalist>
-        <button type="submit">{% trans "Search" %}</button>
-    </form>
-    <p class="blog-hero-actions"><a class="blog-btn-primary" href="#latest">{% trans "Explore all articles" %}</a></p>
+    <div class="blog-hero-banner">
+        <img src="{% static 'img/blog-hero.jpg' %}" alt="DMWM Amérique du Nord" width="851" height="315" fetchpriority="high">
+    </div>
+    <div class="blog-hero-content">
+        <p class="blog-eyebrow">{% trans "DMWM USA Blog" %}</p>
+        <h1>{% trans "Explore Knowledge, Discover Wisdom" %}</h1>
+        <p class="blog-hero-text">{% trans "Articles, reflections and reminders from the DMWM USA community — written to help every reader grow in knowledge and faith." %}</p>
+        <form method="get" action="{% url 'blog:list' %}" class="blog-search" role="search">
+            <label class="sr-only" for="blogSearchInput">{% trans "Search articles" %}</label>
+            <input id="blogSearchInput" type="search" name="q" value="{{ query }}" list="blogSuggestions" placeholder="{% trans 'Search articles by title, keyword or author…' %}">
+            <datalist id="blogSuggestions">
+                {% for title in suggestions %}<option value="{{ title }}"></option>{% endfor %}
+            </datalist>
+            <button type="submit">{% trans "Search" %}</button>
+        </form>
+        <p class="blog-hero-actions"><a class="blog-btn-primary" href="#latest">{% trans "Explore all articles" %}</a></p>
+    </div>
 </section>
 
 {% if featured %}
