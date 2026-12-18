@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Blog media library" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social.css' %}">
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Blog media library" %}</h1>
+    <p class="section-subtitle">{% trans "Pictures uploaded by administrators and members. Authors pick from these in the article editor." %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+{% if can_write %}
+<div class="dash-panel">
+    <h2>{% trans "Upload pictures" %}</h2>
+    <form method="post" enctype="multipart/form-data" action="{% url 'blog:media_upload' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'blog:manage_media' %}">
+        <input type="file" name="file" accept="image/*" class="form-input" required>
+        <button type="submit" class="btn-small">{% trans "Upload picture" %}</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="blog-media-manage-grid">
+    {% for item in items %}
+    <div class="blog-media-manage-card">
+        <img src="{{ item.display_url }}" alt="{{ item.title }}" loading="lazy">
+        <span class="blog-media-manage-title">{{ item.title|default:"—" }}</span>
+        <span class="blog-media-manage-meta">{{ item.uploaded_by.username|default:"—" }} · {{ item.created_at|date:"M d, Y" }}</span>
+        <span class="blog-media-manage-actions">
+            <button type="button" class="btn-small btn-outline" data-copy-url="{{ item.display_url }}">{% trans "Copy URL" %}</button>
+            {% if can_write %}
+            <form method="post" action="{% url 'blog:media_delete' item.pk %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this picture?' %}')">
+                {% csrf_token %}
+                <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+            </form>
+            {% endif %}
+        </span>
+    </div>
+    {% empty %}
+    <p>{% trans "No pictures in the library yet." %}</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll("[data-copy-url]").forEach(function (button) {
+    button.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.copyUrl);
+    });
+});
+</script>
+{% endblock %}

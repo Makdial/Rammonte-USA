@@ -364,6 +364,17 @@
 
 .order-scope-form select { max-width: 320px; }
 
+.usage-hour-bar {
+    display: inline-block;
+    height: 8px;
+    min-width: 3px;
+    max-width: 110px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan));
+    vertical-align: middle;
+    margin-inline-end: 8px;
+}
+
 .orator-edit-photo {
     display: block;
     width: 120px;

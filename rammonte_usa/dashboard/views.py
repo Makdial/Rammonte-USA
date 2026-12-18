@@ -19,11 +19,12 @@ from django.db import IntegrityError, transaction
 from django.db.models import Count, Max, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.text import slugify
 from django.utils.translation import gettext, gettext as _
 from django.views.decorators.http import require_POST
 
-from core.permissions import read_required, user_can_write, write_required
+from core.permissions import login_required, read_required, user_can_write, write_required
 from videos import r2_storage
 from videos.audio_tasks import (
     audio_sweep_status,
@@ -47,7 +48,7 @@ from videos.transcription import (
     start_subtitle_sweep,
 )
 
-from .models import ActivityLog, StorageMonitor
+from .models import ActivityLog, StorageMonitor, VisitorPresence
 from .notifications import send_test_email
 from .storage import build_report, check_and_notify, format_bytes
 
@@ -1128,6 +1129,26 @@ def audio_status(request):
     )
 
 
+@login_required
+@require_POST
+def presence_ping(request):
+    """Heartbeat from the page script: "this user is here, on this page"."""
+    path = ""
+    title = ""
+    if request.body:
+        try:
+            payload = json.loads(request.body)
+        except (TypeError, ValueError):
+            payload = {}
+        if isinstance(payload, dict):
+            path = str(payload.get("path") or "")
+            title = str(payload.get("title") or "")
+    path = path or request.POST.get("path", "")
+    title = title or request.POST.get("title", "")
+    VisitorPresence.touch(request, path=path, title=title)
+    return JsonResponse({"ok": True})
+
+
 @read_required
 def usage(request):
     """Daily usage: active users (guest vs registered) and top played videos."""
@@ -1223,6 +1244,82 @@ def usage(request):
         .order_by("-total")[:10]
     )
 
+    # Hourly breakdown of the selected day (events by kind + active users).
+    from django.db.models.functions import ExtractHour
+
+    hourly_by_hour = {
+        row["hour"]: row
+        for row in day_logs.annotate(hour=ExtractHour("created_at"))
+        .values("hour")
+        .annotate(
+            events=Count("id"),
+            views=Count("id", filter=Q(kind=ActivityLog.KIND_VIEW)),
+            audio=Count("id", filter=Q(kind=ActivityLog.KIND_AUDIO)),
+            reads=Count("id", filter=Q(kind=ActivityLog.KIND_READ)),
+            logins=Count("id", filter=Q(kind=ActivityLog.KIND_LOGIN)),
+            users=Count("user", distinct=True),
+        )
+    }
+    hourly_max = max((row["events"] for row in hourly_by_hour.values()), default=0)
+    hourly = []
+    for hour in range(24):
+        row = hourly_by_hour.get(
+            hour,
+            {"events": 0, "views": 0, "audio": 0, "reads": 0, "logins": 0, "users": 0},
+        )
+        hourly.append(
+            {
+                "label": f"{hour:02d}:00",
+                **row,
+                "pct": round(row["events"] * 100 / hourly_max) if hourly_max else 0,
+            }
+        )
+
+    # Who is here right now (heartbeat rows from the last two minutes) and
+    # the most recent visitors overall.
+    recent_visitors = list(
+        VisitorPresence.objects.select_related("user").order_by("-last_seen")[:50]
+    )
+    online_users = [p for p in recent_visitors if p.is_online]
+
+    # Latest activity across the app: watches, listens, article reads,
+    # sign-ins and blog comments, newest first.
+    activity_feed = []
+    for log in ActivityLog.objects.select_related("user", "video", "article").order_by("-created_at")[:30]:
+        target_title = ""
+        target_url = ""
+        if log.video_id:
+            target_title = log.video.title
+            target_url = reverse("videos:detail", args=[log.video_id])
+        elif log.article_id:
+            target_title = log.article.title
+            target_url = log.article.get_absolute_url()
+        activity_feed.append(
+            {
+                "when": log.created_at,
+                "user": log.user,
+                "kind": log.kind,
+                "target_title": target_title,
+                "target_url": target_url,
+                "location": " ".join(p for p in [log.city, log.country_name] if p),
+            }
+        )
+    from blog.models import Comment as BlogComment
+
+    for comment in BlogComment.objects.select_related("user", "article").order_by("-created_at")[:15]:
+        activity_feed.append(
+            {
+                "when": comment.created_at,
+                "user": comment.user,
+                "kind": "comment",
+                "target_title": comment.article.title,
+                "target_url": comment.article.get_absolute_url() + "#comments",
+                "location": "",
+            }
+        )
+    activity_feed.sort(key=lambda row: row["when"], reverse=True)
+    activity_feed = activity_feed[:25]
+
     return render(
         request,
         "dashboard/usage.html",
@@ -1241,5 +1338,9 @@ def usage(request):
             "top_views": top_views,
             "top_audio": top_audio,
             "series": series,
+            "hourly": hourly,
+            "recent_visitors": recent_visitors,
+            "online_users": online_users,
+            "activity_feed": activity_feed,
         },
     )

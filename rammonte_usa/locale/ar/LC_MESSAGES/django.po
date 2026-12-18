@@ -2562,5 +2562,275 @@ msgstr[3] "%(n)s مشاهدات"
 msgstr[4] "%(n)s مشاهدةً"
 msgstr[5] "%(n)s مشاهدة"
 
+msgid "Add a link (video, article…)"
+msgstr "أضف رابطًا (فيديو، مقال…)"
+
+msgid "All conversations"
+msgstr "كل المحادثات"
+
+msgid "All conversations (admin view)"
+msgstr "كل المحادثات (عرض المسؤول)"
+
+msgid "Article reads"
+msgstr "قراءات المقالات"
+
+msgid "Articles you have written, signed with your name."
+msgstr "مقالاتك، موقعة باسمك."
+
+msgid "Back to conversations"
+msgstr "عودة إلى المحادثات"
+
+msgid "Blog media library"
+msgstr "مكتبة وسائط المدونة"
+
+msgid "Choose a person"
+msgstr "اختر شخصًا"
+
+msgid "Choose a person."
+msgstr "اختر شخصًا."
+
+msgid "Choose a picture"
+msgstr "اختر صورة"
+
+msgid "Choose a picture first."
+msgstr "اختر صورة أولًا."
+
+msgid "Commented on"
+msgstr "علّق على"
+
+msgid "Copy URL"
+msgstr "نسخ الرابط"
+
+msgid "Current page"
+msgstr "الصفحة الحالية"
+
+msgid "Delete this picture?"
+msgstr "حذف هذه الصورة؟"
+
+msgid "Hour"
+msgstr "الساعة"
+
+msgid "Hourly activity — %(d)s"
+msgstr "نشاط الساعات — %(d)s"
+
+msgid "Insert"
+msgstr "إدراج"
+
+msgid "Insert image"
+msgstr "إدراج صورة"
+
+msgid "Last activity"
+msgstr "آخر نشاط"
+
+msgid "Last message"
+msgstr "آخر رسالة"
+
+msgid "Latest activity"
+msgstr "أحدث النشاط"
+
+msgid "Link title (optional)"
+msgstr "عنوان الرابط (اختياري)"
+
+msgid "Listened to"
+msgstr "استمع إلى"
+
+msgid "Location"
+msgstr "المكان"
+
+msgid "Media library"
+msgstr "مكتبة الوسائط"
+
+msgid "Messagerie"
+msgstr "المراسلة"
+
+msgid "Messages"
+msgstr "الرسائل"
+
+msgid "Messages older than two weeks are erased automatically."
+msgstr "تُمحى الرسائل الأقدم من أسبوعين تلقائيًا."
+
+msgid "Microphone access was denied."
+msgstr "تم رفض الوصول إلى الميكروفون."
+
+msgid "My articles"
+msgstr "مقالاتي"
+
+msgid "New conversation"
+msgstr "محادثة جديدة"
+
+msgid "No activity recorded yet."
+msgstr "لا نشاط مسجل بعد."
+
+msgid "No conversations yet"
+msgstr "لا محادثات بعد"
+
+msgid "No conversations yet."
+msgstr "لا محادثات بعد."
+
+msgid "No messages yet. Say hello!"
+msgstr "لا رسائل بعد. قل مرحبًا!"
+
+msgid "No pictures in the library yet."
+msgstr "لا صور في المكتبة بعد."
+
+msgid "No pictures yet. Upload the first one above."
+msgstr "لا صور بعد. ارفع الأولى أعلاه."
+
+msgid "No visitor activity recorded yet."
+msgstr "لا نشاط زوار مسجل بعد."
+
+msgid "Online"
+msgstr "متصل"
+
+msgid "Online now"
+msgstr "متصل الآن"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Or attach an audio recording"
+msgstr "أو أرفق تسجيلًا صوتيًا"
+
+msgid "Participants"
+msgstr "المشاركون"
+
+msgid "Pictures uploaded by administrators and members. Authors pick from these in the article editor."
+msgstr "صور رفعها المسؤولون والأعضاء. يختار المؤلفون منها في المحرر."
+
+msgid "Private conversations with other members and with the administrators. Messages are erased automatically after two weeks."
+msgstr "محادثات خاصة مع أعضاء آخرين ومع المسؤولين. تُمحى الرسائل تلقائيًا بعد أسبوعين."
+
+msgid "Read an article"
+msgstr "قرأ مقالًا"
+
+msgid "Record audio"
+msgstr "تسجيل صوتي"
+
+msgid "Recording is not supported in this browser. You can attach an audio file instead."
+msgstr "التسجيل غير مدعوم في هذا المتصفح. يمكنك إرفاق ملف صوتي بدلًا من ذلك."
+
+msgid "Recording ready — press Send."
+msgstr "التسجيل جاهز — اضغط إرسال."
+
+msgid "Recording…"
+msgstr "جارٍ التسجيل…"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Signed in"
+msgstr "سجّل الدخول"
+
+msgid "Start conversation"
+msgstr "بدء المحادثة"
+
+msgid "Start one above — with another member or with an administrator."
+msgstr "ابدأ واحدة أعلاه — مع عضو آخر أو مع مسؤول."
+
+msgid "Stop recording"
+msgstr "إيقاف التسجيل"
+
+msgid "Upload failed."
+msgstr "فشل الرفع."
+
+msgid "Upload picture"
+msgstr "رفع الصورة"
+
+msgid "Upload pictures"
+msgstr "رفع الصور"
+
+msgid "Uploading…"
+msgstr "جارٍ الرفع…"
+
+msgid "Watched"
+msgstr "شاهد"
+
+msgid "When"
+msgstr "متى"
+
+msgid "Write a message"
+msgstr "اكتب رسالة"
+
+msgid "Write a message…"
+msgstr "اكتب رسالة…"
+
+msgid "Write a new article"
+msgstr "كتابة مقال جديد"
+
+msgid "Write an article"
+msgstr "كتابة مقال"
+
+msgid "Your article will be signed with your name. An administrator reviews and publishes new articles."
+msgstr "سيُوقَّع مقالك باسمك. يراجع المسؤول المقالات الجديدة وينشرها."
+
+msgid "Your conversations"
+msgstr "محادثاتك"
+
+msgid "online now"
+msgstr "متصل الآن"
+
+msgid "…or paste an image URL"
+msgstr "…أو الصق رابط صورة"
+
+msgid "Guest accounts cannot write articles. Please sign in with a member account."
+msgstr "حسابات الضيوف لا تستطيع كتابة المقالات. يرجى تسجيل الدخول بحساب عضو."
+
+msgid "Article submitted for review. An administrator will publish it."
+msgstr "أُرسل المقال للمراجعة. سينشره المسؤول."
+
+msgid "Sign in to use the media library."
+msgstr "سجّل الدخول لاستخدام مكتبة الوسائط."
+
+msgid "Choose a picture to upload."
+msgstr "اختر صورة للرفع."
+
+msgid "Picture uploaded."
+msgstr "تم رفع الصورة."
+
+msgid "Picture deleted."
+msgstr "تم حذف الصورة."
+
+msgid "Guest accounts cannot use the Messagerie. Please sign in with a member account."
+msgstr "حسابات الضيوف لا تستطيع استخدام المراسلة. يرجى تسجيل الدخول بحساب عضو."
+
+msgid "Audio message"
+msgstr "رسالة صوتية"
+
+msgid "Choose a person to message."
+msgstr "اختر شخصًا لمراسلته."
+
+msgid "That link does not look valid."
+msgstr "هذا الرابط لا يبدو صالحًا."
+
+msgid "That file is not an audio recording."
+msgstr "هذا الملف ليس تسجيلًا صوتيًا."
+
+msgid "That recording is too large (25 MB maximum)."
+msgstr "هذا التسجيل كبير جدًا (25 ميغابايت كحد أقصى)."
+
+msgid "Write a message, record audio, or add a link first."
+msgstr "اكتب رسالة أو سجّل صوتًا أو أضف رابطًا أولًا."
+
+msgid "%(n)s conversation"
+msgid_plural "%(n)s conversations"
+msgstr[0] "لا محادثات"
+msgstr[1] "محادثة واحدة"
+msgstr[2] "محادثتان"
+msgstr[3] "%(n)s محادثات"
+msgstr[4] "%(n)s محادثةً"
+msgstr[5] "%(n)s محادثة"
+
+msgid "%(n)s unread message"
+msgid_plural "%(n)s unread messages"
+msgstr[0] "لا رسائل غير مقروءة"
+msgstr[1] "رسالة غير مقروءة واحدة"
+msgstr[2] "رسالتان غير مقروءتين"
+msgstr[3] "%(n)s رسائل غير مقروءة"
+msgstr[4] "%(n)s رسالةً غير مقروءة"
+msgstr[5] "%(n)s رسالة غير مقروءة"
+
+msgid "Choose a person…"
+msgstr "اختر شخصًا…"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

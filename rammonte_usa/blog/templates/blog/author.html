@@ -9,9 +9,9 @@
 
 {% block content %}
 <header class="blog-author-head">
-    <span class="blog-author-avatar" aria-hidden="true">{{ author_user.username|slice:":1"|upper }}</span>
+    <span class="blog-author-avatar" aria-hidden="true">{{ author_display|slice:":1"|upper }}</span>
     <div>
-        <h1>{{ author_user.username }}</h1>
+        <h1>{{ author_display }}</h1>
         <p>{% blocktrans count n=articles|length %}{{ n }} article{% plural %}{{ n }} articles{% endblocktrans %}</p>
     </div>
 </header>

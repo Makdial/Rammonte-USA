@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Messagerie" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+<link rel="stylesheet" href="{% static 'css/messagerie.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>💬 {% trans "Messagerie" %}{% if total_unread %} <span class="badge badge-secondary">{{ total_unread }}</span>{% endif %}</h1>
+    <p class="section-subtitle">{% trans "Private conversations with other members and with the administrators. Messages are erased automatically after two weeks." %}</p>
+</div>
+
+{% if can_write %}
+<p><a class="btn-small btn-outline" href="{% url 'messagerie:admin_inbox' %}">{% trans "All conversations (admin view)" %}</a></p>
+{% endif %}
+
+{% if contacts %}
+<div class="dash-panel messagerie-new">
+    <h2>{% trans "New conversation" %}</h2>
+    <form method="post" action="{% url 'messagerie:new_thread' %}" class="messagerie-new-form">
+        {% csrf_token %}
+        <label class="sr-only" for="contactSelect">{% trans "Choose a person" %}</label>
+        <select id="contactSelect" name="user" class="form-input" required>
+            <option value="">{% trans "Choose a person…" %}</option>
+            {% for contact in contacts %}
+            <option value="{{ contact.id }}">{{ contact.username }}{% if contact.is_online %} — {% trans "online now" %}{% endif %}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="blog-btn-primary">{% trans "Start conversation" %}</button>
+    </form>
+    <p class="messagerie-contacts">
+        {% for contact in contacts %}
+        <span class="messagerie-contact-chip"><span class="messagerie-dot{% if contact.is_online %} is-online{% endif %}" aria-hidden="true"></span>{{ contact.username }}</span>
+        {% endfor %}
+    </p>
+</div>
+{% endif %}
+
+<h2 class="dash-section-title">{% trans "Your conversations" %}</h2>
+{% if rows %}
+<ul class="messagerie-list">
+    {% for row in rows %}
+    <li>
+        <a class="messagerie-thread-row" href="{% url 'messagerie:thread' row.thread.pk %}">
+            <span class="blog-avatar" aria-hidden="true">{{ row.other.username|slice:":1"|upper }}</span>
+            <span class="messagerie-thread-text">
+                <span class="messagerie-thread-name">{{ row.other.username }}</span>
+                <span class="messagerie-thread-preview">{{ row.preview|default:"—" }}</span>
+            </span>
+            <span class="messagerie-thread-side">
+                <time datetime="{{ row.thread.updated_at|date:'c' }}">{{ row.thread.updated_at|date:"M d" }}</time>
+                {% if row.unread %}<span class="messagerie-unread" aria-label="{% blocktrans count n=row.unread %}{{ n }} unread message{% plural %}{{ n }} unread messages{% endblocktrans %}">{{ row.unread }}</span>{% endif %}
+            </span>
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state blog-empty">
+    <h2>{% trans "No conversations yet" %}</h2>
+    <p>{% trans "Start one above — with another member or with an administrator." %}</p>
+</div>
+{% endif %}
+{% endblock %}

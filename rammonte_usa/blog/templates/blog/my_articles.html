@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "My articles" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "My articles" %}</h1>
+    <p class="section-subtitle">{% trans "Articles you have written, signed with your name." %}</p>
+</div>
+
+<div class="order-toolbar">
+    <a class="btn-small" href="{% url 'blog:write' %}">＋ {% trans "Write a new article" %}</a>
+</div>
+
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Title" %}</th><th>{% trans "Category" %}</th><th>{% trans "Status" %}</th><th>{% trans "Views" %}</th><th>{% trans "Updated" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for article in articles %}
+            <tr>
+                <td>{{ article.title }}</td>
+                <td>{{ article.category.name|default:"—" }}</td>
+                <td>{% if article.is_scheduled %}{% trans "Scheduled" %}{% elif article.status == 'published' %}{% trans "Published" %}{% else %}{% trans "Draft" %}{% endif %}</td>
+                <td>{{ article.views }}</td>
+                <td>{{ article.updated_at|date:"M d, Y" }}</td>
+                <td class="manage-actions">
+                    {% if article.is_live %}<a class="btn-small btn-outline" href="{{ article.get_absolute_url }}" target="_blank" rel="noopener">{% trans "View" %}</a>{% endif %}
+                    <a class="btn-small btn-outline" href="{% url 'blog:my_article_edit' article.slug %}">{% trans "Edit" %}</a>
+                    <form method="post" action="{% url 'blog:my_article_delete' article.slug %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this article?' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">{% trans "No articles yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if page.has_other_pages %}
+<nav class="blog-pagination" aria-label="{% trans 'Articles pages' %}">
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">‹ {% trans "Previous" %}</a>{% endif %}
+    <span>{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% trans "Next" %} ›</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -20,6 +20,7 @@ from django.contrib import admin
 from django.urls import path, include
 
 from core import views as core_views
+from dashboard import views as dashboard_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -29,6 +30,9 @@ urlpatterns = [
     path('healthz/', core_views.health, name='health'),
     path('manifest.webmanifest', core_views.manifest, name='manifest'),
     path('robots.txt', core_views.robots_txt, name='robots'),
+    # Outside /manage/ on purpose: the guest middleware signs guests out on
+    # management paths, which would break the heartbeat for visitors.
+    path('presence/', dashboard_views.presence_ping, name='presence_ping'),
     path('sw.js', core_views.service_worker, name='service_worker'),
     path('accounts/', include('accounts.urls')),
     path('manage/', include('dashboard.urls')),
@@ -38,6 +42,7 @@ urlpatterns = [
     path('orators/', include('orators.urls')),
     path('ask/', include('ask.urls')),
     path('blog/', include('blog.urls')),
+    path('messagerie/', include('messagerie.urls')),
 ]
 # Serve the locally generated demo media while recording the walkthrough
 # videos. In production the media is served by Cloudflare R2, not Django.

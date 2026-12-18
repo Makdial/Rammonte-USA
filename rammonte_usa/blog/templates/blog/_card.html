@@ -14,8 +14,8 @@
         <h3 class="blog-card-title"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
         {% if article.excerpt %}<p class="blog-card-excerpt">{{ article.excerpt }}</p>{% endif %}
         <p class="blog-card-meta">
-            <span class="blog-avatar" aria-hidden="true">{{ article.author.username|slice:":1"|upper }}</span>
-            <a href="{% url 'blog:author' article.author.username %}">{{ article.author.username }}</a>
+            <span class="blog-avatar" aria-hidden="true">{{ article.author_name|slice:":1"|upper }}</span>
+            <a href="{% url 'blog:author' article.author.username %}">{{ article.author_name }}</a>
             <span aria-hidden="true">·</span>
             <time datetime="{{ article.publish_at|default:article.created_at|date:'c' }}">{{ article.publish_at|default:article.created_at|date:"M d, Y" }}</time>
             <span aria-hidden="true">·</span>

@@ -34,6 +34,7 @@
     <a class="btn-small btn-outline" href="{% url 'blog:manage_categories' %}">{% trans "Categories" %}</a>
     <a class="btn-small btn-outline" href="{% url 'blog:manage_comments' %}">{% trans "Comments" %}{% if stats.pending_comments %} ({{ stats.pending_comments }}){% endif %}</a>
     <a class="btn-small btn-outline" href="{% url 'blog:manage_subscribers' %}">{% trans "Subscribers" %}</a>
+    <a class="btn-small btn-outline" href="{% url 'blog:manage_media' %}">{% trans "Media library" %}</a>
     <a class="btn-small btn-outline" href="{% url 'blog:list' %}" target="_blank" rel="noopener">{% trans "View blog" %} ↗</a>
 </div>
 

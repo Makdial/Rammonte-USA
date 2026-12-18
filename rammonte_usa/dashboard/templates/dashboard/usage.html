@@ -86,6 +86,72 @@
 <div class="empty-state"><p>{% trans "No location data yet. Locations are recorded from the visitor's IP address and will appear here after the first views and plays." %}</p></div>
 {% endif %}
 
+<h2 class="dash-section-title">{% trans "Online now" %} ({{ online_users|length }})</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "User" %}</th><th>{% trans "Location" %}</th><th>{% trans "Current page" %}</th><th>{% trans "Last seen" %}</th></tr></thead>
+        <tbody>
+            {% for presence in recent_visitors %}
+            <tr>
+                <td>{{ presence.user.username }}{% if presence.is_online %} <span class="badge badge-secondary">{% trans "Online" %}</span>{% endif %}</td>
+                <td>{{ presence.city }}{% if presence.city and presence.country_name %} · {% endif %}{{ presence.country_name }}</td>
+                <td>{% if presence.title %}{{ presence.title }}{% elif presence.path %}{{ presence.path }}{% else %}—{% endif %}</td>
+                <td>{{ presence.last_seen|date:"H:i" }} · {{ presence.last_seen|date:"M d" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">{% trans "No visitor activity recorded yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="dash-section-title">{% blocktrans with d=selected|date:"M d, Y" %}Hourly activity — {{ d }}{% endblocktrans %}</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Hour" %}</th><th>{% trans "Activity" %}</th><th>{% trans "Video views" %}</th><th>{% trans "Audio plays" %}</th><th>{% trans "Article reads" %}</th><th>{% trans "Sign-ins" %}</th><th>{% trans "Users" %}</th></tr></thead>
+        <tbody>
+            {% for row in hourly %}
+            <tr>
+                <td>{{ row.label }}</td>
+                <td><span class="usage-hour-bar" style="width: {{ row.pct }}%"></span> {{ row.events }}</td>
+                <td>{{ row.views }}</td>
+                <td>{{ row.audio }}</td>
+                <td>{{ row.reads }}</td>
+                <td>{{ row.logins }}</td>
+                <td>{{ row.users }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="dash-section-title">{% trans "Latest activity" %}</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "When" %}</th><th>{% trans "User" %}</th><th>{% trans "Activity" %}</th><th>{% trans "Location" %}</th></tr></thead>
+        <tbody>
+            {% for row in activity_feed %}
+            <tr>
+                <td>{{ row.when|date:"M d" }} {{ row.when|date:"H:i" }}</td>
+                <td>{{ row.user.username|default:"—" }}</td>
+                <td>
+                    {% if row.kind == 'view' %}{% trans "Watched" %}
+                    {% elif row.kind == 'audio' %}{% trans "Listened to" %}
+                    {% elif row.kind == 'read' %}{% trans "Read an article" %}
+                    {% elif row.kind == 'comment' %}{% trans "Commented on" %}
+                    {% elif row.kind == 'login' %}{% trans "Signed in" %}
+                    {% endif %}
+                    {% if row.target_url %}<a href="{{ row.target_url }}">{{ row.target_title }}</a>{% elif row.target_title %}{{ row.target_title }}{% endif %}
+                </td>
+                <td>{{ row.location }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">{% trans "No activity recorded yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
 <h2 class="dash-section-title">{% trans "Top viewed videos" %}</h2>
 {% if top_views %}
 <div class="manage-table-wrap">

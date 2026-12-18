@@ -176,6 +176,11 @@ class Article(models.Model):
         return r2_storage.resolve_url(self.cover_file_id, self.cover_url)
 
     @property
+    def author_name(self):
+        """The author's signing name: their full name when set, else username."""
+        return self.author.get_full_name() or self.author.get_username()
+
+    @property
     def reading_time_minutes(self):
         words = len(_strip_tags(self.content).split())
         return max(1, math.ceil(words / 200))
@@ -222,6 +227,40 @@ class Comment(models.Model):
 
 def _new_token():
     return uuid.uuid4().hex
+
+
+class MediaItem(models.Model):
+    """A picture uploaded to the blog media library.
+
+    Authors (staff and members alike) pick from these in the editor's
+    media picker instead of hunting for file URLs; administrators manage
+    the whole library from the dashboard media page.
+    """
+
+    title = models.CharField(max_length=200, blank=True)
+    file_id = models.CharField(max_length=200, blank=True, default="")
+    url = models.URLField(max_length=500, blank=True, default="")
+    uploaded_by = models.ForeignKey(
+        User, null=True, blank=True, on_delete=models.SET_NULL, related_name="blog_media"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.title or self.file_id
+
+    @property
+    def display_url(self):
+        return r2_storage.resolve_url(self.file_id, self.url)
+
+    def delete_stored_file(self):
+        if self.file_id:
+            try:
+                r2_storage.delete_file(self.file_id)
+            except Exception:  # noqa: BLE001 - cleanup must never block a delete
+                pass
 
 
 class Subscriber(models.Model):

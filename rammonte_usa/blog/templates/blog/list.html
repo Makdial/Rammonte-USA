@@ -25,7 +25,10 @@
             </datalist>
             <button type="submit">{% trans "Search" %}</button>
         </form>
-        <p class="blog-hero-actions"><a class="blog-btn-primary" href="#latest">{% trans "Explore all articles" %}</a></p>
+        <p class="blog-hero-actions">
+            <a class="blog-btn-primary" href="#latest">{% trans "Explore all articles" %}</a>
+            {% if user.is_authenticated %}<a class="blog-btn-secondary" href="{% url 'blog:write' %}">✎ {% trans "Write an article" %}</a>{% endif %}
+        </p>
     </div>
 </section>
 

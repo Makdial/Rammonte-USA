@@ -92,28 +92,7 @@
             </label>
         </div>
 
-        <div class="blog-editor-wrap" id="editorWrap">
-            <div class="blog-editor-toolbar" role="toolbar" aria-label="{% trans 'Formatting' %}">
-                <button type="button" data-editor="bold" title="{% trans 'Bold' %}"><strong>B</strong></button>
-                <button type="button" data-editor="italic" title="{% trans 'Italic' %}"><em>I</em></button>
-                <button type="button" data-editor="h2" title="{% trans 'Heading' %}">H2</button>
-                <button type="button" data-editor="h3" title="{% trans 'Subheading' %}">H3</button>
-                <button type="button" data-editor="quote" title="{% trans 'Quote' %}">❝</button>
-                <button type="button" data-editor="ul" title="{% trans 'Bullet list' %}">•≡</button>
-                <button type="button" data-editor="ol" title="{% trans 'Numbered list' %}">1≡</button>
-                <button type="button" data-editor="link" title="{% trans 'Link' %}">🔗</button>
-                <button type="button" data-editor="image" title="{% trans 'Image by URL' %}">🖼</button>
-                <button type="button" data-editor="table" title="{% trans 'Table' %}">▦</button>
-                <span class="blog-editor-spacer"></span>
-                <button type="button" data-editor="fullscreen" title="{% trans 'Fullscreen writing' %}">⛶</button>
-            </div>
-            <label>
-                <span>{% trans "Content" %} *</span>
-                {{ form.content }}
-                {{ form.content.errors }}
-                <small>{% trans "Write with the toolbar, or type HTML directly. Unsafe markup is removed when you save." %}</small>
-            </label>
-        </div>
+        {% include "blog/_editor.html" %}
 
         <div class="dash-form-grid">
             <label>
@@ -151,51 +130,4 @@
         </div>
     </form>
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-(function () {
-    var editor = document.getElementById("articleEditor");
-    var wrap = document.getElementById("editorWrap");
-    if (!editor || !wrap) return;
-
-    function wrapSelection(before, after) {
-        var start = editor.selectionStart, end = editor.selectionEnd;
-        var selected = editor.value.slice(start, end) || "text";
-        editor.setRangeText(before + selected + after, start, end, "select");
-        editor.focus();
-    }
-    function insertAtCursor(text) {
-        var pos = editor.selectionStart || editor.value.length;
-        editor.setRangeText(text, pos, pos, "end");
-        editor.focus();
-    }
-
-    wrap.querySelectorAll("[data-editor]").forEach(function (button) {
-        button.addEventListener("click", function () {
-            var action = button.dataset.editor;
-            if (action === "bold") wrapSelection("<strong>", "</strong>");
-            else if (action === "italic") wrapSelection("<em>", "</em>");
-            else if (action === "h2") wrapSelection("<h2>", "</h2>");
-            else if (action === "h3") wrapSelection("<h3>", "</h3>");
-            else if (action === "quote") wrapSelection("<blockquote><p>", "</p></blockquote>");
-            else if (action === "ul") insertAtCursor("\n<ul>\n<li>Item</li>\n</ul>\n");
-            else if (action === "ol") insertAtCursor("\n<ol>\n<li>Item</li>\n</ol>\n");
-            else if (action === "link") {
-                var url = window.prompt("{% trans 'Link URL' %}", "https://");
-                if (url) wrapSelection('<a href="' + url + '">', "</a>");
-            } else if (action === "image") {
-                var src = window.prompt("{% trans 'Image URL' %}", "https://");
-                if (src) insertAtCursor('\n<figure><img src="' + src + '" alt=""><figcaption></figcaption></figure>\n');
-            } else if (action === "table") {
-                insertAtCursor("\n<table><thead><tr><th>Header</th></tr></thead><tbody><tr><td>Cell</td></tr></tbody></table>\n");
-            } else if (action === "fullscreen") {
-                if (document.fullscreenElement) document.exitFullscreen();
-                else if (wrap.requestFullscreen) wrap.requestFullscreen();
-            }
-        });
-    });
-})();
-</script>
 {% endblock %}

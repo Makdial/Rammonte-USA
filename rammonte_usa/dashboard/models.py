@@ -99,10 +99,12 @@ class ActivityLog(models.Model):
     KIND_VIEW = "view"
     KIND_AUDIO = "audio"
     KIND_LOGIN = "login"
+    KIND_READ = "read"
     KIND_CHOICES = [
         (KIND_VIEW, _("View")),
         (KIND_AUDIO, _("Audio")),
         (KIND_LOGIN, _("Sign-in")),
+        (KIND_READ, _("Read")),
     ]
 
     user = models.ForeignKey(
@@ -119,6 +121,13 @@ class ActivityLog(models.Model):
         on_delete=models.SET_NULL,
         related_name="activity_logs",
     )
+    article = models.ForeignKey(
+        "blog.Article",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="activity_logs",
+    )
     kind = models.CharField(max_length=10, choices=KIND_CHOICES, db_index=True)
     # Where the visitor was, resolved from their IP (see dashboard.geo). Blank
     # for rows recorded before this existed or when the lookup was unavailable.
@@ -129,7 +138,7 @@ class ActivityLog(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     @classmethod
-    def record(cls, *, kind, user=None, video=None, request=None):
+    def record(cls, *, kind, user=None, video=None, article=None, request=None):
         """Record an event, resolving the visitor's location from ``request``."""
         ip_address = None
         country_code = country_name = city = ""
@@ -143,6 +152,7 @@ class ActivityLog(models.Model):
             kind=kind,
             user=user,
             video=video,
+            article=article,
             ip_address=ip_address,
             country_code=country_code,
             country_name=country_name,
@@ -157,3 +167,57 @@ class ActivityLog(models.Model):
 
     def __str__(self):
         return f"{self.kind} {self.video_id} by {self.user_id} at {self.created_at}"
+
+
+class VisitorPresence(models.Model):
+    """Where a signed-in visitor is right now, kept fresh by a heartbeat.
+
+    One row per user, updated by the site-wide heartbeat script in
+    ``base.html``. Powers the usage page's "online now" list and the
+    online dots in the Messagerie contact list. Guest accounts count too:
+    every visitor is a user in this app.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="presence",
+    )
+    last_seen = models.DateTimeField(auto_now=True, db_index=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    country_code = models.CharField(max_length=2, blank=True)
+    country_name = models.CharField(max_length=100, blank=True)
+    city = models.CharField(max_length=100, blank=True)
+    path = models.CharField(max_length=300, blank=True)
+    title = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["-last_seen"]
+
+    def __str__(self):
+        return f"{self.user} seen {self.last_seen}"
+
+    @property
+    def is_online(self):
+        from django.utils import timezone
+
+        return (timezone.now() - self.last_seen).total_seconds() <= 120
+
+    @classmethod
+    def touch(cls, request, path="", title=""):
+        """Record that ``request.user`` is here now (best-effort location)."""
+        from .geo import location_for_request
+
+        ip_address, country_code, country_name, city = location_for_request(request)
+        presence, _created = cls.objects.update_or_create(
+            user=request.user,
+            defaults={
+                "ip_address": ip_address,
+                "country_code": country_code,
+                "country_name": country_name,
+                "city": city,
+                "path": (path or "")[:300],
+                "title": (title or "")[:200],
+            },
+        )
+        return presence

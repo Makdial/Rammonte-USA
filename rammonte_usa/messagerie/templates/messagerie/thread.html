@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ other.username }} - {% trans "Messagerie" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+<link rel="stylesheet" href="{% static 'css/messagerie.css' %}">
+{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'messagerie:inbox' %}">‹ {% trans "Back to conversations" %}</a></p>
+
+<header class="messagerie-thread-head">
+    <span class="blog-avatar" aria-hidden="true">{{ other.username|slice:":1"|upper }}</span>
+    <div>
+        <h1>{{ other.username }}</h1>
+        <p class="messagerie-online-label" data-online-for="{{ other.pk }}">{% if other.pk in online_ids %}<span class="messagerie-dot is-online" aria-hidden="true"></span> {% trans "online now" %}{% endif %}</p>
+    </div>
+</header>
+
+<div class="messagerie-messages" id="messageList" aria-live="polite">
+    {% for message in messages %}
+    <div class="messagerie-msg{% if message.sender == user %} is-mine{% endif %}" data-message-id="{{ message.id }}">
+        <div class="messagerie-bubble">
+            <p class="messagerie-msg-meta"><strong>{{ message.sender.username }}</strong> · <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"M d, H:i" }}</time></p>
+            {% if message.body %}<p class="messagerie-body">{{ message.body|linebreaksbr }}</p>{% endif %}
+            {% if message.audio_file_id %}<audio controls preload="metadata" src="{{ message.audio_display_url }}"></audio>{% endif %}
+            {% if message.link_url %}
+            <a class="messagerie-link-card" href="{{ message.link_url }}" target="_blank" rel="noopener">
+                <span class="messagerie-link-title">{{ message.link_title|default:message.link_url }}</span>
+                <span class="messagerie-link-url">{{ message.link_url }}</span>
+            </a>
+            {% endif %}
+            {% if message.sender == user %}
+            <form method="post" action="{% url 'messagerie:delete_message' message.pk %}" class="messagerie-delete-form">
+                {% csrf_token %}
+                <button type="submit" class="messagerie-delete">{% trans "Delete" %}</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="messagerie-empty">{% trans "No messages yet. Say hello!" %}</p>
+    {% endfor %}
+</div>
+
+<form method="post" enctype="multipart/form-data" action="{% url 'messagerie:send' thread.pk %}" class="messagerie-send" id="sendForm">
+    {% csrf_token %}
+    <label class="sr-only" for="messageBody">{% trans "Write a message" %}</label>
+    <textarea id="messageBody" name="body" rows="3" maxlength="2000" placeholder="{% trans 'Write a message…' %}"></textarea>
+
+    <div class="messagerie-send-extras">
+        <label>
+            <span>{% trans "Add a link (video, article…)" %}</span>
+            <input type="url" name="link_url" placeholder="https://…">
+        </label>
+        <label>
+            <span>{% trans "Link title (optional)" %}</span>
+            <input type="text" name="link_title">
+        </label>
+        <label>
+            <span>{% trans "Or attach an audio recording" %}</span>
+            <input type="file" name="audio" id="audioInput" accept="audio/*">
+        </label>
+        <button type="button" id="recordBtn" class="btn-small btn-outline">🎤 {% trans "Record audio" %}</button>
+        <span id="recordStatus" role="status"></span>
+        <audio id="recordPreview" controls hidden></audio>
+    </div>
+
+    <button type="submit" class="blog-btn-primary">{% trans "Send" %}</button>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var list = document.getElementById("messageList");
+    var currentUser = "{{ user.username|escapejs }}";
+    var lastId = 0;
+    list.querySelectorAll("[data-message-id]").forEach(function (el) {
+        lastId = Math.max(lastId, parseInt(el.dataset.messageId, 10) || 0);
+    });
+    function scrollBottom() { list.scrollTop = list.scrollHeight; }
+    scrollBottom();
+
+    function buildMessage(data) {
+        var wrap = document.createElement("div");
+        wrap.className = "messagerie-msg" + (data.mine ? " is-mine" : "");
+        wrap.dataset.messageId = data.id;
+        var bubble = document.createElement("div");
+        bubble.className = "messagerie-bubble";
+        var meta = document.createElement("p");
+        meta.className = "messagerie-msg-meta";
+        var strong = document.createElement("strong");
+        strong.textContent = data.sender;
+        meta.appendChild(strong);
+        meta.appendChild(document.createTextNode(" · " + new Date(data.created_at).toLocaleString()));
+        bubble.appendChild(meta);
+        if (data.body) {
+            var p = document.createElement("p");
+            p.className = "messagerie-body";
+            p.textContent = data.body;
+            bubble.appendChild(p);
+        }
+        if (data.audio_url) {
+            var audio = document.createElement("audio");
+            audio.controls = true;
+            audio.preload = "metadata";
+            audio.src = data.audio_url;
+            bubble.appendChild(audio);
+        }
+        if (data.link_url) {
+            var link = document.createElement("a");
+            link.className = "messagerie-link-card";
+            link.href = data.link_url;
+            link.target = "_blank";
+            link.rel = "noopener";
+            var lt = document.createElement("span");
+            lt.className = "messagerie-link-title";
+            lt.textContent = data.link_title || data.link_url;
+            var lu = document.createElement("span");
+            lu.className = "messagerie-link-url";
+            lu.textContent = data.link_url;
+            link.appendChild(lt);
+            link.appendChild(lu);
+            bubble.appendChild(link);
+        }
+        wrap.appendChild(bubble);
+        return wrap;
+    }
+
+    function poll() {
+        if (document.hidden) return;
+        fetch("{% url 'messagerie:poll' thread.pk %}?after=" + lastId)
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                (data.messages || []).forEach(function (msg) {
+                    list.appendChild(buildMessage(msg));
+                    lastId = Math.max(lastId, msg.id);
+                });
+                if (data.messages && data.messages.length) scrollBottom();
+            })
+            .catch(function () { /* next poll will retry */ });
+    }
+    setInterval(poll, 10000);
+
+    // Audio recorder: record with the microphone, preview, attach to the form.
+    var recordBtn = document.getElementById("recordBtn");
+    var recordStatus = document.getElementById("recordStatus");
+    var recordPreview = document.getElementById("recordPreview");
+    var audioInput = document.getElementById("audioInput");
+    var recorder = null, chunks = [];
+    recordBtn.addEventListener("click", function () {
+        if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+            recordStatus.textContent = "{% trans 'Recording is not supported in this browser. You can attach an audio file instead.' %}";
+            return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            recorder = new MediaRecorder(stream);
+            chunks = [];
+            recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+            recorder.onstop = function () {
+                stream.getTracks().forEach(function (t) { t.stop(); });
+                var blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+                var file = new File([blob], "voice-message.webm", { type: blob.type });
+                var transfer = new DataTransfer();
+                transfer.items.add(file);
+                audioInput.files = transfer.files;
+                recordPreview.src = URL.createObjectURL(blob);
+                recordPreview.hidden = false;
+                recordBtn.textContent = "🎤 {% trans 'Record audio' %}";
+                recordStatus.textContent = "{% trans 'Recording ready — press Send.' %}";
+            };
+            recorder.start();
+            recordBtn.textContent = "⏹ {% trans 'Stop recording' %}";
+            recordStatus.textContent = "{% trans 'Recording…' %}";
+        }).catch(function () {
+            recordStatus.textContent = "{% trans 'Microphone access was denied.' %}";
+        });
+    });
+})();
+</script>
+{% endblock %}

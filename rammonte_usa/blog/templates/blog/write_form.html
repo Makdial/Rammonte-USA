@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% if article %}{% trans "Edit article" %}{% else %}{% trans "Write an article" %}{% endif %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% if article %}{% trans "Edit article" %}{% else %}{% trans "Write an article" %}{% endif %}</h1>
+    <p class="section-subtitle">{% trans "Your article will be signed with your name. An administrator reviews and publishes new articles." %}</p>
+</div>
+
+<div class="dash-panel" style="margin-top: 32px;">
+    <form method="post" enctype="multipart/form-data" class="dash-form blog-article-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "Title" %} *</span>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </label>
+            <label>
+                <span>{% trans "Subtitle" %}</span>
+                {{ form.subtitle }}
+                {{ form.subtitle.errors }}
+            </label>
+            <label>
+                <span>{% trans "Category" %}</span>
+                {{ form.category }}
+                {{ form.category.errors }}
+            </label>
+            <label>
+                <span>{% trans "Language" %}</span>
+                {{ form.language }}
+                {{ form.language.errors }}
+            </label>
+            <label>
+                <span>{% trans "URL slug" %}</span>
+                {{ form.slug }}
+                <small>{% trans "Leave empty to generate from the title." %}</small>
+                {{ form.slug.errors }}
+            </label>
+            <label>
+                <span>{% trans "Tags" %}</span>
+                {{ form.tags_text }}
+                <small>{% trans "Separate tags with commas." %}</small>
+                {{ form.tags_text.errors }}
+            </label>
+            <label>
+                <span>{% trans "Excerpt" %}</span>
+                {{ form.excerpt }}
+                <small>{% trans "Short summary shown on cards. Leave empty to use the first words of the article." %}</small>
+                {{ form.excerpt.errors }}
+            </label>
+            <div>
+                <span>{% trans "Cover image" %}</span>
+                {% if article and article.cover_display_url %}<img class="orator-edit-photo" src="{{ article.cover_display_url }}" alt="">{% endif %}
+                <input type="file" name="cover" accept="image/*" class="form-input">
+                {% if article and article.cover_file_id %}
+                <label><input type="checkbox" name="clear_cover" value="1"> {% trans "Remove cover image" %}</label>
+                {% endif %}
+            </div>
+            <label class="blog-check">
+                {{ form.allow_comments }} <span>{% trans "Allow comments" %}</span>
+            </label>
+        </div>
+
+        {% include "blog/_editor.html" %}
+
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "References" %}</span>
+                {{ form.references }}
+                <small>{% trans "One reference per line (Quran, Hadith, books, sources)." %}</small>
+                {{ form.references.errors }}
+            </label>
+        </div>
+
+        <div class="dash-form-actions">
+            <button type="submit" class="btn-primary">{% trans "Save article" %}</button>
+            <a href="{% url 'blog:my_articles' %}" class="btn-outline">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

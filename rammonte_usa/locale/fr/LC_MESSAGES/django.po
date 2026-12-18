@@ -2525,5 +2525,267 @@ msgid_plural "%(n)s views"
 msgstr[0] "%(n)s vue"
 msgstr[1] "%(n)s vues"
 
+msgid "Add a link (video, article…)"
+msgstr "Ajouter un lien (vidéo, article…)"
+
+msgid "All conversations"
+msgstr "Toutes les conversations"
+
+msgid "All conversations (admin view)"
+msgstr "Toutes les conversations (vue admin)"
+
+msgid "Article reads"
+msgstr "Lectures d'articles"
+
+msgid "Articles you have written, signed with your name."
+msgstr "Vos articles, signés de votre nom."
+
+msgid "Back to conversations"
+msgstr "Retour aux conversations"
+
+msgid "Blog media library"
+msgstr "Médiathèque du blog"
+
+msgid "Choose a person"
+msgstr "Choisir une personne"
+
+msgid "Choose a person."
+msgstr "Choisissez une personne."
+
+msgid "Choose a picture"
+msgstr "Choisir une image"
+
+msgid "Choose a picture first."
+msgstr "Choisissez d'abord une image."
+
+msgid "Commented on"
+msgstr "A commenté"
+
+msgid "Copy URL"
+msgstr "Copier l'URL"
+
+msgid "Current page"
+msgstr "Page actuelle"
+
+msgid "Delete this picture?"
+msgstr "Supprimer cette image ?"
+
+msgid "Hour"
+msgstr "Heure"
+
+msgid "Hourly activity — %(d)s"
+msgstr "Activité horaire — %(d)s"
+
+msgid "Insert"
+msgstr "Insérer"
+
+msgid "Insert image"
+msgstr "Insérer une image"
+
+msgid "Last activity"
+msgstr "Dernière activité"
+
+msgid "Last message"
+msgstr "Dernier message"
+
+msgid "Latest activity"
+msgstr "Activité récente"
+
+msgid "Link title (optional)"
+msgstr "Titre du lien (optionnel)"
+
+msgid "Listened to"
+msgstr "A écouté"
+
+msgid "Location"
+msgstr "Lieu"
+
+msgid "Media library"
+msgstr "Médiathèque"
+
+msgid "Messagerie"
+msgstr "Messagerie"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Messages older than two weeks are erased automatically."
+msgstr "Les messages de plus de deux semaines sont effacés automatiquement."
+
+msgid "Microphone access was denied."
+msgstr "L'accès au microphone a été refusé."
+
+msgid "My articles"
+msgstr "Mes articles"
+
+msgid "New conversation"
+msgstr "Nouvelle conversation"
+
+msgid "No activity recorded yet."
+msgstr "Aucune activité enregistrée pour le moment."
+
+msgid "No conversations yet"
+msgstr "Pas encore de conversations"
+
+msgid "No conversations yet."
+msgstr "Pas encore de conversations."
+
+msgid "No messages yet. Say hello!"
+msgstr "Pas encore de messages. Dites bonjour !"
+
+msgid "No pictures in the library yet."
+msgstr "Pas encore d'images dans la médiathèque."
+
+msgid "No pictures yet. Upload the first one above."
+msgstr "Pas encore d'images. Téléversez la première ci-dessus."
+
+msgid "No visitor activity recorded yet."
+msgstr "Aucune activité de visiteur enregistrée pour le moment."
+
+msgid "Online"
+msgstr "En ligne"
+
+msgid "Online now"
+msgstr "En ligne maintenant"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Or attach an audio recording"
+msgstr "Ou joindre un enregistrement audio"
+
+msgid "Participants"
+msgstr "Participants"
+
+msgid "Pictures uploaded by administrators and members. Authors pick from these in the article editor."
+msgstr "Images téléversées par les administrateurs et les membres. Les auteurs choisissent parmi elles dans l'éditeur."
+
+msgid "Private conversations with other members and with the administrators. Messages are erased automatically after two weeks."
+msgstr "Conversations privées avec d'autres membres et les administrateurs. Les messages sont effacés automatiquement après deux semaines."
+
+msgid "Read an article"
+msgstr "A lu un article"
+
+msgid "Record audio"
+msgstr "Enregistrer un audio"
+
+msgid "Recording is not supported in this browser. You can attach an audio file instead."
+msgstr "L'enregistrement n'est pas pris en charge par ce navigateur. Vous pouvez joindre un fichier audio à la place."
+
+msgid "Recording ready — press Send."
+msgstr "Enregistrement prêt — appuyez sur Envoyer."
+
+msgid "Recording…"
+msgstr "Enregistrement…"
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Signed in"
+msgstr "S'est connecté"
+
+msgid "Start conversation"
+msgstr "Commencer la conversation"
+
+msgid "Start one above — with another member or with an administrator."
+msgstr "Commencez-en une ci-dessus — avec un membre ou un administrateur."
+
+msgid "Stop recording"
+msgstr "Arrêter l'enregistrement"
+
+msgid "Upload failed."
+msgstr "Échec du téléversement."
+
+msgid "Upload picture"
+msgstr "Téléverser l'image"
+
+msgid "Upload pictures"
+msgstr "Téléverser des images"
+
+msgid "Uploading…"
+msgstr "Téléversement…"
+
+msgid "Watched"
+msgstr "A regardé"
+
+msgid "When"
+msgstr "Quand"
+
+msgid "Write a message"
+msgstr "Écrire un message"
+
+msgid "Write a message…"
+msgstr "Écrire un message…"
+
+msgid "Write a new article"
+msgstr "Écrire un nouvel article"
+
+msgid "Write an article"
+msgstr "Écrire un article"
+
+msgid "Your article will be signed with your name. An administrator reviews and publishes new articles."
+msgstr "Votre article sera signé de votre nom. Un administrateur examine et publie les nouveaux articles."
+
+msgid "Your conversations"
+msgstr "Vos conversations"
+
+msgid "online now"
+msgstr "en ligne maintenant"
+
+msgid "…or paste an image URL"
+msgstr "…ou collez une URL d'image"
+
+msgid "Guest accounts cannot write articles. Please sign in with a member account."
+msgstr "Les comptes invités ne peuvent pas écrire d'articles. Veuillez vous connecter avec un compte membre."
+
+msgid "Article submitted for review. An administrator will publish it."
+msgstr "Article soumis pour examen. Un administrateur le publiera."
+
+msgid "Sign in to use the media library."
+msgstr "Connectez-vous pour utiliser la médiathèque."
+
+msgid "Choose a picture to upload."
+msgstr "Choisissez une image à téléverser."
+
+msgid "Picture uploaded."
+msgstr "Image téléversée."
+
+msgid "Picture deleted."
+msgstr "Image supprimée."
+
+msgid "Guest accounts cannot use the Messagerie. Please sign in with a member account."
+msgstr "Les comptes invités ne peuvent pas utiliser la Messagerie. Veuillez vous connecter avec un compte membre."
+
+msgid "Audio message"
+msgstr "Message audio"
+
+msgid "Choose a person to message."
+msgstr "Choisissez une personne à qui écrire."
+
+msgid "That link does not look valid."
+msgstr "Ce lien semble invalide."
+
+msgid "That file is not an audio recording."
+msgstr "Ce fichier n'est pas un enregistrement audio."
+
+msgid "That recording is too large (25 MB maximum)."
+msgstr "Cet enregistrement est trop volumineux (25 Mo maximum)."
+
+msgid "Write a message, record audio, or add a link first."
+msgstr "Écrivez un message, enregistrez un audio ou ajoutez un lien d'abord."
+
+msgid "%(n)s conversation"
+msgid_plural "%(n)s conversations"
+msgstr[0] "%(n)s conversation"
+msgstr[1] "%(n)s conversations"
+
+msgid "%(n)s unread message"
+msgid_plural "%(n)s unread messages"
+msgstr[0] "%(n)s message non lu"
+msgstr[1] "%(n)s messages non lus"
+
+msgid "Choose a person…"
+msgstr "Choisissez une personne…"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

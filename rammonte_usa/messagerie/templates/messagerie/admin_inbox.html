@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "All conversations" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/messagerie.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "All conversations" %}</h1>
+    <p class="section-subtitle">{% blocktrans count n=total_threads %}{{ n }} conversation{% plural %}{{ n }} conversations{% endblocktrans %} · {% trans "Messages older than two weeks are erased automatically." %}</p>
+</div>
+
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Participants" %}</th><th>{% trans "Messages" %}</th><th>{% trans "Last message" %}</th><th>{% trans "Last activity" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.names }}</td>
+                <td>{{ row.count }}</td>
+                <td>{{ row.preview|default:"—" }}</td>
+                <td>{{ row.thread.updated_at|date:"M d, H:i" }}</td>
+                <td><a class="btn-small btn-outline" href="{% url 'messagerie:thread' row.thread.pk %}">{% trans "Open" %}</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">{% trans "No conversations yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -2522,5 +2522,267 @@ msgid_plural "%(n)s views"
 msgstr[0] "%(n)s xool"
 msgstr[1] "%(n)s xool yi"
 
+msgid "Add a link (video, article…)"
+msgstr "Yokk lien (video, bind…)"
+
+msgid "All conversations"
+msgstr "Bëpp waxtaan yi"
+
+msgid "All conversations (admin view)"
+msgstr "Bëpp waxtaan yi (gisug saytukat)"
+
+msgid "Article reads"
+msgstr "Leer bind yi"
+
+msgid "Articles you have written, signed with your name."
+msgstr "Sa bind yi, ñu signale sa tur."
+
+msgid "Back to conversations"
+msgstr "Dellu ci waxtaan yi"
+
+msgid "Blog media library"
+msgstr "Libreri nataal yu blog bi"
+
+msgid "Choose a person"
+msgstr "Tànn nit"
+
+msgid "Choose a person."
+msgstr "Tànn nit."
+
+msgid "Choose a picture"
+msgstr "Tànn nataal"
+
+msgid "Choose a picture first."
+msgstr "Tànn nataal jiitu."
+
+msgid "Commented on"
+msgstr "Wax ca"
+
+msgid "Copy URL"
+msgstr "Jàpp URL bi"
+
+msgid "Current page"
+msgstr "Xët mi léegi"
+
+msgid "Delete this picture?"
+msgstr "Far nataal bii?"
+
+msgid "Hour"
+msgstr "Waxtu"
+
+msgid "Hourly activity — %(d)s"
+msgstr "Jëf yu waxtu yi — %(d)s"
+
+msgid "Insert"
+msgstr "Duggal"
+
+msgid "Insert image"
+msgstr "Duggal nataal"
+
+msgid "Last activity"
+msgstr "Jëf bu mujj"
+
+msgid "Last message"
+msgstr "Mel bu mujj"
+
+msgid "Latest activity"
+msgstr "Jëf yu bees yi"
+
+msgid "Link title (optional)"
+msgstr "Kàddu lien bi (sóqala)"
+
+msgid "Listened to"
+msgstr "Déglu"
+
+msgid "Location"
+msgstr "Barab"
+
+msgid "Media library"
+msgstr "Libreri nataal"
+
+msgid "Messagerie"
+msgstr "Messagerie"
+
+msgid "Messages"
+msgstr "Mel yi"
+
+msgid "Messages older than two weeks are erased automatically."
+msgstr "Mel yu ëpp ñaari ayuwer dina far ngir yow."
+
+msgid "Microphone access was denied."
+msgstr "Ñu tere jàpp mikro bi."
+
+msgid "My articles"
+msgstr "Sama bind yi"
+
+msgid "New conversation"
+msgstr "Waxtaan bu bees"
+
+msgid "No activity recorded yet."
+msgstr "Amul jëf bu ñu denc léegi."
+
+msgid "No conversations yet"
+msgstr "Amul waxtaan léegi"
+
+msgid "No conversations yet."
+msgstr "Amul waxtaan léegi."
+
+msgid "No messages yet. Say hello!"
+msgstr "Amul mel léegi. Wax salaamalekum!"
+
+msgid "No pictures in the library yet."
+msgstr "Amul nataal ci libreri bi léegi."
+
+msgid "No pictures yet. Upload the first one above."
+msgstr "Amul nataal léegi. Yóbbu bu jëkk bi kaw."
+
+msgid "No visitor activity recorded yet."
+msgstr "Amul jëfug gàccukaay bu ñu denc léegi."
+
+msgid "Online"
+msgstr "Gar ni"
+
+msgid "Online now"
+msgstr "Gar ni léegi"
+
+msgid "Open"
+msgstr "Ubbi"
+
+msgid "Or attach an audio recording"
+msgstr "Wala yokk enregistrement bu audio"
+
+msgid "Participants"
+msgstr "Ñëpp ñu bokk"
+
+msgid "Pictures uploaded by administrators and members. Authors pick from these in the article editor."
+msgstr "Nataal yu saytukat yi ak membres yi yóbbu. Bindkat yi tànn ci yoom ci liggéeyub bind bi."
+
+msgid "Private conversations with other members and with the administrators. Messages are erased automatically after two weeks."
+msgstr "Waxtaan yu mucc ak yene membres yi ak saytukat yi. Mel yi dina far ngir yow gannaaw ñaari ayuwer."
+
+msgid "Read an article"
+msgstr "Leer na bind"
+
+msgid "Record audio"
+msgstr "Enregistre audio"
+
+msgid "Recording is not supported in this browser. You can attach an audio file instead."
+msgstr "Enregistrement amul ci navigateur bii. Man nga yokk fichier audio ngir sónn."
+
+msgid "Recording ready — press Send."
+msgstr "Enregistrement pare na — soppi Yónni."
+
+msgid "Recording…"
+msgstr "Dii enregistrer…"
+
+msgid "Send"
+msgstr "Yónni"
+
+msgid "Signed in"
+msgstr "Dugg na"
+
+msgid "Start conversation"
+msgstr "Tambali waxtaan bi"
+
+msgid "Start one above — with another member or with an administrator."
+msgstr "Tambali benn kaw — ak membre bu yene wala saytukat."
+
+msgid "Stop recording"
+msgstr "Tàcc enregistrement bi"
+
+msgid "Upload failed."
+msgstr "Yóbbug bi amul xaaj."
+
+msgid "Upload picture"
+msgstr "Yóbbu nataal"
+
+msgid "Upload pictures"
+msgstr "Yóbbu nataal yi"
+
+msgid "Uploading…"
+msgstr "Dii yóbbu…"
+
+msgid "Watched"
+msgstr "Xool na"
+
+msgid "When"
+msgstr "Kañ"
+
+msgid "Write a message"
+msgstr "Bind mel"
+
+msgid "Write a message…"
+msgstr "Bind mel…"
+
+msgid "Write a new article"
+msgstr "Bind bind bu bees"
+
+msgid "Write an article"
+msgstr "Bind bind"
+
+msgid "Your article will be signed with your name. An administrator reviews and publishes new articles."
+msgstr "Bind bi dina signale sa tur. Saytukat dina xool te tekk bind yu bees yi."
+
+msgid "Your conversations"
+msgstr "Sa waxtaan yi"
+
+msgid "online now"
+msgstr "gar ni léegi"
+
+msgid "…or paste an image URL"
+msgstr "…wala duggal URL bu nataal"
+
+msgid "Guest accounts cannot write articles. Please sign in with a member account."
+msgstr "Kontu gàccukaay yi manutuñu bind bind. Duggal ak kontu membre."
+
+msgid "Article submitted for review. An administrator will publish it."
+msgstr "Bind bi yónni nañu ngir xool. Saytukat dina tekk ko."
+
+msgid "Sign in to use the media library."
+msgstr "Duggal ngir jàpp libreri nataal bi."
+
+msgid "Choose a picture to upload."
+msgstr "Tànn nataal ngir yóbbu."
+
+msgid "Picture uploaded."
+msgstr "Nataal bi yóbbu nañu ko."
+
+msgid "Picture deleted."
+msgstr "Nataal bi far nañu ko."
+
+msgid "Guest accounts cannot use the Messagerie. Please sign in with a member account."
+msgstr "Kontu gàccukaay yi manutuñu jàpp Messagerie bi. Duggal ak kontu membre."
+
+msgid "Audio message"
+msgstr "Mel bu audio"
+
+msgid "Choose a person to message."
+msgstr "Tànn nit ngir wax ak moom."
+
+msgid "That link does not look valid."
+msgstr "Lien biiba nekk jub."
+
+msgid "That file is not an audio recording."
+msgstr "Fichier bii du enregistrement bu audio."
+
+msgid "That recording is too large (25 MB maximum)."
+msgstr "Enregistrement bii mag na lool (25 Mo rekk)."
+
+msgid "Write a message, record audio, or add a link first."
+msgstr "Bind mel, enregistre audio, wala yokk lien jiitu."
+
+msgid "%(n)s conversation"
+msgid_plural "%(n)s conversations"
+msgstr[0] "%(n)s waxtaan"
+msgstr[1] "%(n)s waxtaan yi"
+
+msgid "%(n)s unread message"
+msgid_plural "%(n)s unread messages"
+msgstr[0] "%(n)s mel bu ñu leerul"
+msgstr[1] "%(n)s mel yu ñu leerul yi"
+
+msgid "Choose a person…"
+msgstr "Tànn nit…"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

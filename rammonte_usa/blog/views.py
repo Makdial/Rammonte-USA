@@ -14,7 +14,7 @@ from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.db.models import Count, F, Q, Sum
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -27,7 +27,16 @@ from videos import r2_storage
 from videos.models import Video
 
 from .forms import ArticleForm, CategoryForm, CommentForm, NewsletterForm
-from .models import Article, Bookmark, Category, Comment, Subscriber, Tag, _new_token
+from .models import (
+    Article,
+    Bookmark,
+    Category,
+    Comment,
+    MediaItem,
+    Subscriber,
+    Tag,
+    _new_token,
+)
 
 MAX_COVER_BYTES = 12 * 1024 * 1024
 
@@ -149,6 +158,14 @@ def _render_detail(request, article, *, preview=False):
     if article.is_live and not preview:
         Article.objects.filter(pk=article.pk).update(views=F("views") + 1)
         article.views += 1
+        from dashboard.models import ActivityLog
+
+        ActivityLog.record(
+            kind=ActivityLog.KIND_READ,
+            user=request.user if request.user.is_authenticated else None,
+            article=article,
+            request=request,
+        )
 
     related = list(
         _live_qs()
@@ -303,7 +320,12 @@ def author_detail(request, username):
     return render(
         request,
         "blog/author.html",
-        {"author_user": author, "page": _paginate(request, articles), "articles": articles},
+        {
+            "author_user": author,
+            "author_display": author.get_full_name() or author.get_username(),
+            "page": _paginate(request, articles),
+            "articles": articles,
+        },
     )
 
 
@@ -569,6 +591,169 @@ def comment_delete_blog(request, pk):
     comment.delete()
     messages.success(request, _("Comment deleted."))
     return redirect("blog:manage_comments")
+
+
+def _is_guest(request):
+    from core.permissions import get_profile
+
+    return bool(request.user.is_authenticated and get_profile(request.user).is_guest)
+
+
+@login_required
+def my_articles(request):
+    """A signed-in visitor's own articles (staff manage theirs in the dashboard).
+
+    Every visitor here has an account (guests are created automatically),
+    and articles are signed with that account's name.
+    """
+    articles = (
+        Article.objects.filter(author=request.user)
+        .select_related("category")
+        .order_by("-updated_at")
+    )
+    return render(
+        request,
+        "blog/my_articles.html",
+        {"page": _paginate(request, articles), "articles": articles},
+    )
+
+
+def _member_form(request, instance=None):
+    """Article form for members: no author choice, no status or featuring —
+    publishing stays with administrators."""
+    form = ArticleForm(request.POST or None, instance=instance)
+    for field in ("author", "status", "featured", "publish_at"):
+        form.fields.pop(field, None)
+    return form
+
+
+@login_required
+def article_write(request):
+    """Visitors write articles; they start as drafts for admin review."""
+    form = _member_form(request)
+    if request.method == "POST" and form.is_valid():
+        article = form.save(commit=False)
+        article.author = request.user
+        article.status = Article.STATUS_DRAFT
+        error = _save_cover(request, article)
+        if error:
+            messages.error(request, error)
+        else:
+            article.save()
+            form.save_m2m()
+            _apply_tags(article, form.cleaned_data.get("tags_text", ""))
+            messages.success(request, _("Article submitted for review. An administrator will publish it."))
+            return redirect("blog:my_articles")
+    return render(request, "blog/write_form.html", {"form": form, "article": None})
+
+
+@login_required
+def my_article_edit(request, slug):
+    article = get_object_or_404(Article, slug=slug, author=request.user)
+    form = _member_form(request, instance=article)
+    if request.method == "POST" and form.is_valid():
+        updated = form.save(commit=False)
+        error = _save_cover(request, updated)
+        if error:
+            messages.error(request, error)
+        else:
+            updated.save()
+            form.save_m2m()
+            _apply_tags(updated, form.cleaned_data.get("tags_text", ""))
+            messages.success(request, _("Article saved."))
+            return redirect("blog:my_articles")
+    return render(request, "blog/write_form.html", {"form": form, "article": article})
+
+
+@login_required
+@require_POST
+def my_article_delete(request, slug):
+    article = get_object_or_404(Article, slug=slug, author=request.user)
+    article.delete_stored_cover()
+    article.delete()
+    messages.success(request, _("Article deleted."))
+    return redirect("blog:my_articles")
+
+
+# --- Media library -----------------------------------------------------------
+
+
+def _can_use_media(request):
+    # Every signed-in visitor (guests included) may pick from and add to
+    # the library; administrators curate it from the dashboard media page.
+    return request.user.is_authenticated
+
+
+@login_required
+def media_picker(request):
+    """JSON list of library pictures for the editor's media picker."""
+    if not _can_use_media(request):
+        return JsonResponse({"error": _("Sign in to use the media library.")}, status=403)
+    items = [
+        {"id": item.id, "title": item.title, "url": item.display_url}
+        for item in MediaItem.objects.all()[:60]
+    ]
+    return JsonResponse({"items": items})
+
+
+@login_required
+@require_POST
+def media_upload(request):
+    """Upload a picture into the library (picker AJAX or dashboard form)."""
+    if not _can_use_media(request):
+        return JsonResponse({"error": _("Sign in to use the media library.")}, status=403)
+    upload = request.FILES.get("file")
+    if not upload:
+        return JsonResponse({"error": _("Choose a picture to upload.")}, status=400)
+    if upload.size and upload.size > MAX_COVER_BYTES:
+        return JsonResponse(
+            {"error": _("That picture is too large. Please choose a smaller one.")}, status=400
+        )
+    raw = upload.read()
+    if not raw or not r2_storage.is_image(raw):
+        return JsonResponse(
+            {"error": _("That file is not a picture the site can show. Please choose a JPEG or PNG image.")},
+            status=400,
+        )
+    try:
+        result = r2_storage.upload_thumbnail(raw, upload.name or "picture", folder="media")
+    except r2_storage.StorageError as exc:
+        return JsonResponse({"error": str(exc)}, status=502)
+    from pathlib import Path as _Path
+
+    item = MediaItem.objects.create(
+        title=_Path(upload.name or "picture").stem[:200],
+        file_id=result["path"],
+        url=result["url"],
+        uploaded_by=request.user,
+    )
+    next_url = request.POST.get("next") or ""
+    if next_url.startswith("/"):
+        messages.success(request, _("Picture uploaded."))
+        return redirect(next_url)
+    return JsonResponse(
+        {"id": item.id, "title": item.title, "url": item.display_url}, status=201
+    )
+
+
+@read_required
+def manage_media(request):
+    items = MediaItem.objects.select_related("uploaded_by")[:100]
+    return render(
+        request,
+        "blog/manage_media.html",
+        {"items": items, "active_tab": "blog"},
+    )
+
+
+@write_required
+@require_POST
+def media_delete(request, pk):
+    item = get_object_or_404(MediaItem, pk=pk)
+    item.delete_stored_file()
+    item.delete()
+    messages.success(request, _("Picture deleted."))
+    return redirect("blog:manage_media")
 
 
 @read_required

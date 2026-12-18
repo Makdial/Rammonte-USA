@@ -113,6 +113,7 @@ INSTALLED_APPS = [
     'orators',
     'ask',
     'blog',
+    'messagerie',
 ]
 
 AUTHENTICATION_BACKENDS = [

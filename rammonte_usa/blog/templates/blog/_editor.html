@@ -1,0 +1,168 @@
+{% load i18n %}
+<div class="blog-editor-wrap" id="editorWrap">
+    <div class="blog-editor-toolbar" role="toolbar" aria-label="{% trans 'Formatting' %}">
+        <button type="button" data-editor="bold" title="{% trans 'Bold' %}"><strong>B</strong></button>
+        <button type="button" data-editor="italic" title="{% trans 'Italic' %}"><em>I</em></button>
+        <button type="button" data-editor="h2" title="{% trans 'Heading' %}">H2</button>
+        <button type="button" data-editor="h3" title="{% trans 'Subheading' %}">H3</button>
+        <button type="button" data-editor="quote" title="{% trans 'Quote' %}">❝</button>
+        <button type="button" data-editor="ul" title="{% trans 'Bullet list' %}">•≡</button>
+        <button type="button" data-editor="ol" title="{% trans 'Numbered list' %}">1≡</button>
+        <button type="button" data-editor="link" title="{% trans 'Link' %}">🔗</button>
+        <button type="button" data-editor="image" title="{% trans 'Insert image' %}">🖼</button>
+        <button type="button" data-editor="table" title="{% trans 'Table' %}">▦</button>
+        <span class="blog-editor-spacer"></span>
+        <button type="button" data-editor="fullscreen" title="{% trans 'Fullscreen writing' %}">⛶</button>
+    </div>
+    <label>
+        <span>{% trans "Content" %} *</span>
+        {{ form.content }}
+        {{ form.content.errors }}
+        <small>{% trans "Write with the toolbar, or type HTML directly. Unsafe markup is removed when you save." %}</small>
+    </label>
+</div>
+
+<div class="blog-media-modal" id="mediaPicker" hidden role="dialog" aria-modal="true" aria-labelledby="mediaPickerTitle">
+    <div class="blog-media-backdrop" data-close-picker></div>
+    <div class="blog-media-dialog">
+        <div class="blog-media-head">
+            <h3 id="mediaPickerTitle">{% trans "Choose a picture" %}</h3>
+            <button type="button" data-close-picker aria-label="{% trans 'Close' %}">✕</button>
+        </div>
+        <div class="blog-media-upload">
+            <input type="file" id="mediaUploadInput" accept="image/*">
+            <button type="button" id="mediaUploadBtn" class="blog-btn-primary">{% trans "Upload picture" %}</button>
+            <span id="mediaUploadStatus" role="status"></span>
+        </div>
+        <div class="blog-media-grid" id="mediaGrid"></div>
+        <p class="blog-media-empty" id="mediaEmpty" hidden>{% trans "No pictures yet. Upload the first one above." %}</p>
+        <div class="blog-media-url-row">
+            <input type="url" id="mediaUrlInput" placeholder="{% trans '…or paste an image URL' %}">
+            <button type="button" id="mediaUrlInsert">{% trans "Insert" %}</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var editor = document.getElementById("articleEditor");
+    var wrap = document.getElementById("editorWrap");
+    if (!editor || !wrap) return;
+
+    function wrapSelection(before, after) {
+        var start = editor.selectionStart, end = editor.selectionEnd;
+        var selected = editor.value.slice(start, end) || "text";
+        editor.setRangeText(before + selected + after, start, end, "select");
+        editor.focus();
+    }
+    function insertAtCursor(text) {
+        var pos = editor.selectionStart || editor.value.length;
+        editor.setRangeText(text, pos, pos, "end");
+        editor.focus();
+    }
+    function escAttr(value) {
+        return String(value || "").replace(/"/g, "&quot;");
+    }
+    function insertFigure(url, alt) {
+        insertAtCursor('\n<figure><img src="' + escAttr(url) + '" alt="' + escAttr(alt || "") + '"><figcaption></figcaption></figure>\n');
+    }
+
+    // --- Media picker -------------------------------------------------------
+    var picker = document.getElementById("mediaPicker");
+    var grid = document.getElementById("mediaGrid");
+    var emptyNote = document.getElementById("mediaEmpty");
+    var uploadInput = document.getElementById("mediaUploadInput");
+    var uploadStatus = document.getElementById("mediaUploadStatus");
+    var csrfInput = document.querySelector("[name=csrfmiddlewaretoken]");
+
+    function openPicker() {
+        picker.hidden = false;
+        loadItems();
+        var first = uploadInput;
+        if (first) first.focus();
+    }
+    function closePicker() { picker.hidden = true; }
+    function addItem(item, prepend) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "blog-media-item";
+        var img = document.createElement("img");
+        img.src = item.url;
+        img.alt = item.title || "";
+        img.loading = "lazy";
+        var label = document.createElement("span");
+        label.textContent = item.title || "";
+        btn.appendChild(img);
+        btn.appendChild(label);
+        btn.addEventListener("click", function () {
+            insertFigure(item.url, item.title);
+            closePicker();
+        });
+        if (prepend && grid.firstChild) grid.insertBefore(btn, grid.firstChild);
+        else grid.appendChild(btn);
+    }
+    function loadItems() {
+        grid.innerHTML = "";
+        fetch("{% url 'blog:media_picker' %}")
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                var items = data.items || [];
+                items.forEach(function (item) { addItem(item, false); });
+                emptyNote.hidden = items.length > 0;
+            })
+            .catch(function () { emptyNote.hidden = false; });
+    }
+    document.getElementById("mediaUploadBtn").addEventListener("click", function () {
+        var file = uploadInput.files && uploadInput.files[0];
+        if (!file) { uploadStatus.textContent = "{% trans 'Choose a picture first.' %}"; return; }
+        var formData = new FormData();
+        formData.append("file", file);
+        if (csrfInput) formData.append("csrfmiddlewaretoken", csrfInput.value);
+        uploadStatus.textContent = "{% trans 'Uploading…' %}";
+        fetch("{% url 'blog:media_upload' %}", { method: "POST", body: formData })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (!data.url) throw new Error(data.error || "{% trans 'Upload failed.' %}");
+                addItem(data, true);
+                emptyNote.hidden = true;
+                insertFigure(data.url, data.title);
+                closePicker();
+            })
+            .catch(function () { uploadStatus.textContent = "{% trans 'Upload failed.' %}"; });
+    });
+    document.getElementById("mediaUrlInsert").addEventListener("click", function () {
+        var url = document.getElementById("mediaUrlInput").value.trim();
+        if (url) { insertFigure(url, ""); closePicker(); }
+    });
+    picker.querySelectorAll("[data-close-picker]").forEach(function (el) {
+        el.addEventListener("click", closePicker);
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !picker.hidden) closePicker();
+    });
+
+    // --- Toolbar --------------------------------------------------------------
+    wrap.querySelectorAll("[data-editor]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            var action = button.dataset.editor;
+            if (action === "image") { openPicker(); }
+            else if (action === "bold") wrapSelection("<strong>", "</strong>");
+            else if (action === "italic") wrapSelection("<em>", "</em>");
+            else if (action === "h2") wrapSelection("<h2>", "</h2>");
+            else if (action === "h3") wrapSelection("<h3>", "</h3>");
+            else if (action === "quote") wrapSelection("<blockquote><p>", "</p></blockquote>");
+            else if (action === "ul") insertAtCursor("\n<ul>\n<li>Item</li>\n</ul>\n");
+            else if (action === "ol") insertAtCursor("\n<ol>\n<li>Item</li>\n</ol>\n");
+            else if (action === "link") {
+                var url = window.prompt("{% trans 'Link URL' %}", "https://");
+                if (url) wrapSelection('<a href="' + url + '">', "</a>");
+            } else if (action === "table") {
+                insertAtCursor("\n<table><thead><tr><th>Header</th></tr></thead><tbody><tr><td>Cell</td></tr></tbody></table>\n");
+            } else if (action === "fullscreen") {
+                if (document.fullscreenElement) document.exitFullscreen();
+                else if (wrap.requestFullscreen) wrap.requestFullscreen();
+            }
+        });
+    });
+})();
+</script>
