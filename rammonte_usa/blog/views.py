@@ -39,6 +39,7 @@ from .models import (
     Tag,
     _new_token,
 )
+from .sanitize import sanitize_html
 from .translate import schedule_article_translation, translate_article, translations_enabled
 
 logger = logging.getLogger(__name__)
@@ -264,6 +265,10 @@ def _render_detail(request, article, *, preview=False):
         _ensure_translation(article, display_language)
     applied_language = article.apply_translation(display_language)
     _localize(related, display_language)
+    # Older posts were saved before bare paragraphs were wrapped in <p> at
+    # save time; paragraphize (and re-sanitize) at render so every article
+    # reads in proper paragraphs however it was authored.
+    article.content = sanitize_html(article.content)
 
     canonical = article.canonical_url or request.build_absolute_uri(article.get_absolute_url())
     cover = article.cover_display_url

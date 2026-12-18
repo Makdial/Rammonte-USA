@@ -420,6 +420,8 @@ SUBTITLE_TRANSLATE_MODEL = os.environ.get("SUBTITLE_TRANSLATE_MODEL", "gpt-4o-mi
 # Blog article auto-translation falls back to SUBTITLE_TRANSLATE_MODEL when
 # this is empty. Set BLOG_TRANSLATE_MODEL to a stronger model for articles.
 BLOG_TRANSLATE_MODEL = os.environ.get("BLOG_TRANSLATE_MODEL", "")
+# Set to 0 to turn on-demand article translation off entirely.
+BLOG_TRANSLATE_ENABLED = os.environ.get("BLOG_TRANSLATE_ENABLED", "1") not in ("0", "false", "False", "")
 
 # Ask DMWM chat model (OpenAI). Empty falls back to the translate model above.
 ASK_MODEL = os.environ.get("ASK_MODEL", "")

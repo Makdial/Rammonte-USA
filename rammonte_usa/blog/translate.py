@@ -1,7 +1,10 @@
 """Automatic translation of articles into the site's other languages.
 
 Uses the same OpenAI setup as subtitle translation (``OPENAI_API_KEY`` +
-``SUBTITLE_TRANSLATE_MODEL``; set ``BLOG_TRANSLATE_MODEL`` to override).
+``SUBTITLE_TRANSLATE_MODEL``; set ``BLOG_TRANSLATE_MODEL`` to override),
+falling back to Google Translate's keyless web endpoint when no OpenAI key
+is configured or the OpenAI call fails — so switching language always
+produces a translation on a normally-connected server.
 Translations are generated on demand: the first time a reader opens an
 article in a language it has not been translated into yet, that one
 language is translated and cached in the database, so switching languages
@@ -19,7 +22,11 @@ and use the Retranslate action after editing the original.
 
 import json
 import logging
+import re
 import threading
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from django.conf import settings
 
@@ -43,6 +50,13 @@ SYSTEM_PROMPT = (
 
 
 def translations_enabled():
+    """On-demand translation is on unless explicitly disabled; the Google
+    fallback needs no key, so absence of ``OPENAI_API_KEY`` no longer means
+    "no translation" (which silently left articles in the original)."""
+    return bool(getattr(settings, "BLOG_TRANSLATE_ENABLED", True))
+
+
+def _openai_configured():
     return bool(getattr(settings, "OPENAI_API_KEY", ""))
 
 
@@ -50,7 +64,7 @@ def _target_language_name(code):
     return dict(settings.LANGUAGES).get(code, code)
 
 
-def _translate_fields(article, target_language):
+def _translate_fields_openai(article, target_language):
     import openai
 
     model = (
@@ -98,14 +112,107 @@ def _translate_fields(article, target_language):
     }
 
 
+GOOGLE_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
+_HTML_SEPARATOR = "\n⁂\n"
+
+
+def _google_translate_text(text, source_language, target_language):
+    """Translate one block of plain text via Google's keyless endpoint."""
+    query = urllib.parse.urlencode(
+        {
+            "client": "gtx",
+            "sl": source_language,
+            "tl": target_language,
+            "dt": "t",
+            "q": text,
+        }
+    )
+    request = urllib.request.Request(
+        f"{GOOGLE_TRANSLATE_URL}?{query}",
+        headers={"User-Agent": "Mozilla/5.0 DMWM-USA blog translation"},
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        data = json.loads(response.read().decode("utf-8", "ignore"))
+    chunks = data[0] if data else []
+    translated = "".join(chunk[0] for chunk in chunks if chunk and chunk[0])
+    if not translated.strip():
+        raise ValueError("Google Translate returned no text.")
+    return translated
+
+
+def _google_translate_html(content, source_language, target_language):
+    """Translate only the text nodes of ``content``, preserving all markup."""
+    parts = re.split(r"(<[^>]+>)", content or "")
+    text_indexes = [
+        i for i, part in enumerate(parts) if i % 2 == 0 and part.strip()
+    ]
+    if not text_indexes:
+        return content or ""
+    joined = _HTML_SEPARATOR.join(parts[i].strip() for i in text_indexes)
+    translated_joined = _google_translate_text(
+        joined, source_language, target_language
+    )
+    translated_parts = translated_joined.split(_HTML_SEPARATOR.strip())
+    if len(translated_parts) != len(text_indexes):
+        translated_parts = [
+            _google_translate_text(parts[i], source_language, target_language)
+            for i in text_indexes
+        ]
+    for index, translated in zip(text_indexes, translated_parts):
+        leading = parts[index][: len(parts[index]) - len(parts[index].lstrip())]
+        trailing = parts[index][len(parts[index].rstrip()) :]
+        parts[index] = f"{leading}{translated.strip()}{trailing}"
+    return "".join(parts)
+
+
+def _translate_fields_google(article, target_language):
+    from .sanitize import sanitize_html
+
+    source = article.language
+
+    def text(value):
+        value = value or ""
+        return _google_translate_text(value, source, target_language) if value.strip() else ""
+
+    return {
+        "title": text(article.title)[:200],
+        "subtitle": text(article.subtitle)[:300],
+        "excerpt": text(article.excerpt)[:400],
+        "content": sanitize_html(
+            _google_translate_html(article.content, source, target_language)
+        ),
+        "references": text(article.references),
+        "meta_description": text(article.meta_description),
+    }
+
+
+def _translate_fields(article, target_language):
+    """Best available provider: OpenAI when configured, else Google."""
+    errors = []
+    if _openai_configured():
+        try:
+            return _translate_fields_openai(article, target_language)
+        except Exception as exc:  # noqa: BLE001 - fall through to Google
+            logger.warning(
+                "OpenAI article translation failed (%s); trying Google.", exc
+            )
+            errors.append(exc)
+    try:
+        return _translate_fields_google(article, target_language)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Google article translation failed: %s", exc)
+        errors.append(exc)
+    raise RuntimeError(f"All translation providers failed: {errors[-1]!r}")
+
+
 def translate_article(article, *, force=False, languages=None):
     """Generate missing (or, with ``force``, fresh) translations.
 
-    Returns how many languages were (re)generated. Silently does nothing
-    when no translation provider is configured.
+    Returns how many languages were (re)generated. Does nothing only when
+    article translation is explicitly disabled (``BLOG_TRANSLATE_ENABLED=0``).
     """
     if not translations_enabled():
-        logger.info("Article translation skipped for %s: no OPENAI_API_KEY.", article.pk)
+        logger.info("Article translation skipped for %s: disabled by settings.", article.pk)
         return 0
     targets = languages or [
         code for code, _name in Article.LANGUAGE_CHOICES if code != article.language

@@ -6,6 +6,7 @@ event handlers, unsafe URLs — is stripped rather than escaped into view.
 """
 
 import html
+import re
 from html.parser import HTMLParser
 
 ALLOWED_TAGS = {
@@ -112,11 +113,39 @@ class _Sanitizer(HTMLParser):
         return "".join(self.out)
 
 
+_BLOCK_START = re.compile(
+    r"^\s*<(p|h2|h3|h4|blockquote|ul|ol|table|figure|pre|hr|div|section)[\s>]",
+    re.IGNORECASE,
+)
+
+
+def paragraphize(html_text):
+    """Wrap bare text blocks in ``<p>`` so articles read as authored.
+
+    Authors often type plain paragraphs separated by blank lines. Browsers
+    collapse the newlines, rendering one wall of text. Chunks that already
+    start with a block element are left alone; single line breaks inside a
+    paragraph become ``<br>``.
+    """
+    if not html_text:
+        return ""
+    out = []
+    for chunk in re.split(r"\n\s*\n", html_text):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        if _BLOCK_START.match(chunk):
+            out.append(chunk)
+        else:
+            out.append("<p>" + chunk.replace("\n", "<br>") + "</p>")
+    return "\n".join(out)
+
+
 def sanitize_html(html_text):
     """Return ``html_text`` reduced to the reading-safe allowlist."""
     if not html_text:
         return ""
     parser = _Sanitizer()
-    parser.feed(html_text)
+    parser.feed(paragraphize(html_text))
     parser.close()
     return parser.close_open_tags()
