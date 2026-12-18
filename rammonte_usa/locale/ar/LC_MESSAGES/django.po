@@ -2925,5 +2925,14 @@ msgstr "يبدأ عند %(t)s"
 msgid "Type to search titles…"
 msgstr "اكتب للبحث في العناوين…"
 
+msgid "Retranslate"
+msgstr "إعادة الترجمة"
+
+msgid "Translations are being updated."
+msgstr "يتم تحديث الترجمات الآن."
+
+msgid "Translations are already being updated."
+msgstr "يتم تحديث الترجمات بالفعل."
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

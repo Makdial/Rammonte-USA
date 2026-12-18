@@ -175,6 +175,32 @@ class Article(models.Model):
     def cover_display_url(self):
         return r2_storage.resolve_url(self.cover_file_id, self.cover_url)
 
+    def apply_translation(self, language):
+        """Switch this instance's text fields to ``language``'s translation.
+
+        Mutates only this in-memory instance (nothing is saved) and returns
+        the language now being shown: the requested one when a translation
+        exists, otherwise the article's original language.
+        """
+        if not language or language == self.language:
+            return self.language
+        translation = None
+        translations = self._prefetched_objects_cache.get("translations") if hasattr(self, "_prefetched_objects_cache") else None
+        if translations is not None:
+            translation = next((t for t in translations if t.language == language), None)
+        else:
+            translation = self.translations.filter(language=language).first()
+        if translation is None:
+            return self.language
+        self.title = translation.title or self.title
+        self.subtitle = translation.subtitle or self.subtitle
+        self.excerpt = translation.excerpt or self.excerpt
+        self.content = translation.content or self.content
+        self.references = translation.references or self.references
+        self.meta_description = translation.meta_description or self.meta_description
+        self.language = language
+        return language
+
     @property
     def author_name(self):
         """The author's signing name: their full name when set, else username."""
@@ -227,6 +253,36 @@ class Comment(models.Model):
 
 def _new_token():
     return uuid.uuid4().hex
+
+
+class ArticleTranslation(models.Model):
+    """One language's rendering of an article's text fields.
+
+    Generated automatically when an article is published or edited (see
+    ``blog.translate``); the article's own fields always hold the original
+    language version, and readers simply see the row matching the language
+    they chose in the site switcher — or the original when none exists yet.
+    """
+
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="translations")
+    language = models.CharField(max_length=10, choices=Article.LANGUAGE_CHOICES)
+    title = models.CharField(max_length=200, blank=True)
+    subtitle = models.CharField(max_length=300, blank=True)
+    excerpt = models.CharField(max_length=400, blank=True)
+    content = models.TextField(blank=True)
+    references = models.TextField(blank=True)
+    meta_description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["language"]
+        constraints = [
+            models.UniqueConstraint(fields=["article", "language"], name="unique_article_translation"),
+        ]
+
+    def __str__(self):
+        return f"{self.article.title} [{self.language}]"
 
 
 class MediaItem(models.Model):

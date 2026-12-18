@@ -19,6 +19,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.text import slugify
+from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -37,6 +38,7 @@ from .models import (
     Tag,
     _new_token,
 )
+from .translate import schedule_article_translation, schedule_if_live
 
 MAX_COVER_BYTES = 12 * 1024 * 1024
 
@@ -45,8 +47,17 @@ def _live_qs():
     return (
         Article.live()
         .select_related("author", "category")
-        .prefetch_related("tags")
+        .prefetch_related("tags", "translations")
     )
+
+
+def _localize(articles, language=None):
+    """Switch each article's text fields to the reader's language when a
+    translation exists (see Article.apply_translation)."""
+    language = language or get_language()
+    for article in articles:
+        article.apply_translation(language)
+    return articles
 
 
 def _paginate(request, queryset, per_page=12):
@@ -131,6 +142,10 @@ def blog_list(request, category_slug=None, tag_slug=None):
         .order_by("-created_at")[:4]
     )
 
+    _localize(page.object_list)
+    _localize(featured)
+    _localize(popular)
+
     return render(
         request,
         "blog/list.html",
@@ -206,6 +221,11 @@ def _render_detail(request, article, *, preview=False):
             .order_by("-created_at")[: 4 - len(related_videos)]
         )
 
+    # Show the article in the reader's chosen language when a translation
+    # exists; this also drives the reading direction and lang attributes.
+    article.apply_translation(get_language())
+    _localize(related)
+
     canonical = article.canonical_url or request.build_absolute_uri(article.get_absolute_url())
     cover = article.cover_display_url
     og_image = cover if cover.startswith("http") else request.build_absolute_uri(cover) if cover else ""
@@ -272,10 +292,12 @@ def blog_bookmarks(request):
         .distinct()
         .order_by("-bookmarks__created_at")
     )
+    page = _paginate(request, articles)
+    _localize(page.object_list)
     return render(
         request,
         "blog/bookmarks.html",
-        {"page": _paginate(request, articles), "articles": articles},
+        {"page": page, "articles": page.object_list},
     )
 
 
@@ -317,14 +339,16 @@ def comment_create(request, slug):
 def author_detail(request, username):
     author = get_object_or_404(User, username=username)
     articles = _live_qs().filter(author=author)
+    page = _paginate(request, articles)
+    _localize(page.object_list)
     return render(
         request,
         "blog/author.html",
         {
             "author_user": author,
             "author_display": author.get_full_name() or author.get_username(),
-            "page": _paginate(request, articles),
-            "articles": articles,
+            "page": page,
+            "articles": page.object_list,
         },
     )
 
@@ -478,6 +502,7 @@ def article_create(request):
             article.save()
             form.save_m2m()
             _apply_tags(article, form.cleaned_data.get("tags_text", ""))
+            schedule_if_live(article)
             messages.success(request, _("Article saved."))
             return redirect("blog:manage")
     return render(request, "blog/article_form.html", {"form": form, "article": None, "active_tab": "blog"})
@@ -496,6 +521,7 @@ def article_edit(request, slug):
             updated.save()
             form.save_m2m()
             _apply_tags(updated, form.cleaned_data.get("tags_text", ""))
+            schedule_if_live(updated, force=True)
             messages.success(request, _("Article saved."))
             return redirect("blog:manage")
     return render(request, "blog/article_form.html", {"form": form, "article": article, "active_tab": "blog"})
@@ -524,6 +550,7 @@ def article_publish(request, slug):
     if article.publish_at is None or article.publish_at > now:
         article.publish_at = now
     article.save(update_fields=["status", "publish_at", "updated_at"])
+    schedule_article_translation(article.pk, force=True)
     messages.success(request, _("Article published."))
     return redirect("blog:manage")
 
@@ -536,6 +563,18 @@ def article_unpublish(request, slug):
     article.status = Article.STATUS_DRAFT
     article.save(update_fields=["status", "updated_at"])
     messages.success(request, _("Article unpublished. It is now a draft."))
+    return redirect("blog:manage")
+
+
+@write_required
+@require_POST
+def article_retranslate(request, slug):
+    """Regenerate this article's translations in the background."""
+    article = get_object_or_404(Article, slug=slug)
+    if schedule_article_translation(article.pk, force=True):
+        messages.success(request, _("Translations are being updated."))
+    else:
+        messages.info(request, _("Translations are already being updated."))
     return redirect("blog:manage")
 
 
@@ -691,6 +730,7 @@ def my_article_edit(request, slug):
             updated.save()
             form.save_m2m()
             _apply_tags(updated, form.cleaned_data.get("tags_text", ""))
+            schedule_if_live(updated, force=True)
             messages.success(request, _("Article saved."))
             return redirect("blog:my_articles")
     return render(request, "blog/write_form.html", {"form": form, "article": article})

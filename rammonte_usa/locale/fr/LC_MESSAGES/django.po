@@ -2880,5 +2880,14 @@ msgstr "Lecture à partir de %(t)s"
 msgid "Type to search titles…"
 msgstr "Tapez pour chercher des titres…"
 
+msgid "Retranslate"
+msgstr "Retraduire"
+
+msgid "Translations are being updated."
+msgstr "Les traductions sont en cours de mise à jour."
+
+msgid "Translations are already being updated."
+msgstr "Les traductions sont déjà en cours de mise à jour."
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

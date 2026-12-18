@@ -31,6 +31,7 @@ urlpatterns = [
     path("manage/<slug:slug>/delete/", views.article_delete, name="article_delete"),
     path("manage/<slug:slug>/publish/", views.article_publish, name="article_publish"),
     path("manage/<slug:slug>/unpublish/", views.article_unpublish, name="article_unpublish"),
+    path("manage/<slug:slug>/retranslate/", views.article_retranslate, name="article_retranslate"),
     path("manage/categories/", views.category_manage, name="manage_categories"),
     path("manage/categories/new/", views.category_create, name="category_create"),
     path("manage/categories/<int:pk>/edit/", views.category_edit, name="category_edit"),

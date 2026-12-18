@@ -2877,5 +2877,14 @@ msgstr "Tambali ci %(t)s"
 msgid "Type to search titles…"
 msgstr "Bind ngir wut kàddu mag yi…"
 
+msgid "Retranslate"
+msgstr "Tambali firnde bi"
+
+msgid "Translations are being updated."
+msgstr "Dii soppi firnde yi."
+
+msgid "Translations are already being updated."
+msgstr "Dii soppi firnde yi léegi."
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

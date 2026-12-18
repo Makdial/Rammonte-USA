@@ -101,6 +101,10 @@
                         <button type="submit" class="btn-small btn-outline">{% trans "Unpublish" %}</button>
                     </form>
                     {% endif %}
+                    <form method="post" action="{% url 'blog:article_retranslate' article.slug %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-outline" title="{% trans 'Retranslate' %}">🔄</button>
+                    </form>
                     <form method="post" action="{% url 'blog:article_delete' article.slug %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this article?' %}')">
                         {% csrf_token %}
                         <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>

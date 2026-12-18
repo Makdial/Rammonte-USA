@@ -417,6 +417,9 @@ OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 # timestamps; gpt-4o-transcribe does not support timestamp_granularities.
 SUBTITLE_TRANSCRIBE_MODEL = os.environ.get("SUBTITLE_TRANSCRIBE_MODEL", "whisper-1")
 SUBTITLE_TRANSLATE_MODEL = os.environ.get("SUBTITLE_TRANSLATE_MODEL", "gpt-4o-mini")
+# Blog article auto-translation falls back to SUBTITLE_TRANSLATE_MODEL when
+# this is empty. Set BLOG_TRANSLATE_MODEL to a stronger model for articles.
+BLOG_TRANSLATE_MODEL = os.environ.get("BLOG_TRANSLATE_MODEL", "")
 
 # Ask DMWM chat model (OpenAI). Empty falls back to the translate model above.
 ASK_MODEL = os.environ.get("ASK_MODEL", "")
