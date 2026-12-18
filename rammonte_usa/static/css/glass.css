@@ -38,7 +38,7 @@
    The video card's own pieces are excluded: videos.css gives the wrap its
    surface and the avatar its gradient (the blanket rule used to paint the
    avatar glass-white, hiding its letter). */
-[class*="card"]:not(.video-card-wrap):not(.video-card):not(.video-card-body):not(.video-card-text):not(.video-card-avatar):not(.related-card),
+[class*="card"]:not(.video-card-wrap):not(.video-card):not(.video-card-body):not(.video-card-text):not(.video-card-avatar):not(.card-download):not(.related-card),
 [class*="panel"],
 [class*="container"]:not(.video-player-container),
 [class*="wrapper"],
@@ -79,8 +79,8 @@
 .video-card-wrap { min-height: 100%; display: flex; flex-direction: column; }
 .video-card-body { flex: 1 1 auto; }
 .video-thumbnail { flex: 0 0 auto; }
-/* Keep the MP3 download pill readable */
-.card-download { background: rgba(0,0,0,0.75) !important; border: none !important; }
+/* Keep the MP3 download pill readable over any thumbnail */
+.card-download { background: rgba(8,8,18,0.72) !important; border: 1px solid rgba(255,255,255,0.28) !important; }
 .card-download:hover, .card-download:focus-visible { background: var(--accent-red) !important; }
 
 /* Playlist/save hover lift (video cards and related cards are styled in

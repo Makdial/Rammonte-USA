@@ -1,8 +1,10 @@
 {% load static i18n %}
 {% comment %}
 One video/audio tile, used by every listing (home, category, trending,
-channel, search, orator profiles, liked). Keep the hooks the shared scripts
-rely on: .video-card[data-preview-url] for hover previews, .video-title and
+channel, search, orator profiles, liked). The wrap is a raised surface with
+the thumbnail inset at the top and the caption below it, so the whole tile
+reads as one tappable card. Keep the hooks the shared scripts rely on:
+.video-card[data-preview-url] for hover previews, .video-title and
 .card-download for the queue/watch-later buttons queue.js injects. The
 thumbnail, title, avatar/uploader and orator chips are separate links (never
 nested), so each stays independently tappable and focusable.
@@ -14,8 +16,12 @@ nested), so each stays independently tappable and focusable.
                 {% if video.display_thumbnail_url %}
                     <img src="{{ video.display_thumbnail_url }}" alt="" loading="lazy">
                 {% else %}
-                    <span class="thumbnail-placeholder">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    <span class="thumbnail-placeholder{% if video.is_audio_only %} is-audio{% endif %}">
+                        {% if video.is_audio_only %}
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                        {% else %}
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                        {% endif %}
                     </span>
                 {% endif %}
                 {% if video.is_audio_only %}
@@ -47,9 +53,16 @@ nested), so each stays independently tappable and focusable.
                 <h3 class="video-title">{{ video.title }}</h3>
             </a>
             <p class="video-meta"><a class="video-meta-uploader" href="{% url 'videos:channel' video.user.username %}">{{ video.user.username }}</a></p>
-            <p class="video-meta">{% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %} <span aria-hidden="true">·</span> {{ video.created_at|date:"M d, Y" }}</p>
+            <p class="video-meta video-meta-stats">
+                <span class="meta-stat">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span>{% blocktrans count counter=video.views %}{{ counter }} view{% plural %}{{ counter }} views{% endblocktrans %}</span>
+                </span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span class="meta-stat">{{ video.created_at|date:"M d, Y" }}</span>
+            </p>
             {% if video.orators.all %}
-            <p class="video-meta-orator"><span class="orator-label sr-only">{% trans "Orator" %}</span>{% for orator in video.orators.all %}<a class="orator-chip" href="{{ orator.get_absolute_url }}">{{ orator.name }}</a>{% endfor %}</p>
+            <p class="video-meta-orator"><span class="orator-label sr-only">{% trans "Orator" %}</span>{% for orator in video.orators.all %}<a class="orator-chip" href="{{ orator.get_absolute_url }}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>{{ orator.name }}</a>{% endfor %}</p>
             {% endif %}
         </div>
     </div>

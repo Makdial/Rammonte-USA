@@ -2000,3 +2000,18 @@ msgstr "Subtitles, captions and other tools for people who look after this recor
 
 msgid "Theater"
 msgstr "Theater"
+
+msgid "Watch"
+msgstr "Xool"
+
+msgid "Listen to"
+msgstr "Degg"
+
+msgid "Video & Audio"
+msgstr "Video ak Audio"
+
+msgid "Latest video & audio"
+msgstr "Video ak audio bu bees yi"
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
+msgstr "Xel yi ginaw jàng yi ak wax yi ñu denc ca Fazakkir. Xool wala dégg seen wax bu bees yi fi rek."

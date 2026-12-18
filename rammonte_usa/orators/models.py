@@ -48,6 +48,48 @@ class Orator(models.Model):
         return self.image or f"img/orators/{self.slug}.jpg"
 
     @property
+    def portrait_url(self):
+        """URL of the portrait, or "" when no portrait file exists.
+
+        Orators created by writing a name on an upload form have no file at
+        ``img/orators/<slug>.jpg``, and ``{% static %}`` raises under the
+        manifest staticfiles storage instead of 404ing — so templates must
+        not render ``image_path`` directly. "", and the template shows the
+        initials fallback instead.
+        """
+        from django.contrib.staticfiles import finders
+        from django.contrib.staticfiles.storage import staticfiles_storage
+        from django.templatetags.static import get_static_prefix
+
+        if not finders.find(self.image_path):
+            return ""
+        try:
+            return staticfiles_storage.url(self.image_path)
+        except (OSError, ValueError):
+            return f"{get_static_prefix()}{self.image_path}"
+
+    @property
+    def initials(self):
+        """First letters of the first and last name words, for avatar fallbacks
+        when an orator has no portrait file (e.g. one created by writing a
+        name on an upload form)."""
+        words = self.name.split()
+        if not words:
+            return "?"
+        if len(words) == 1:
+            return words[0][:2].upper()
+        return (words[0][0] + words[-1][0]).upper()
+
+    @property
+    def featured_media(self):
+        """Latest video/audio talks attached by the list view (newest first)."""
+        return getattr(self, "_featured_media", [])
+
+    @featured_media.setter
+    def featured_media(self, value):
+        self._featured_media = value
+
+    @property
     def biography_paragraphs(self):
         return [p.strip() for p in self.biography.split("\n\n") if p.strip()] or (
             [self.biography.strip()] if self.biography.strip() else []

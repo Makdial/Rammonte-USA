@@ -123,7 +123,13 @@
       if (WatchLater.has(data.id)) wbtn.classList.add("saved");
       const dl = wrap.querySelector(".card-download");
       if (dl && dl.parentNode) { dl.parentNode.insertBefore(qbtn, dl); dl.parentNode.insertBefore(wbtn, dl); }
-      else { wrap.appendChild(qbtn); wrap.appendChild(wbtn); }
+      else {
+        // No MP3 pill to anchor to (silent video): the buttons belong in the
+        // thumbnail wrap, whose positioning context keeps them over the
+        // picture instead of at the foot of the whole card.
+        const thumbWrap = wrap.querySelector(".video-thumb-wrap") || wrap;
+        thumbWrap.appendChild(qbtn); thumbWrap.appendChild(wbtn);
+      }
     });
   }
 

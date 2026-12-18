@@ -17,7 +17,7 @@
     <div class="ask-orators">
         {% for orator in orators %}
         <a class="ask-orator-chip" href="{{ orator.get_absolute_url }}" title="{% trans 'View profile' %}">
-            <img src="{% static orator.image_path %}" alt="">{{ orator.name }}
+            {% if orator.portrait_url %}<img src="{{ orator.portrait_url }}" alt="">{% endif %}{{ orator.name }}
         </a>
         {% endfor %}
     </div>

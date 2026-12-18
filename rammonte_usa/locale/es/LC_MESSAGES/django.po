@@ -2002,3 +2002,18 @@ msgstr "Subtítulos, leyendas y otras herramientas para quienes cuidan esta grab
 
 msgid "Theater"
 msgstr "Cine"
+
+msgid "Watch"
+msgstr "Ver"
+
+msgid "Listen to"
+msgstr "Escuchar"
+
+msgid "Video & Audio"
+msgstr "Video y audio"
+
+msgid "Latest video & audio"
+msgstr "Videos y audios más recientes"
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
+msgstr "Las voces detrás de las enseñanzas y discursos conservados en Fazakkir. Mira o escucha sus últimas charlas desde aquí."

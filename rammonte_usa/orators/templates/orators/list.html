@@ -12,23 +12,94 @@
 <div class="orators-hero">
     <p class="orators-eyebrow">{% trans "Tijaniyya · Senegal" %}</p>
     <h1>{% trans "Orators" %}</h1>
-    <p>{% trans "The voices behind the teachings and speeches preserved on Fazakkir." %}</p>
+    <p class="orators-hero-text">{% trans "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here." %}</p>
 </div>
 
 {% if orators %}
 <div class="orator-grid">
     {% for orator in orators %}
-    <a href="{{ orator.get_absolute_url }}" class="orator-card">
-        <img class="orator-photo" src="{% static orator.image_path %}" alt="{{ orator.name }}" loading="lazy">
-        <span class="orator-card-body">
-            <span class="orator-card-name">{{ orator.name }}</span>
-            {% if orator.tagline %}<span class="orator-card-tagline">{{ orator.tagline }}</span>{% endif %}
-            <span class="orator-card-meta">
-                <strong>{{ orator.video_count }}</strong> {% trans "Videos" %}
-                <span class="orator-card-view">{% trans "View profile" %} →</span>
+    <article class="orator-card">
+        {% if orator.featured_media %}
+        {% with media=orator.featured_media.0 %}
+        <a class="orator-media-link" href="{% url 'videos:detail' media.id %}"
+           aria-label="{% if media.is_audio_only %}{% trans 'Listen to' %}{% else %}{% trans 'Watch' %}{% endif %}: {{ media.title }}">
+            <span class="orator-media-visual">
+                {% if media.display_thumbnail_url %}
+                <img src="{{ media.display_thumbnail_url }}" alt="" loading="lazy">
+                {% else %}
+                <span class="orator-portrait-fallback" aria-hidden="true">{{ orator.initials }}</span>
+                {% if orator.portrait_url %}<img class="orator-photo" src="{{ orator.portrait_url }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+                {% endif %}
+                <span class="orator-media-badge">
+                    {% if media.is_audio_only %}
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    {% trans "Audio" %}
+                    {% else %}
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    {% trans "Video" %}
+                    {% endif %}
+                </span>
+                {% if media.duration_seconds %}
+                <span class="orator-media-duration">{{ media.duration_formatted }}</span>
+                {% endif %}
+                <span class="orator-play" aria-hidden="true">
+                    {% if media.is_audio_only %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    {% else %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    {% endif %}
+                </span>
             </span>
-        </span>
-    </a>
+        </a>
+        {% endwith %}
+        {% else %}
+        <div class="orator-media-visual" aria-hidden="true">
+            <span class="orator-portrait-fallback">{{ orator.initials }}</span>
+            {% if orator.portrait_url %}<img class="orator-photo" src="{{ orator.portrait_url }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="orator-card-body">
+            <h2 class="orator-card-name"><a href="{{ orator.get_absolute_url }}">{{ orator.name }}</a></h2>
+            {% if orator.tagline %}<p class="orator-card-tagline">{{ orator.tagline }}</p>{% endif %}
+
+            <p class="orator-card-stats">
+                <span><strong>{{ orator.video_count }}</strong> {% trans "Videos" %}</span>
+                {% if orator.audio_count %}<span><strong>{{ orator.audio_count }}</strong> {% trans "Audio" %}</span>{% endif %}
+                <span><strong>{{ orator.total_views|default:0 }}</strong> {% trans "views" %}</span>
+            </p>
+
+            {% if orator.featured_media %}
+            <p class="orator-featured-label">{% trans "Latest video & audio" %}</p>
+            <ul class="orator-featured-list">
+                {% for media in orator.featured_media %}
+                <li>
+                    <a class="orator-featured-item" href="{% url 'videos:detail' media.id %}">
+                        <span class="orator-featured-thumb">
+                            {% if media.display_thumbnail_url %}
+                            <img src="{{ media.display_thumbnail_url }}" alt="" loading="lazy">
+                            {% elif media.is_audio_only %}
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                            {% else %}
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                            {% endif %}
+                        </span>
+                        <span class="orator-featured-text">
+                            <span class="orator-featured-title">{{ media.title }}</span>
+                            <span class="orator-featured-meta">
+                                {% if media.is_audio_only %}{% trans "Audio" %}{% else %}{% trans "Video" %}{% endif %}
+                                {% if media.duration_seconds %} · {{ media.duration_formatted }}{% endif %}
+                            </span>
+                        </span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <a class="orator-card-view" href="{{ orator.get_absolute_url }}">{% trans "View profile" %} →</a>
+        </div>
+    </article>
     {% endfor %}
 </div>
 {% else %}

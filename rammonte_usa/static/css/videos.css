@@ -2,31 +2,77 @@
  * Video styles - grid, cards, player, upload form
  */
 
-/* Video grid: fluid columns with generous gutters so the bare thumbnail
-   tiles have room to breathe. */
+/* Video grid: fluid columns with one even gutter, so the raised cards sit
+   in neat rows with room for their hover lift and shadow. */
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
-    column-gap: 20px;
-    row-gap: 32px;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 22px;
 }
 
-/* Cards are bare tiles, not boxes: a rounded thumbnail with the caption
-   underneath, YouTube-style. The wrapper carries no surface of its own, so
-   the title, uploader and orator links can live beside the thumbnail link
-   without nesting anchors. */
+/* Cards are raised frosted-glass surfaces: the thumbnail is inset at the
+   top like a framed picture and the caption sits below it on the same
+   surface, so each tile reads as one tappable card against the busy page
+   gradient. The thumbnail/title/avatar/orator links stay separate (never
+   nested), each independently tappable and focusable. */
 .video-card-wrap {
     position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
     min-width: 0;
+    padding: 10px 10px 14px;
+    background: linear-gradient(180deg, var(--glass-bg-strong), var(--glass-bg));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-fast);
+    animation: video-card-in 0.45s ease backwards;
+}
+
+@keyframes video-card-in {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+.video-grid > .video-card-wrap:nth-child(2) { animation-delay: 0.05s; }
+.video-grid > .video-card-wrap:nth-child(3) { animation-delay: 0.1s; }
+.video-grid > .video-card-wrap:nth-child(4) { animation-delay: 0.15s; }
+.video-grid > .video-card-wrap:nth-child(5) { animation-delay: 0.2s; }
+.video-grid > .video-card-wrap:nth-child(6) { animation-delay: 0.25s; }
+.video-grid > .video-card-wrap:nth-child(7) { animation-delay: 0.3s; }
+.video-grid > .video-card-wrap:nth-child(8) { animation-delay: 0.35s; }
+
+/* The light theme's near-white glass border almost vanishes on the pale
+   background, so give light cards a firmer edge and a whiter surface. */
+[data-theme="light"] .video-card-wrap {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 16, 32, 0.10);
+}
+
+/* Lift the whole card on hover; a keyboard tab landing anywhere inside
+   gets the same glow (without the lift) so the focused card is obvious. */
+@media (hover: hover) {
+    .video-card-wrap:hover {
+        transform: translateY(-4px);
+        border-color: rgba(139, 92, 246, 0.45);
+        box-shadow: var(--shadow-lg), var(--glass-glow);
+    }
+}
+
+.video-card-wrap:focus-within {
+    border-color: rgba(139, 92, 246, 0.55);
+    box-shadow: var(--shadow-md), 0 0 0 3px rgba(139, 92, 246, 0.18);
 }
 
 .video-thumb-wrap {
     position: relative;
+    flex: none;
 }
 
+/* The thumbnail link itself stays transparent: the surface belongs to the
+   wrap, so this anchor is just the tap target over the picture. */
 .video-card {
     display: block;
     text-decoration: none;
@@ -38,7 +84,7 @@
 
 .video-card:focus-visible {
     outline: 2px solid var(--accent-red);
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
 .video-thumbnail {
@@ -48,6 +94,18 @@
     overflow: hidden;
     border-radius: 12px;
     transition: box-shadow var(--transition-normal);
+}
+
+/* Soft top/bottom scrim so the badges and pills stay legible over bright
+   thumbnails. It sits under the badges (z-index 3) and the hover preview
+   (z-index 2), and never intercepts taps. */
+.video-thumbnail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 5, 12, 0.20), transparent 34%, transparent 60%, rgba(5, 5, 12, 0.40));
 }
 
 .video-thumbnail img {
@@ -65,34 +123,43 @@
     }
 }
 
-/* Lift the thumbnail (not the whole tile) on hover or keyboard focus, so the
-   affordance is clear without the caption jumping around. */
-@media (hover: hover) {
-    .video-card-wrap:hover .video-thumbnail,
-    .video-card-wrap:focus-within .video-thumbnail {
-        box-shadow: var(--shadow-md), 0 0 0 1px var(--glass-border);
-    }
-}
-
 .thumbnail-placeholder {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 2.5rem;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--text-secondary);
-    opacity: 0.4;
+}
+
+/* No picture yet: the icon sits in a frosted disc so the empty tile still
+   looks deliberate, and audio-only uploads get a music note on a tinted
+   gradient instead of a plain play triangle. */
+.thumbnail-placeholder svg {
+    width: 64px;
+    height: 64px;
+    padding: 17px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--yt-chip);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.thumbnail-placeholder.is-audio {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.16));
 }
 
 /* Duration badge, bottom-right of the thumbnail, like YouTube's "12:34". */
 .video-duration {
     position: absolute;
-    inset-inline-end: 10px;
-    bottom: 10px;
-    z-index: 2;
-    padding: 2px 7px;
+    inset-inline-end: 8px;
+    bottom: 8px;
+    z-index: 3;
+    padding: 3px 8px;
     border-radius: 8px;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 600;
@@ -100,16 +167,16 @@
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
     pointer-events: none;
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
 /* Audio-only uploads say so at a glance, at the thumbnail's top-left. */
 .audio-badge {
     position: absolute;
-    top: 10px;
-    inset-inline-start: 10px;
-    z-index: 2;
+    top: 8px;
+    inset-inline-start: 8px;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -120,6 +187,7 @@
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.28);
     pointer-events: none;
     box-shadow: var(--shadow-sm);
 }
@@ -131,9 +199,10 @@
     position: absolute;
     top: 50%;
     left: 12px;
+    z-index: 3;
     transform: translateY(-50%) scale(0.8);
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     background: rgba(8, 8, 18, 0.55);
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 50%;
@@ -142,7 +211,7 @@
     justify-content: center;
     color: white;
     opacity: 0;
-    transition: opacity var(--transition-normal), transform var(--transition-normal);
+    transition: opacity var(--transition-normal), transform var(--transition-normal), background var(--transition-fast), box-shadow var(--transition-fast);
     pointer-events: none;
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -154,9 +223,13 @@
 
 @media (hover: hover) {
     .video-card:hover .play-icon,
-    .video-card:focus-visible .play-icon {
+    .video-card:focus-visible .play-icon,
+    .video-card-wrap:focus-within .play-icon {
         opacity: 1;
         transform: translateY(-50%) scale(1);
+        background: var(--accent-red);
+        border-color: transparent;
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
     }
 }
 
@@ -168,27 +241,34 @@
     }
 }
 
-/* MP3 pill sits on the thumbnail's bottom-left, clear of the duration. */
-.card-download {
+/* MP3 pill sits on the thumbnail's bottom-left, clear of the duration.
+   It is labelled and always visible (never hover-only), with a
+   comfortable tap target for touch users. */
+a.card-download {
     position: absolute;
-    bottom: 10px;
-    inset-inline-start: 10px;
+    bottom: 8px;
+    inset-inline-start: 8px;
     z-index: 4;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    min-height: 36px;
-    padding: 7px 13px;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
     border-radius: var(--radius-full);
-    background: rgba(8, 8, 18, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(8, 8, 18, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     color: #fff;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-decoration: none;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.card-download svg {
+    flex: none;
 }
 
 .card-download:hover,
@@ -196,32 +276,35 @@
     background: var(--accent-red);
     border-color: transparent;
     color: #fff;
+    transform: translateY(-1px);
 }
 
 /* Queue / watch-later shortcuts injected by queue.js onto every card.
-   Circular glass icon buttons at the thumbnail's top-right, revealed on
-   hover or keyboard focus on pointer devices and always visible (with a
-   comfortable tap target) on touch devices. */
+   Circular glass icon buttons at the thumbnail's top-right. They used to
+   stay hidden until hover, which made them invisible to anyone who did
+   not already know to look there; now they are always visible at a
+   resting opacity and brighten on hover/focus. */
 .queue-add-btn,
 .wl-add-btn {
     position: absolute;
-    top: 10px;
-    inset-inline-end: 10px;
+    top: 8px;
+    inset-inline-end: 8px;
     z-index: 4;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(8, 8, 18, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(8, 8, 18, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     color: #fff;
     cursor: pointer;
-    transition: opacity var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 }
 
 .wl-add-btn {
@@ -234,6 +317,7 @@
 .wl-add-btn:focus-visible {
     background: var(--accent-red);
     color: #fff;
+    transform: scale(1.06);
 }
 
 .queue-add-btn.queued,
@@ -243,49 +327,41 @@
     color: #fff;
 }
 
-@media (hover: hover) {
+/* Touch targets get the full 44px recommended minimum. */
+@media (hover: none) {
     .queue-add-btn,
     .wl-add-btn {
-        opacity: 0;
-        transform: translateY(-4px);
-        pointer-events: none;
+        width: 44px;
+        height: 44px;
     }
 
-    .video-card-wrap:hover .queue-add-btn,
-    .video-card-wrap:hover .wl-add-btn,
-    .video-card-wrap:focus-within .queue-add-btn,
-    .video-card-wrap:focus-within .wl-add-btn {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-    }
-
-    .queue-add-btn.queued,
-    .wl-add-btn.saved {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
+    .wl-add-btn {
+        inset-inline-end: 60px;
     }
 }
 
-/* Caption: avatar beside a text column that truncates instead of wrapping.
-   Sits directly under the thumbnail with no surface of its own. */
+/* Caption: avatar beside a text column on the card surface. The text
+   column stretches to the body's full height so the orator chips can pin
+   to the foot of the card (margin-top: auto below) and line up across a
+   grid row even when titles differ in length. */
 .video-card-body {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: flex-start;
-    padding: 12px 2px 0;
+    padding: 12px 6px 2px;
     flex: 1;
 }
 
-.video-card-avatar {
-    width: 38px;
-    height: 38px;
+/* a.video-card-avatar (not just the class) so the white letter beats the
+   light theme's more specific `a` colour rule in glass.css. */
+a.video-card-avatar {
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-light) 100%);
+    background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-cyan) 100%);
     color: #fff;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 1.05rem;
     text-transform: uppercase;
     text-decoration: none;
     display: flex;
@@ -293,6 +369,7 @@
     justify-content: center;
     flex: none;
     margin-top: 1px;
+    box-shadow: var(--shadow-sm), 0 0 0 2px var(--glass-border);
     transition: box-shadow var(--transition-fast);
 }
 
@@ -305,6 +382,9 @@ a.video-card-avatar:focus-visible {
 .video-card-text {
     min-width: 0;
     flex: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
 }
 
 .video-title-link {
@@ -322,13 +402,18 @@ a.video-card-avatar:focus-visible {
 .video-title {
     font-size: 1rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1.35;
-    margin: 0 0 3px;
+    /* Reserve both clamped lines so the meta lines start at the same
+       height on every card in a row, one-line titles included. */
+    min-height: 2.7em;
+    margin: 0 0 4px;
     color: var(--text-primary);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    transition: color var(--transition-fast);
 }
 
 .video-title-link:hover .video-title,
@@ -347,9 +432,44 @@ a.video-card-avatar:focus-visible {
     text-overflow: ellipsis;
 }
 
+/* Views · date as a flex row of icon+text stats separated by a CSS dot,
+   so long counts/dates in longer languages wrap gracefully instead of
+   being cut off mid-word. */
+.video-meta-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 1px;
+    white-space: normal;
+    overflow: visible;
+}
+
+.meta-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.meta-stat svg {
+    flex: none;
+    opacity: 0.75;
+}
+
+.meta-dot {
+    flex: none;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+}
+
 .video-meta-uploader {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -367,8 +487,11 @@ a.video-card-avatar:focus-visible {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    margin: 8px 0 0;
+    gap: 6px;
+    /* Pin the chips to the foot of the card so they line up across a row;
+       the padding keeps a minimum gap when the card is already full. */
+    margin-top: auto;
+    padding-top: 10px;
 }
 
 .sr-only {
@@ -383,24 +506,32 @@ a.video-card-avatar:focus-visible {
     border: 0;
 }
 
-.orator-chip {
+a.orator-chip {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     max-width: 100%;
-    min-height: 26px;
-    padding: 3px 10px;
+    min-height: 28px;
+    padding: 4px 11px;
     border-radius: var(--radius-full);
     background: var(--yt-chip);
+    background: color-mix(in srgb, var(--accent-red) 14%, transparent);
     border: 1px solid var(--border-color);
+    border-color: color-mix(in srgb, var(--accent-red) 38%, transparent);
     color: var(--text-primary);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
     /* Long orator names wrap inside the pill instead of being cut off. */
     white-space: normal;
     overflow-wrap: anywhere;
-    transition: background var(--transition-fast), color var(--transition-fast);
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.orator-chip svg {
+    flex: none;
+    opacity: 0.8;
 }
 
 .orator-chip:hover,
@@ -408,6 +539,7 @@ a.video-card-avatar:focus-visible {
     background: var(--accent-red);
     border-color: transparent;
     color: #fff;
+    transform: translateY(-1px);
 }
 
 /* "Load more" sits below the grid it extends. */
@@ -416,54 +548,82 @@ a.video-card-avatar:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 32px auto 0;
-    min-height: 46px;
-    padding: 11px 26px;
+    margin: 36px auto 0;
+    min-height: 48px;
+    padding: 12px 30px;
     border-radius: var(--radius-full);
-    background: var(--yt-chip);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-cyan));
+    border: 1px solid transparent;
+    color: #fff;
     font-family: inherit;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background var(--transition-fast), transform var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
 }
 
 .load-more-btn:hover,
 .load-more-btn:focus-visible {
-    background: var(--accent-red);
-    border-color: transparent;
     color: #fff;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md), var(--glass-glow);
+    filter: brightness(1.06);
 }
 
 @media (max-width: 480px) {
+    .video-grid {
+        gap: 16px;
+    }
+
+    .video-card-wrap {
+        padding: 8px 8px 12px;
+        border-radius: 16px;
+    }
+
     .video-card-body {
-        padding: 10px 2px 0;
+        padding: 10px 4px 0;
     }
 
     .video-card-avatar {
-        width: 34px;
-        height: 34px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .video-title {
+        font-size: 0.95rem;
     }
 
     .play-icon {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .card-download {
+        min-height: 40px;
+        font-size: 0.76rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .video-card-wrap,
     .video-thumbnail,
     .video-thumbnail img,
     .play-icon,
     .queue-add-btn,
-    .wl-add-btn {
+    .wl-add-btn,
+    .card-download,
+    .orator-chip {
         transition: none;
+        animation: none;
     }
 
-    .video-card-wrap:hover .video-thumbnail img {
+    .video-card-wrap:hover,
+    .video-card-wrap:hover .video-thumbnail img,
+    .card-download:hover,
+    .queue-add-btn:hover,
+    .wl-add-btn:hover,
+    .orator-chip:hover {
         transform: none;
     }
 }
@@ -743,19 +903,18 @@ a.video-card-avatar:focus-visible {
 
 @media (max-width: 768px) {
     .video-grid {
-        column-gap: 16px;
-        row-gap: 28px;
+        gap: 18px;
     }
 
     .card-download {
-        min-height: 40px;
-        padding: 8px 12px;
+        min-height: 44px;
+        padding: 8px 13px;
     }
 
     .queue-add-btn,
     .wl-add-btn {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     .upload-container {

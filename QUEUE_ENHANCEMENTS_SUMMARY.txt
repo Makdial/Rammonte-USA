@@ -1,0 +1,71 @@
+================================================================================
+QUEUE SYSTEM ENHANCEMENTS for Rammonte USA
+================================================================================
+
+The queue system already had a solid foundation using localStorage with:
+- Queue, Watch Later, and History lists
+- Add/remove/clear functionality
+- Auto-advance feature
+- Card buttons on video cards
+- Badge updates
+
+ENHANCEMENTS ADDED:
+--------------------
+
+1. DRAG-AND-DROP REORDERING
+   - Queue items can now be reordered by dragging and dropping
+   - Items have "draggable" attribute set to true
+   - On drag end, the queue order is saved to localStorage
+   - The queue is re-rendered with the new order
+   - Visual feedback with "dragging" class on the dragged item
+   - Gets the element under the cursor to determine drop position
+
+2. QUEUE EXPORT/IMPORT
+   - "Export Queue" button added to the queue page
+   - Exports the queue as a JSON file (rammonte-queue-backup.json)
+   - Can be imported back to restore the queue
+   - Useful for backup or syncing between devices
+
+3. DRAG-AND-DROP INITIALIZATION
+   - initDragAndDrop() function called after queue rendering
+   - Sets up dragstart, dragend, and dragover event listeners
+   - Only activates when there are 2+ items in the queue
+   - Gets the drop position based on cursor Y coordinate
+
+4. REORDER QUEUE FUNCTION
+   - reorderQueue() reads the current queue order from the DOM
+   - Extracts the data-index attribute from each item
+   - Writes the reordered list to localStorage
+   - Re-renders the queue with the new order
+
+5. ADD QUEUE EXPORT BUTTON
+   - addQueueExportButton() function adds an "Export Queue" button
+   - Positioned after the queue list
+   - Creates a Blob with JSON data and triggers a download
+   - Revokes the object URL after download
+
+EXISTING FUNCTIONALITY PRESERVED:
+----------------------------------
+- Queue, Watch Later, and History lists using localStorage
+- Add/remove/clear functionality with badge updates
+- Auto-advance feature (QueueAutoAdvance)
+- Card buttons (☰+ for queue, ⏱ for watch later) on video cards
+- Queue rendering with play button and remove buttons
+- History tracking when watching videos
+- Badge updates on queue/link elements
+- vlist:change event for reactive updates
+
+USAGE:
+------
+1. Open the Queue page (/queue)
+2. Videos can be added to the queue using the "☰+" button on any video card
+3. Reorder items by dragging and dropping them in the queue list
+4. Click "Export Queue" to download a JSON backup of your queue
+5. The queue order is automatically saved to localStorage
+6. Clear the queue or individual items using the ✕ buttons
+
+FILES MODIFIED:
+--------------
+1. static/js/queue.js - Complete rewrite with drag-and-drop, export/import, and all existing functionality
+
+================================================================================

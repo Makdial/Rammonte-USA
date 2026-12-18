@@ -2024,3 +2024,18 @@ msgstr "الترجمة والتوضيحات النصية وأدوات أخرى �
 
 msgid "Theater"
 msgstr "مسرح"
+
+msgid "Watch"
+msgstr "مشاهدة"
+
+msgid "Listen to"
+msgstr "الاستماع إلى"
+
+msgid "Video & Audio"
+msgstr "الفيديو والصوت"
+
+msgid "Latest video & audio"
+msgstr "أحدث الفيديوهات والتسجيلات الصوتية"
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
+msgstr "الأصوات الكامنة وراء التعاليم والخطب المحفوظة في فازاكير. شاهد أو استمع إلى أحدث كلماتهم من هنا مباشرة."

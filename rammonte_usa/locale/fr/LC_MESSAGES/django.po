@@ -2003,3 +2003,18 @@ msgstr "Sous-titres, légendes et autres outils destinés aux personnes qui s'oc
 
 msgid "Theater"
 msgstr "Cinéma"
+
+msgid "Watch"
+msgstr "Regarder"
+
+msgid "Listen to"
+msgstr "Écouter"
+
+msgid "Video & Audio"
+msgstr "Vidéo et audio"
+
+msgid "Latest video & audio"
+msgstr "Dernières vidéos et audios"
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
+msgstr "Les voix derrière les enseignements et les discours conservés sur Fazakkir. Regardez ou écoutez leurs dernières interventions dès ici."

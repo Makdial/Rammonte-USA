@@ -2002,3 +2002,18 @@ msgstr "Sottotitoli, didascalie e altri strumenti per chi si prende cura di ques
 
 msgid "Theater"
 msgstr "Cinema"
+
+msgid "Watch"
+msgstr "Guarda"
+
+msgid "Listen to"
+msgstr "Ascolta"
+
+msgid "Video & Audio"
+msgstr "Video e audio"
+
+msgid "Latest video & audio"
+msgstr "Video e audio più recenti"
+
+msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
+msgstr "Le voci dietro gli insegnamenti e i discorsi conservati su Fazakkir. Guarda o ascolta qui i loro ultimi interventi."

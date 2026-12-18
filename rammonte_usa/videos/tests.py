@@ -1275,10 +1275,10 @@ class LanguageToggleTests(TestCase):
             self.assertIn(f'<html lang="{code}" dir="ltr">', self._page(code))
 
     def test_french_translations_are_applied(self):
-        self.assertIn("TÃ©lÃ©charger le MP3", self._page("fr"))
+        self.assertIn("Télécharger le MP3", self._page("fr"))
 
     def test_arabic_translations_are_applied(self):
-        self.assertIn("ØªØ­Ù…ÙŠÙ„ MP3", self._page("ar"))
+        self.assertIn("تحميل MP3", self._page("ar"))
 
     def test_wolof_translations_are_applied(self):
         self.assertIn("Yees MP3", self._page("wo"))
@@ -1291,8 +1291,8 @@ class LanguageToggleTests(TestCase):
         from django.utils import translation
 
         samples = {
-            "fr": "TÃ©lÃ©charger le MP3",
-            "ar": "ØªØ­Ù…ÙŠÙ„ MP3",
+            "fr": "Télécharger le MP3",
+            "ar": "تحميل MP3",
             "wo": "Yees MP3",
         }
         for code, expected in samples.items():
@@ -5347,7 +5347,8 @@ class NavbarSearchTests(TestCase):
 
 
 class YouTubeCardStyleTests(TestCase):
-    """Grid tiles follow YouTube: a bare rounded thumbnail and an avatar line."""
+    """Grid tiles are raised cards: an inset rounded thumbnail on a glass
+    surface, with the avatar caption underneath and always-visible actions."""
 
     def setUp(self):
         self.css = (
@@ -5367,10 +5368,33 @@ class YouTubeCardStyleTests(TestCase):
         start = self.css.index(opening)
         return self.css[start:self.css.index("}", start)]
 
-    def test_cards_are_not_boxes(self):
+    def test_thumbnail_link_stays_transparent_over_the_card_surface(self):
+        # The raised wrap is the surface now: the thumbnail link itself stays
+        # bare, so it never draws a second box around the picture.
         block = self.rule(".video-card {")
         self.assertIn("background: transparent", block)
         self.assertIn("border: none", block)
+
+    def test_the_wrap_is_a_raised_surface(self):
+        block = self.rule(".video-card-wrap {")
+        self.assertIn("border-radius: var(--radius-lg)", block)
+        self.assertIn("box-shadow: var(--shadow-sm)", block)
+        self.assertIn("border: 1px solid var(--glass-border)", block)
+
+    def test_card_actions_are_always_visible(self):
+        # Actions must not wait for a hover that touch devices never send.
+        self.assertNotIn(".video-card-wrap:hover .queue-add-btn", self.css)
+        self.assertIn(".queue-add-btn,", self.css)
+        self.assertIn("min-height: 40px", self.rule(".card-download {"))
+
+
+    def test_the_views_line_uses_icon_stats(self):
+        self.assertIn("video-meta-stats", self.html)
+        self.assertIn("meta-stat", self.html)
+        self.assertIn(".video-meta-stats {", self.css)
+
+    def test_badge_legibility_scrim(self):
+        self.assertIn(".video-thumbnail::after", self.css)
 
     def test_thumbnails_are_rounded_like_youtube(self):
         self.assertIn("border-radius: 12px", self.rule(".video-thumbnail {"))

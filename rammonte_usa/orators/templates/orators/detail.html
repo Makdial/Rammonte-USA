@@ -10,7 +10,10 @@
 
 {% block content %}
 <section class="orator-profile">
-    <img class="orator-profile-photo" src="{% static orator.image_path %}" alt="{{ orator.name }}">
+    <div class="orator-profile-photo">
+        <span class="orator-portrait-fallback" aria-hidden="true">{{ orator.initials }}</span>
+        {% if orator.portrait_url %}<img src="{{ orator.portrait_url }}" alt="{{ orator.name }}" onerror="this.remove()">{% endif %}
+    </div>
     <div class="orator-profile-head">
         <p class="orators-eyebrow">{% trans "Tijaniyya · Senegal" %}</p>
         <h1>{{ orator.name }}</h1>
@@ -18,6 +21,7 @@
         {% if orator.summary %}<p class="orator-summary">{{ orator.summary }}</p>{% endif %}
         <p class="orator-stats">
             <span><strong>{{ video_count }}</strong> {% trans "Videos" %}</span>
+            {% if audio_count %}<span><strong>{{ audio_count }}</strong> {% trans "Audio" %}</span>{% endif %}
             <span><strong>{{ total_views }}</strong> {% trans "views" %}</span>
         </p>
         <div class="orator-profile-actions">
@@ -49,7 +53,7 @@
 {% endif %}
 
 <section class="orator-section" aria-labelledby="oratorVideosTitle">
-    <h2 id="oratorVideosTitle">{% trans "Videos" %}</h2>
+    <h2 id="oratorVideosTitle">{% trans "Video & Audio" %}</h2>
     {% if videos %}
     <form method="get" class="sort-form">
         <label for="videoSort">{% trans "Sort by" %}</label>
