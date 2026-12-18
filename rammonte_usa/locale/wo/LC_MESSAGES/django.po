@@ -2886,5 +2886,8 @@ msgstr "Dii soppi firnde yi."
 msgid "Translations are already being updated."
 msgstr "Dii soppi firnde yi léegi."
 
+msgid "Article language"
+msgstr "Làkku bind bi"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

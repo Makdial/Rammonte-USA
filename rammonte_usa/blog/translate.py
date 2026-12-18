@@ -2,9 +2,12 @@
 
 Uses the same OpenAI setup as subtitle translation (``OPENAI_API_KEY`` +
 ``SUBTITLE_TRANSLATE_MODEL``; set ``BLOG_TRANSLATE_MODEL`` to override).
-Generation runs in a background thread when an article is published or
-edited, so saving never waits on the provider; until a translation is
-ready, readers simply see the original language.
+Translations are generated on demand: the first time a reader opens an
+article in a language it has not been translated into yet, that one
+language is translated and cached in the database, so switching languages
+on the article page (or the site switcher) shows the translation
+immediately from then on. Background scheduling (``schedule_article_translation``)
+is kept for the admin Retranslate action and the backfill command.
 
 Accuracy measures: temperature 0, a faithful-translation system prompt,
 HTML structure/URLs preserved verbatim (only visible text is translated),
@@ -145,8 +148,3 @@ def schedule_article_translation(article_id, *, force=False):
     threading.Thread(target=worker, daemon=True).start()
     return True
 
-
-def schedule_if_live(article, *, force=False):
-    if article.is_live:
-        return schedule_article_translation(article.pk, force=force)
-    return False

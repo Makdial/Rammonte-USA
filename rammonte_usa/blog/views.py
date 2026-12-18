@@ -7,6 +7,7 @@ gates (``core.permissions``) like every other dashboard page.
 """
 
 import json
+import logging
 from xml.sax.saxutils import escape as xml_escape
 
 from django.contrib import messages
@@ -38,7 +39,9 @@ from .models import (
     Tag,
     _new_token,
 )
-from .translate import schedule_article_translation, schedule_if_live
+from .translate import schedule_article_translation, translate_article, translations_enabled
+
+logger = logging.getLogger(__name__)
 
 MAX_COVER_BYTES = 12 * 1024 * 1024
 
@@ -49,6 +52,38 @@ def _live_qs():
         .select_related("author", "category")
         .prefetch_related("tags", "translations")
     )
+
+
+def _display_language(request, article):
+    """The language this reader asked for: an explicit ``?lang=`` on the
+    article page wins, then the site language they switched to."""
+    codes = dict(Article.LANGUAGE_CHOICES)
+    requested = (request.GET.get("lang") or "").strip().lower()
+    if requested in codes:
+        return requested
+    site_language = get_language() or ""
+    return site_language if site_language in codes else article.language
+
+
+def _ensure_translation(article, language):
+    """Generate (once) and cache the translation this reader switched to.
+
+    Runs synchronously for the single requested language so the reader
+    sees the translation immediately; afterwards it is served from the
+    database like any other translation.
+    """
+    if language == article.language or article.translations.filter(language=language).exists():
+        return
+    if not translations_enabled():
+        return
+    try:
+        translate_article(article, languages=[language])
+    except Exception:  # noqa: BLE001 - fall back to the original language
+        logger.exception("On-demand translation of article %s to %s failed", article.pk, language)
+        return
+    cache = getattr(article, "_prefetched_objects_cache", None)
+    if cache:
+        cache.pop("translations", None)
 
 
 def _localize(articles, language=None):
@@ -221,10 +256,14 @@ def _render_detail(request, article, *, preview=False):
             .order_by("-created_at")[: 4 - len(related_videos)]
         )
 
-    # Show the article in the reader's chosen language when a translation
-    # exists; this also drives the reading direction and lang attributes.
-    article.apply_translation(get_language())
-    _localize(related)
+    # Show the article in the reader's chosen language, translating it on
+    # demand the first time anyone switches to that language. This also
+    # drives the reading direction and lang attributes.
+    display_language = _display_language(request, article)
+    if not preview:
+        _ensure_translation(article, display_language)
+    applied_language = article.apply_translation(display_language)
+    _localize(related, display_language)
 
     canonical = article.canonical_url or request.build_absolute_uri(article.get_absolute_url())
     cover = article.cover_display_url
@@ -275,6 +314,11 @@ def _render_detail(request, article, *, preview=False):
             "canonical_url": canonical,
             "og_image": og_image,
             "structured_data": json.dumps(structured),
+            "display_language": applied_language,
+            "language_options": [
+                {"code": code, "label": label, "active": code == applied_language}
+                for code, label in Article.LANGUAGE_CHOICES
+            ],
         },
     )
 
@@ -502,7 +546,6 @@ def article_create(request):
             article.save()
             form.save_m2m()
             _apply_tags(article, form.cleaned_data.get("tags_text", ""))
-            schedule_if_live(article)
             messages.success(request, _("Article saved."))
             return redirect("blog:manage")
     return render(request, "blog/article_form.html", {"form": form, "article": None, "active_tab": "blog"})
@@ -521,7 +564,6 @@ def article_edit(request, slug):
             updated.save()
             form.save_m2m()
             _apply_tags(updated, form.cleaned_data.get("tags_text", ""))
-            schedule_if_live(updated, force=True)
             messages.success(request, _("Article saved."))
             return redirect("blog:manage")
     return render(request, "blog/article_form.html", {"form": form, "article": article, "active_tab": "blog"})
@@ -550,7 +592,6 @@ def article_publish(request, slug):
     if article.publish_at is None or article.publish_at > now:
         article.publish_at = now
     article.save(update_fields=["status", "publish_at", "updated_at"])
-    schedule_article_translation(article.pk, force=True)
     messages.success(request, _("Article published."))
     return redirect("blog:manage")
 
@@ -730,7 +771,6 @@ def my_article_edit(request, slug):
             updated.save()
             form.save_m2m()
             _apply_tags(updated, form.cleaned_data.get("tags_text", ""))
-            schedule_if_live(updated, force=True)
             messages.success(request, _("Article saved."))
             return redirect("blog:my_articles")
     return render(request, "blog/write_form.html", {"form": form, "article": article})

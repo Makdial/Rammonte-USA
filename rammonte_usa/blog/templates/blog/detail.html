@@ -45,6 +45,11 @@
             <span aria-hidden="true">·</span>
             <span>{% blocktrans count n=article.views %}{{ n }} view{% plural %}{{ n }} views{% endblocktrans %}</span>
         </p>
+        {% if not preview %}
+        <nav class="blog-lang-switch" aria-label="{% trans 'Article language' %}">
+            {% for option in language_options %}<a href="?lang={{ option.code }}" class="blog-lang-pill{% if option.active %} is-active{% endif %}" hreflang="{{ option.code }}"{% if option.active %} aria-current="true"{% endif %} title="{{ option.label }}">{{ option.code|upper }}</a>{% endfor %}
+        </nav>
+        {% endif %}
         <div class="blog-article-tools" role="group" aria-label="{% trans 'Reading tools' %}">
             <button type="button" id="fontSmaller" aria-label="{% trans 'Decrease text size' %}">A−</button>
             <button type="button" id="fontBigger" aria-label="{% trans 'Increase text size' %}">A+</button>

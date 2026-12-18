@@ -2934,5 +2934,8 @@ msgstr "يتم تحديث الترجمات الآن."
 msgid "Translations are already being updated."
 msgstr "يتم تحديث الترجمات بالفعل."
 
+msgid "Article language"
+msgstr "لغة المقال"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

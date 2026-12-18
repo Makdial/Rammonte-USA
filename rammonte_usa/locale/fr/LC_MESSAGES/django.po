@@ -2889,5 +2889,8 @@ msgstr "Les traductions sont en cours de mise à jour."
 msgid "Translations are already being updated."
 msgstr "Les traductions sont déjà en cours de mise à jour."
 
+msgid "Article language"
+msgstr "Langue de l'article"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

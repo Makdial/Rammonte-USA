@@ -431,6 +431,31 @@
 }
 .blog-article-meta a { color: inherit; font-weight: 600; text-decoration: none; }
 .blog-article-meta a:hover { color: var(--accent-red); }
+.blog-lang-switch {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+}
+.blog-lang-pill {
+    padding: 5px 13px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.blog-lang-pill:hover { border-color: var(--accent-red); }
+.blog-lang-pill:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 2px; }
+.blog-lang-pill.is-active {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+}
 .blog-article-tools {
     display: flex;
     justify-content: center;
