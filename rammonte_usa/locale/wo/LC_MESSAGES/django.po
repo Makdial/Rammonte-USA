@@ -2784,5 +2784,41 @@ msgstr[1] "%(n)s mel yu ñu leerul yi"
 msgid "Choose a person…"
 msgstr "Tànn nit…"
 
+msgid "Message"
+msgstr "Messagerie"
+
+msgid "Attach a photo"
+msgstr "Yokk nataal"
+
+msgid "Attach a video"
+msgstr "Yokk video"
+
+msgid "Last active"
+msgstr "Jëf bu mujj"
+
+msgid "No one matches that search."
+msgstr "Amul kenn ku mujj wut bii."
+
+msgid "No other users yet. When someone visits the app, they will appear here."
+msgstr "Amul yene jàppale léegi. Bu kenn duggu app bi, dina feeñ fi."
+
+msgid "Search people"
+msgstr "Wut nit ñi"
+
+msgid "Search people…"
+msgstr "Wut nit ñi…"
+
+msgid "Tap a person's name above to start chatting with them."
+msgstr "Natt turu nit kaw ngir tambali wax ak moom."
+
+msgid "Photo"
+msgstr "Nataal"
+
+msgid "That file is not a video."
+msgstr "Fichier bii du video."
+
+msgid "That video is too large (50 MB maximum)."
+msgstr "Video bii mag na lool (50 Mo rekk)."
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

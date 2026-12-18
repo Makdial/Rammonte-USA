@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Messagerie" %} - DMWM USA{% endblock %}
+{% block title %}{% trans "Message" %} - DMWM USA{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/blog.css' %}">
@@ -10,7 +10,7 @@
 
 {% block content %}
 <div class="section-header">
-    <h1>💬 {% trans "Messagerie" %}{% if total_unread %} <span class="badge badge-secondary">{{ total_unread }}</span>{% endif %}</h1>
+    <h1>💬 {% trans "Message" %}{% if total_unread %} <span class="badge badge-secondary">{{ total_unread }}</span>{% endif %}</h1>
     <p class="section-subtitle">{% trans "Private conversations with other members and with the administrators. Messages are erased automatically after two weeks." %}</p>
 </div>
 
@@ -18,27 +18,35 @@
 <p><a class="btn-small btn-outline" href="{% url 'messagerie:admin_inbox' %}">{% trans "All conversations (admin view)" %}</a></p>
 {% endif %}
 
-{% if contacts %}
-<div class="dash-panel messagerie-new">
-    <h2>{% trans "New conversation" %}</h2>
-    <form method="post" action="{% url 'messagerie:new_thread' %}" class="messagerie-new-form">
-        {% csrf_token %}
-        <label class="sr-only" for="contactSelect">{% trans "Choose a person" %}</label>
-        <select id="contactSelect" name="user" class="form-input" required>
-            <option value="">{% trans "Choose a person…" %}</option>
-            {% for contact in contacts %}
-            <option value="{{ contact.id }}">{{ contact.username }}{% if contact.is_online %} — {% trans "online now" %}{% endif %}</option>
-            {% endfor %}
-        </select>
-        <button type="submit" class="blog-btn-primary">{% trans "Start conversation" %}</button>
-    </form>
-    <p class="messagerie-contacts">
+<section class="messagerie-people" aria-labelledby="peopleTitle">
+    <div class="messagerie-people-head">
+        <h2 id="peopleTitle">{% trans "Start a conversation" %}</h2>
+        <label class="messagerie-filter">
+            <span class="sr-only">{% trans "Search people" %}</span>
+            <input type="search" id="peopleFilter" placeholder="{% trans 'Search people…' %}" autocomplete="off">
+        </label>
+    </div>
+    <ul class="messagerie-people-list" id="peopleList">
         {% for contact in contacts %}
-        <span class="messagerie-contact-chip"><span class="messagerie-dot{% if contact.is_online %} is-online{% endif %}" aria-hidden="true"></span>{{ contact.username }}</span>
+        <li>
+            <a class="messagerie-person" href="{% url 'messagerie:start' contact.id %}" data-name="{{ contact.username|lower }}">
+                <span class="blog-avatar" aria-hidden="true">{{ contact.username|slice:":1"|upper }}</span>
+                <span class="messagerie-person-text">
+                    <span class="messagerie-person-name">{{ contact.username }}</span>
+                    <span class="messagerie-person-status">
+                        <span class="messagerie-dot{% if contact.is_online %} is-online{% endif %}" aria-hidden="true"></span>
+                        {% if contact.is_online %}{% trans "online now" %}{% elif contact.last_seen_at %}{% trans "Last active" %} {{ contact.last_seen_at|date:"M d, H:i" }}{% endif %}
+                    </span>
+                </span>
+                <span class="messagerie-person-cta">{% trans "Message" %} →</span>
+            </a>
+        </li>
+        {% empty %}
+        <li class="messagerie-people-empty">{% trans "No other users yet. When someone visits the app, they will appear here." %}</li>
         {% endfor %}
-    </p>
-</div>
-{% endif %}
+    </ul>
+    <p class="messagerie-people-empty" id="peopleNoMatch" hidden>{% trans "No one matches that search." %}</p>
+</section>
 
 <h2 class="dash-section-title">{% trans "Your conversations" %}</h2>
 {% if rows %}
@@ -62,7 +70,28 @@
 {% else %}
 <div class="empty-state blog-empty">
     <h2>{% trans "No conversations yet" %}</h2>
-    <p>{% trans "Start one above — with another member or with an administrator." %}</p>
+    <p>{% trans "Tap a person's name above to start chatting with them." %}</p>
 </div>
 {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var filter = document.getElementById("peopleFilter");
+    var list = document.getElementById("peopleList");
+    var noMatch = document.getElementById("peopleNoMatch");
+    if (!filter || !list) return;
+    filter.addEventListener("input", function () {
+        var q = filter.value.trim().toLowerCase();
+        var visible = 0;
+        list.querySelectorAll(".messagerie-person").forEach(function (row) {
+            var match = !q || (row.dataset.name || "").indexOf(q) !== -1;
+            row.parentElement.hidden = !match;
+            if (match) visible++;
+        });
+        noMatch.hidden = visible > 0;
+    });
+})();
+</script>
 {% endblock %}

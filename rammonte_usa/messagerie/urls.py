@@ -7,6 +7,7 @@ app_name = "messagerie"
 urlpatterns = [
     path("", views.inbox, name="inbox"),
     path("new/", views.new_thread, name="new_thread"),
+    path("new/<int:user_id>/", views.start_conversation, name="start"),
     path("admin/", views.admin_inbox, name="admin_inbox"),
     path("<int:pk>/", views.thread_detail, name="thread"),
     path("<int:pk>/send/", views.send_message, name="send"),

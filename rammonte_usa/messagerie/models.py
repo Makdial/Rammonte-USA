@@ -9,7 +9,6 @@ resets itself every two weeks.
 
 from django.conf import settings
 from django.db import models
-from django.db.models import Count
 from django.utils import timezone
 
 from videos import r2_storage
@@ -53,14 +52,22 @@ class Thread(models.Model):
 
     @classmethod
     def direct_between(cls, user_a, user_b):
-        """The existing two-person thread for a pair, if there is one."""
-        return (
+        """The existing two-person thread for a pair, if there is one.
+
+        Checked in Python rather than with a Count annotation: annotating
+        over the same joins used by the two filters miscounts participants
+        and never matches, which created a duplicate thread on every tap.
+        """
+        pair = {user_a.pk, user_b.pk}
+        candidates = (
             cls.objects.filter(participants=user_a)
             .filter(participants=user_b)
-            .annotate(participant_count=Count("participants", distinct=True))
-            .filter(participant_count=2)
-            .first()
+            .prefetch_related("participants")
         )
+        for thread in candidates:
+            if {u.pk for u in thread.participants.all()} == pair:
+                return thread
+        return None
 
     @classmethod
     def purge_old(cls, days=RETENTION_DAYS):
@@ -70,7 +77,11 @@ class Thread(models.Model):
         """
         cutoff = timezone.now() - timezone.timedelta(days=days)
         old = Message.objects.filter(created_at__lt=cutoff)
-        audio_paths = [p for p in old.exclude(audio_file_id="").values_list("audio_file_id", flat=True)]
+        audio_paths = list(
+            old.exclude(audio_file_id="").values_list("audio_file_id", flat=True)
+        ) + list(old.exclude(image_file_id="").values_list("image_file_id", flat=True)) + list(
+            old.exclude(video_file_id="").values_list("video_file_id", flat=True)
+        )
         messages_deleted, _ = old.delete()
         for path in audio_paths:
             try:
@@ -89,6 +100,10 @@ class Message(models.Model):
     body = models.TextField(blank=True, max_length=2000)
     audio_file_id = models.CharField(max_length=200, blank=True, default="")
     audio_url = models.URLField(max_length=500, blank=True, default="")
+    image_file_id = models.CharField(max_length=200, blank=True, default="")
+    image_url = models.URLField(max_length=500, blank=True, default="")
+    video_file_id = models.CharField(max_length=200, blank=True, default="")
+    video_url = models.URLField(max_length=500, blank=True, default="")
     link_url = models.URLField(max_length=500, blank=True, default="")
     link_title = models.CharField(max_length=200, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -103,12 +118,21 @@ class Message(models.Model):
     def audio_display_url(self):
         return r2_storage.resolve_url(self.audio_file_id, self.audio_url)
 
+    @property
+    def image_display_url(self):
+        return r2_storage.resolve_url(self.image_file_id, self.image_url)
+
+    @property
+    def video_display_url(self):
+        return r2_storage.resolve_url(self.video_file_id, self.video_url)
+
     def delete_stored_audio(self):
-        if self.audio_file_id:
-            try:
-                r2_storage.delete_file(self.audio_file_id)
-            except Exception:  # noqa: BLE001
-                pass
+        for file_id in (self.audio_file_id, self.image_file_id, self.video_file_id):
+            if file_id:
+                try:
+                    r2_storage.delete_file(file_id)
+                except Exception:  # noqa: BLE001
+                    pass
 
 
 class ReadMark(models.Model):

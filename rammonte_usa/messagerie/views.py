@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 
 from django.contrib import messages
 from django.contrib.auth.models import User
+from django.db.models import F, Max
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -25,25 +26,24 @@ from videos.r2_storage import StorageError
 from .models import RETENTION_DAYS, Message, Thread
 
 MAX_AUDIO_BYTES = 25 * 1024 * 1024
+MAX_PHOTO_BYTES = 12 * 1024 * 1024
+MAX_VIDEO_BYTES = 50 * 1024 * 1024
 AUDIO_EXTENSIONS = {".mp3", ".wav", ".ogg", ".oga", ".m4a", ".webm", ".aac", ".opus"}
+VIDEO_EXTENSIONS = {".mp4", ".webm", ".mov", ".m4v", ".ogg"}
 
 
 def _contacts_for(request):
-    """People this user may start a conversation with.
+    """People this user may start a conversation with: everyone else.
 
-    Signed-in members see other members and administrators; guest
-    visitors (the usual kind of account here) see the administrators, so
-    they can reach the team without a directory of throwaway guest
-    accounts.
+    Any two visitors can message each other (guests included — they are
+    the site's ordinary users), most recently active first so the people
+    actually around are at the top.
     """
-    users = (
+    return list(
         User.objects.exclude(pk=request.user.pk)
-        .filter(profile__is_guest=False)
-        .order_by("username")
+        .annotate(last_seen_at=Max("presence__last_seen"))
+        .order_by(F("last_seen_at").desc(nulls_last=True), "username")[:100]
     )
-    if get_profile(request.user).is_guest:
-        return [user for user in users if user_can_write(user)]
-    return list(users)
 
 
 def _online_user_ids():
@@ -58,6 +58,10 @@ def _online_user_ids():
 def _preview(message):
     if message.body:
         return message.body[:90]
+    if message.image_file_id:
+        return "📷 " + _("Photo")
+    if message.video_file_id:
+        return "🎥 " + _("Video")
     if message.audio_file_id:
         return "🎤 " + _("Audio message")
     if message.link_url:
@@ -130,6 +134,23 @@ def new_thread(request):
 
 
 @login_required
+def start_conversation(request, user_id):
+    """Open (or create) the direct conversation with one person.
+
+    A plain link from the people list — tapping a person lands straight
+    in the conversation, with no form to get wrong.
+    """
+    if int(user_id) == request.user.pk:
+        return redirect("messagerie:inbox")
+    other = get_object_or_404(User, pk=user_id)
+    thread = Thread.direct_between(request.user, other)
+    if thread is None:
+        thread = Thread.objects.create()
+        thread.participants.add(request.user, other)
+    return redirect("messagerie:thread", pk=thread.pk)
+
+
+@login_required
 def thread_detail(request, pk):
     thread = get_object_or_404(Thread.objects.prefetch_related("participants"), pk=pk)
     if not _can_access(request, thread):
@@ -190,8 +211,41 @@ def send_message(request, pk):
             messages.error(request, str(exc))
             return redirect("messagerie:thread", pk=pk)
 
-    if not body and not link_url and not audio_result:
-        messages.error(request, _("Write a message, record audio, or add a link first."))
+    photo_result = None
+    photo = request.FILES.get("photo")
+    if photo:
+        if photo.size and photo.size > MAX_PHOTO_BYTES:
+            messages.error(request, _("That picture is too large. Please choose a smaller one."))
+            return redirect("messagerie:thread", pk=pk)
+        raw_photo = photo.read()
+        if not raw_photo or not r2_storage.is_image(raw_photo):
+            messages.error(request, _("That file is not a picture the site can show. Please choose a JPEG or PNG image."))
+            return redirect("messagerie:thread", pk=pk)
+        try:
+            photo_result = r2_storage.upload_thumbnail(raw_photo, photo.name or "photo", folder="messagerie")
+        except StorageError as exc:
+            messages.error(request, str(exc))
+            return redirect("messagerie:thread", pk=pk)
+
+    video_result = None
+    video = request.FILES.get("video")
+    if video:
+        suffix = Path(video.name or "").suffix.lower()
+        content_type = (video.content_type or "").lower()
+        if suffix not in VIDEO_EXTENSIONS and not content_type.startswith("video/"):
+            messages.error(request, _("That file is not a video."))
+            return redirect("messagerie:thread", pk=pk)
+        if video.size and video.size > MAX_VIDEO_BYTES:
+            messages.error(request, _("That video is too large (50 MB maximum)."))
+            return redirect("messagerie:thread", pk=pk)
+        try:
+            video_result = r2_storage.upload_video(video.read(), video.name or "video.mp4", folder="messagerie")
+        except StorageError as exc:
+            messages.error(request, str(exc))
+            return redirect("messagerie:thread", pk=pk)
+
+    if not body and not link_url and not audio_result and not photo_result and not video_result:
+        messages.error(request, _("Write a message, record audio, attach a photo or video, or add a link first."))
         return redirect("messagerie:thread", pk=pk)
 
     if user_can_write(request.user) and not thread.participants.filter(pk=request.user.pk).exists():
@@ -205,6 +259,10 @@ def send_message(request, pk):
         link_title=link_title if link_url else "",
         audio_file_id=audio_result["path"] if audio_result else "",
         audio_url=audio_result["url"] if audio_result else "",
+        image_file_id=photo_result["path"] if photo_result else "",
+        image_url=photo_result["url"] if photo_result else "",
+        video_file_id=video_result["path"] if video_result else "",
+        video_url=video_result["url"] if video_result else "",
     )
     Thread.objects.filter(pk=thread.pk).update(updated_at=timezone.now())
     return redirect("messagerie:thread", pk=pk)
@@ -230,6 +288,8 @@ def poll_messages(request, pk):
             "mine": msg.sender_id == request.user.pk,
             "body": msg.body,
             "audio_url": msg.audio_display_url,
+            "image_url": msg.image_display_url,
+            "video_url": msg.video_display_url,
             "link_url": msg.link_url,
             "link_title": msg.link_title,
             "created_at": msg.created_at.isoformat(),

@@ -2832,5 +2832,41 @@ msgstr[5] "%(n)s رسالة غير مقروءة"
 msgid "Choose a person…"
 msgstr "اختر شخصًا…"
 
+msgid "Message"
+msgstr "المراسلة"
+
+msgid "Attach a photo"
+msgstr "أرفق صورة"
+
+msgid "Attach a video"
+msgstr "أرفق فيديو"
+
+msgid "Last active"
+msgstr "آخر نشاط"
+
+msgid "No one matches that search."
+msgstr "لا أحد يطابق هذا البحث."
+
+msgid "No other users yet. When someone visits the app, they will appear here."
+msgstr "لا مستخدمون آخرون بعد. عندما يزور أحدهم التطبيق سيظهر هنا."
+
+msgid "Search people"
+msgstr "بحث عن أشخاص"
+
+msgid "Search people…"
+msgstr "بحث عن أشخاص…"
+
+msgid "Tap a person's name above to start chatting with them."
+msgstr "انقر على اسم شخص أعلاه لبدء المحادثة معه."
+
+msgid "Photo"
+msgstr "صورة"
+
+msgid "That file is not a video."
+msgstr "هذا الملف ليس فيديو."
+
+msgid "That video is too large (50 MB maximum)."
+msgstr "هذا الفيديو كبير جدًا (50 ميغابايت كحد أقصى)."
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

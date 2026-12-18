@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{{ other.username }} - {% trans "Messagerie" %} - DMWM USA{% endblock %}
+{% block title %}{{ other.username }} - {% trans "Message" %} - DMWM USA{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/blog.css' %}">
@@ -25,9 +25,15 @@
         <div class="messagerie-bubble">
             <p class="messagerie-msg-meta"><strong>{{ message.sender.username }}</strong> · <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"M d, H:i" }}</time></p>
             {% if message.body %}<p class="messagerie-body">{{ message.body|linebreaksbr }}</p>{% endif %}
+            {% if message.image_file_id %}<a href="{{ message.image_display_url }}" target="_blank" rel="noopener"><img class="messagerie-photo" src="{{ message.image_display_url }}" alt="" loading="lazy"></a>{% endif %}
+            {% if message.video_file_id %}<video class="messagerie-video" controls preload="metadata" playsinline src="{{ message.video_display_url }}"></video>{% endif %}
             {% if message.audio_file_id %}<audio controls preload="metadata" src="{{ message.audio_display_url }}"></audio>{% endif %}
             {% if message.link_url %}
+            {% if message.link_url|slice:":1" == "/" or "dmwmusa.com" in message.link_url %}
+            <a class="messagerie-link-card" href="{{ message.link_url }}">
+            {% else %}
             <a class="messagerie-link-card" href="{{ message.link_url }}" target="_blank" rel="noopener">
+            {% endif %}
                 <span class="messagerie-link-title">{{ message.link_title|default:message.link_url }}</span>
                 <span class="messagerie-link-url">{{ message.link_url }}</span>
             </a>
@@ -52,20 +58,28 @@
 
     <div class="messagerie-send-extras">
         <label>
-            <span>{% trans "Add a link (video, article…)" %}</span>
+            <span>📷 {% trans "Attach a photo" %}</span>
+            <input type="file" name="photo" accept="image/*">
+        </label>
+        <label>
+            <span>🎥 {% trans "Attach a video" %}</span>
+            <input type="file" name="video" accept="video/*">
+        </label>
+        <label>
+            <span>🎤 {% trans "Or attach an audio recording" %}</span>
+            <input type="file" name="audio" id="audioInput" accept="audio/*">
+        </label>
+        <button type="button" id="recordBtn" class="btn-small btn-outline">🎤 {% trans "Record audio" %}</button>
+        <span id="recordStatus" role="status"></span>
+        <audio id="recordPreview" controls hidden></audio>
+        <label>
+            <span>🔗 {% trans "Add a link (video, article…)" %}</span>
             <input type="url" name="link_url" placeholder="https://…">
         </label>
         <label>
             <span>{% trans "Link title (optional)" %}</span>
             <input type="text" name="link_title">
         </label>
-        <label>
-            <span>{% trans "Or attach an audio recording" %}</span>
-            <input type="file" name="audio" id="audioInput" accept="audio/*">
-        </label>
-        <button type="button" id="recordBtn" class="btn-small btn-outline">🎤 {% trans "Record audio" %}</button>
-        <span id="recordStatus" role="status"></span>
-        <audio id="recordPreview" controls hidden></audio>
     </div>
 
     <button type="submit" class="blog-btn-primary">{% trans "Send" %}</button>
@@ -103,6 +117,28 @@
             p.textContent = data.body;
             bubble.appendChild(p);
         }
+        if (data.image_url) {
+            var photoLink = document.createElement("a");
+            photoLink.href = data.image_url;
+            photoLink.target = "_blank";
+            photoLink.rel = "noopener";
+            var img = document.createElement("img");
+            img.className = "messagerie-photo";
+            img.src = data.image_url;
+            img.alt = "";
+            img.loading = "lazy";
+            photoLink.appendChild(img);
+            bubble.appendChild(photoLink);
+        }
+        if (data.video_url) {
+            var video = document.createElement("video");
+            video.className = "messagerie-video";
+            video.controls = true;
+            video.preload = "metadata";
+            video.playsInline = true;
+            video.src = data.video_url;
+            bubble.appendChild(video);
+        }
         if (data.audio_url) {
             var audio = document.createElement("audio");
             audio.controls = true;
@@ -114,8 +150,8 @@
             var link = document.createElement("a");
             link.className = "messagerie-link-card";
             link.href = data.link_url;
-            link.target = "_blank";
-            link.rel = "noopener";
+            var internal = data.link_url.charAt(0) === "/" || data.link_url.indexOf("dmwmusa.com") !== -1;
+            if (!internal) { link.target = "_blank"; link.rel = "noopener"; }
             var lt = document.createElement("span");
             lt.className = "messagerie-link-title";
             lt.textContent = data.link_title || data.link_url;

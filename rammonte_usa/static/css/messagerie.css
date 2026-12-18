@@ -156,3 +156,72 @@
 }
 #recordStatus { color: var(--text-secondary, #888); font-size: 0.88rem; }
 #recordBtn[disabled], #recordBtn.is-recording { background: var(--accent-red); color: #fff; }
+
+/* People picker + composer polish */
+.messagerie-people { margin-bottom: 30px; }
+.messagerie-people-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.messagerie-people-head h2 { font-size: 1.2rem; margin: 0; }
+.messagerie-filter input {
+    padding: 9px 14px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: inherit;
+    font: inherit;
+    min-width: 210px;
+}
+.messagerie-people-list { list-style: none; display: grid; gap: 8px; }
+.messagerie-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, var(--glass-bg-strong), var(--glass-bg));
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+.messagerie-person:hover { transform: translateY(-2px); border-color: rgba(139, 92, 246, 0.5); }
+.messagerie-person:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 2px; }
+.messagerie-person-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.messagerie-person-name { font-weight: 700; overflow-wrap: anywhere; }
+.messagerie-person-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary, #888);
+    font-size: 0.82rem;
+}
+.messagerie-person-cta { color: var(--accent-red); font-weight: 700; font-size: 0.9rem; flex: none; }
+.messagerie-people-empty { color: var(--text-secondary, #888); padding: 10px 2px; }
+
+.messagerie-send {
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, var(--glass-bg-strong), var(--glass-bg));
+}
+.messagerie-photo {
+    display: block;
+    max-width: 320px;
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 4px;
+}
+.messagerie-video {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    margin-top: 4px;
+    background: #000;
+}

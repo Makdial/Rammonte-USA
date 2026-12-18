@@ -2787,5 +2787,41 @@ msgstr[1] "%(n)s messages non lus"
 msgid "Choose a person…"
 msgstr "Choisissez une personne…"
 
+msgid "Message"
+msgstr "Messagerie"
+
+msgid "Attach a photo"
+msgstr "Joindre une photo"
+
+msgid "Attach a video"
+msgstr "Joindre une vidéo"
+
+msgid "Last active"
+msgstr "Dernière activité"
+
+msgid "No one matches that search."
+msgstr "Personne ne correspond à cette recherche."
+
+msgid "No other users yet. When someone visits the app, they will appear here."
+msgstr "Pas encore d'autres utilisateurs. Quand quelqu'un visitera l'application, il apparaîtra ici."
+
+msgid "Search people"
+msgstr "Rechercher des personnes"
+
+msgid "Search people…"
+msgstr "Rechercher des personnes…"
+
+msgid "Tap a person's name above to start chatting with them."
+msgstr "Touchez le nom d'une personne ci-dessus pour commencer à discuter avec elle."
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "That file is not a video."
+msgstr "Ce fichier n'est pas une vidéo."
+
+msgid "That video is too large (50 MB maximum)."
+msgstr "Cette vidéo est trop volumineuse (50 Mo maximum)."
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."
