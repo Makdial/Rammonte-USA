@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Category order" %} - Rammonte USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social.css' %}">
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Order videos in categories" %}</h1>
+    <p class="section-subtitle">
+        {% trans "Pick a category or subcategory, drag its videos into the order visitors see there, then save." %}
+    </p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+{% if categories %}
+<form method="get" action="{% url 'dashboard:category_video_order' %}" class="order-scope-form">
+    <label for="orderScope">{% trans "Category or subcategory" %}</label>
+    <select id="orderScope" name="scope" class="form-input">
+        {% for category in categories %}
+        <optgroup label="{{ category.name }}">
+            <option value="category-{{ category.id }}"{% if scope_kind == 'category' and scope.pk == category.id %} selected{% endif %}>{{ category.name }}</option>
+            {% for subcategory in category.subcategories.all %}
+            <option value="subcategory-{{ subcategory.id }}"{% if scope_kind == 'subcategory' and scope.pk == subcategory.id %} selected{% endif %}>{{ subcategory.name }}</option>
+            {% endfor %}
+        </optgroup>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn-small">{% trans "Show" %}</button>
+</form>
+{% endif %}
+
+{% if videos %}
+{% if can_write %}
+<div class="order-toolbar">
+    <span class="dash-hint">{% trans "Drag a row, or use the arrows, then save." %}</span>
+    <button type="button" class="btn-small" id="saveOrderBtn" disabled>
+        {% trans "Save order" %}
+    </button>
+    <span class="order-status" id="orderStatus" role="status" aria-live="polite"></span>
+</div>
+{% endif %}
+
+<ol class="order-list" id="orderList">
+    {% for video in videos %}
+    <li class="order-item" data-id="{{ video.id }}"{% if can_write %} draggable="true"{% endif %}>
+        <span class="order-handle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg>
+        </span>
+        <span class="order-index">{{ forloop.counter }}</span>
+        <span class="order-thumb">
+            {% if video.display_thumbnail_url %}
+            <img src="{{ video.display_thumbnail_url }}" alt="">
+            {% elif video.is_audio_only %}
+            <span class="order-thumb-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            </span>
+            {% else %}
+            <span class="order-thumb-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+            </span>
+            {% endif %}
+        </span>
+        <span class="order-title">
+            <a href="{% url 'videos:detail' video.id %}">{{ video.title }}</a>
+            <span class="order-meta">
+                {{ video.user.username }} ·
+                {% if video.is_audio_only %}{% trans "Audio" %}{% else %}{% trans "Video" %}{% endif %}
+            </span>
+        </span>
+        {% if can_write %}
+        <span class="order-actions">
+            <button type="button" class="btn-small btn-outline order-move" data-move="up"
+                    title="{% trans 'Move up' %}" aria-label="{% trans 'Move up' %}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <button type="button" class="btn-small btn-outline order-move" data-move="down"
+                    title="{% trans 'Move down' %}" aria-label="{% trans 'Move down' %}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+        </span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ol>
+{% elif scope %}
+<div class="empty-state">
+    <h2>{% trans "No videos here yet." %}</h2>
+    <p>{% trans "Videos assigned to this category or subcategory will appear here." %}</p>
+</div>
+{% else %}
+<div class="empty-state">
+    <h2>{% trans "Nothing to arrange yet" %}</h2>
+    <p>{% trans "Create a category first, then arrange its videos here." %}</p>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if can_write and videos %}
+<script>
+const ORDER_SAVE_URL = "{% url 'dashboard:category_video_order_save' %}";
+const orderCsrf = '{{ csrf_token }}';
+const orderList = document.getElementById("orderList");
+const saveOrderBtn = document.getElementById("saveOrderBtn");
+const orderStatus = document.getElementById("orderStatus");
+
+function refreshNumbers() {
+    orderList.querySelectorAll(".order-item").forEach((item, index) => {
+        const badge = item.querySelector(".order-index");
+        if (badge) badge.textContent = index + 1;
+    });
+}
+
+function markDirty() {
+    refreshNumbers();
+    if (saveOrderBtn) saveOrderBtn.disabled = false;
+    if (orderStatus) orderStatus.textContent = "";
+}
+
+orderList.addEventListener("click", (event) => {
+    const button = event.target.closest(".order-move");
+    if (!button) return;
+    const item = button.closest(".order-item");
+    if (button.dataset.move === "up" && item.previousElementSibling) {
+        orderList.insertBefore(item, item.previousElementSibling);
+    } else if (button.dataset.move === "down" && item.nextElementSibling) {
+        orderList.insertBefore(item.nextElementSibling, item);
+    }
+    markDirty();
+});
+
+let dragged = null;
+
+orderList.addEventListener("dragstart", (event) => {
+    const item = event.target.closest(".order-item");
+    if (!item) return;
+    dragged = item;
+    item.classList.add("dragging");
+    event.dataTransfer.effectAllowed = "move";
+});
+
+orderList.addEventListener("dragend", () => {
+    if (dragged) dragged.classList.remove("dragging");
+    dragged = null;
+    markDirty();
+});
+
+orderList.addEventListener("dragover", (event) => {
+    if (!dragged) return;
+    event.preventDefault();
+    const after = [...orderList.querySelectorAll(".order-item:not(.dragging)")]
+        .find((item) => event.clientY < item.getBoundingClientRect().top + item.offsetHeight / 2);
+    if (after) {
+        orderList.insertBefore(dragged, after);
+    } else {
+        orderList.appendChild(dragged);
+    }
+});
+
+saveOrderBtn.addEventListener("click", () => {
+    const ids = [...orderList.querySelectorAll(".order-item")].map((item) => item.dataset.id);
+    saveOrderBtn.disabled = true;
+    fetch(ORDER_SAVE_URL, {
+        method: "POST",
+        headers: { "X-CSRFToken": orderCsrf, "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "{{ scope_kind }}", id: {{ scope.pk }}, ids: ids }),
+    })
+        .then((r) => r.json())
+        .then((data) => {
+            if (data.success) {
+                orderStatus.textContent = data.message || "{% trans 'Order saved.' %}";
+                orderStatus.classList.add("ok");
+            } else {
+                orderStatus.textContent = data.error || "{% trans 'Failed.' %}";
+                orderStatus.classList.remove("ok");
+                saveOrderBtn.disabled = false;
+            }
+        })
+        .catch(() => {
+            orderStatus.textContent = "{% trans 'Failed.' %}";
+            orderStatus.classList.remove("ok");
+            saveOrderBtn.disabled = false;
+        });
+});
+</script>
+{% endif %}
+{% endblock %}

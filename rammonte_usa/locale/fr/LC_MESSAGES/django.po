@@ -2018,3 +2018,24 @@ msgstr "Dernières vidéos et audios"
 
 msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
 msgstr "Les voix derrière les enseignements et les discours conservés sur Fazakkir. Regardez ou écoutez leurs dernières interventions dès ici."
+
+msgid "Category order"
+msgstr "Ordre par catégorie"
+
+msgid "Order videos in categories"
+msgstr "Classer les vidéos par catégorie"
+
+msgid "Pick a category or subcategory, drag its videos into the order visitors see there, then save."
+msgstr "Choisissez une catégorie ou une sous-catégorie, glissez ses vidéos dans l'ordre où les visiteurs les verront, puis enregistrez."
+
+msgid "Category or subcategory"
+msgstr "Catégorie ou sous-catégorie"
+
+msgid "No videos here yet."
+msgstr "Aucune vidéo ici pour le moment."
+
+msgid "Videos assigned to this category or subcategory will appear here."
+msgstr "Les vidéos attribuées à cette catégorie ou sous-catégorie apparaîtront ici."
+
+msgid "Create a category first, then arrange its videos here."
+msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

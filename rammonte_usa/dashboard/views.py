@@ -31,7 +31,15 @@ from videos.audio_tasks import (
     start_audio_sweep,
 )
 from orators.models import Orator
-from videos.models import Category, Comment, SubCategory, Video
+from videos.models import (
+    Category,
+    Comment,
+    SubCategory,
+    Video,
+    VideoCategoryOrder,
+    VideoSubcategoryOrder,
+    apply_scope_order,
+)
 from videos.sorting import apply_sort, sort_options
 from videos.transcription import (
     audio_sweep_status as subtitle_sweep_status,
@@ -751,6 +759,130 @@ def video_order_save(request):
             if video.position != index:
                 video.position = index
                 video.save(update_fields=["position"])
+
+    return JsonResponse(
+        {"success": True, "count": len(ordered), "message": _("Order saved.")}
+    )
+
+
+def _category_order_scope(request):
+    """Resolve ``?scope=category-<id>|subcategory-<id>`` to (kind, object).
+
+    Falls back to the first category (in display order) so the page opens
+    on something arrangeable; ``(None, None)`` when no category exists yet.
+    """
+    raw = (request.GET.get("scope") or "").strip()
+    kind, _, raw_id = raw.partition("-")
+    scope = None
+    if raw_id.isdigit():
+        if kind == "category":
+            scope = Category.objects.filter(pk=int(raw_id)).first()
+            kind = "category" if scope else ""
+        elif kind == "subcategory":
+            scope = SubCategory.objects.select_related("category").filter(
+                pk=int(raw_id)
+            ).first()
+            kind = "subcategory" if scope else ""
+    if scope is None:
+        scope = Category.objects.order_by("order", "name").first()
+        kind = "category" if scope else ""
+    return (kind, scope) if scope else (None, None)
+
+
+def _scope_videos(kind, scope):
+    """The scope's videos, already in the order visitors see them."""
+    if kind == "category":
+        return apply_scope_order(
+            Video.objects.filter(categories=scope).distinct(),
+            VideoCategoryOrder,
+            category=scope,
+        )
+    return apply_scope_order(
+        Video.objects.filter(subcategories=scope).distinct(),
+        VideoSubcategoryOrder,
+        subcategory=scope,
+    )
+
+
+@read_required
+def category_video_order(request):
+    """Let an administrator arrange a category's or subcategory's videos.
+
+    Each scope keeps its own order (see ``VideoCategoryOrder``), so what is
+    arranged here is what visitors see on that category page — the home
+    page order is untouched.
+    """
+    kind, scope = _category_order_scope(request)
+    videos = list(_scope_videos(kind, scope)) if scope else []
+    return render(
+        request,
+        "dashboard/category_order.html",
+        {
+            "videos": videos,
+            "total_videos": len(videos),
+            "scope_kind": kind,
+            "scope": scope,
+            "scope_value": f"{kind}-{scope.pk}" if scope else "",
+            "categories": Category.objects.order_by("order", "name").prefetch_related(
+                "subcategories"
+            ),
+            "active_tab": "category_order",
+        },
+    )
+
+
+@write_required
+@require_POST
+def category_video_order_save(request):
+    """Store the order dropped on the category-order page for one scope."""
+    try:
+        payload = json.loads(request.body or "{}")
+    except (TypeError, ValueError):
+        payload = None
+
+    if not isinstance(payload, dict):
+        return JsonResponse(
+            {"success": False, "error": _("Nothing to reorder.")}, status=400
+        )
+
+    kind = payload.get("kind")
+    scope = None
+    if kind == "category":
+        scope = Category.objects.filter(pk=payload.get("id")).first()
+        order_model, scope_field = VideoCategoryOrder, "category"
+        in_scope = Video.objects.filter(categories=scope) if scope else None
+    elif kind == "subcategory":
+        scope = SubCategory.objects.filter(pk=payload.get("id")).first()
+        order_model, scope_field = VideoSubcategoryOrder, "subcategory"
+        in_scope = Video.objects.filter(subcategories=scope) if scope else None
+    if scope is None or not isinstance(payload.get("ids"), list) or not payload["ids"]:
+        return JsonResponse(
+            {"success": False, "error": _("Nothing to reorder.")}, status=400
+        )
+
+    # Only videos that really are in this scope may be numbered, each at
+    # most once — the same guard as the home-order save.
+    by_id = {str(video.id): video for video in in_scope}
+    ordered = []
+    seen = set()
+    for raw in payload["ids"]:
+        key = str(raw)
+        if key in by_id and key not in seen:
+            seen.add(key)
+            ordered.append(by_id[key])
+
+    if not ordered:
+        return JsonResponse(
+            {"success": False, "error": _("Nothing to reorder.")}, status=400
+        )
+
+    with transaction.atomic():
+        for index, video in enumerate(ordered, start=1):
+            order_model.objects.update_or_create(
+                video=video,
+                **{scope_field: scope},
+                defaults={"position": index},
+            )
 
     return JsonResponse(
         {"success": True, "count": len(ordered), "message": _("Order saved.")}

@@ -2015,3 +2015,24 @@ msgstr "Video ak audio bu bees yi"
 
 msgid "The voices behind the teachings and speeches preserved on Fazakkir. Watch or listen to their latest talks right from here."
 msgstr "Xel yi ginaw jàng yi ak wax yi ñu denc ca Fazakkir. Xool wala dégg seen wax bu bees yi fi rek."
+
+msgid "Category order"
+msgstr "Xeetu xeet yi"
+
+msgid "Order videos in categories"
+msgstr "Xeet video yi ci xeet yi"
+
+msgid "Pick a category or subcategory, drag its videos into the order visitors see there, then save."
+msgstr "Tànn xeet wala xeet bu ndaw, yékati video yi ci turu yaal xool, denc."
+
+msgid "Category or subcategory"
+msgstr "Xeet wala xeet bu ndaw"
+
+msgid "No videos here yet."
+msgstr "Amul video fi léegi"
+
+msgid "Videos assigned to this category or subcategory will appear here."
+msgstr "Video yu ñu jox xeet wala xeet bu ndaw bi dina feeñ fi."
+
+msgid "Create a category first, then arrange its videos here."
+msgstr "Sos xeet jiitu, xeet video yi fi."

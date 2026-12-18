@@ -38,7 +38,10 @@ from .models import (
     SubCategory,
     SubtitleTrack,
     Video,
+    VideoCategoryOrder,
     VideoLike,
+    VideoSubcategoryOrder,
+    apply_scope_order,
 )
 from .sorting import apply_sort, normalize_sort, sort_options
 from .r2_storage import (
@@ -220,6 +223,19 @@ def video_list(request, category_slug=None, subcategory_slug=None):
         if category_slug
         else SubCategory.objects.none()
     )
+
+    # The default ("featured") listing is the order an administrator
+    # arranged in the dashboard for this category/subcategory; an explicit
+    # sort chosen by the visitor still overrides it via apply_sort.
+    if subcategory_slug:
+        scope_filter = {"subcategory__slug": subcategory_slug}
+        if category_slug:
+            scope_filter["subcategory__category__slug"] = category_slug
+        videos = apply_scope_order(videos, VideoSubcategoryOrder, **scope_filter)
+    elif category_slug:
+        videos = apply_scope_order(
+            videos, VideoCategoryOrder, category__slug=category_slug
+        )
 
     videos, sort_key = apply_sort(videos, request.GET.get("sort"))
 

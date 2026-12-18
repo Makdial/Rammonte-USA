@@ -299,6 +299,84 @@ class Video(models.Model):
                 logger.warning("Could not remove R2 object %r", path, exc_info=True)
 
 
+class VideoCategoryOrder(models.Model):
+    """A video's arranged position inside one category.
+
+    Separate from ``Video.position`` (the home-page order) because one video
+    can belong to several categories and must be able to sit in a different
+    place in each. Administrators number these on the dashboard's
+    "Category order" page; a video with no row here is unarranged in that
+    category and sorts by the home-page fallback (see
+    :func:`apply_scope_order`).
+    """
+
+    video = models.ForeignKey(
+        Video, on_delete=models.CASCADE, related_name="category_order_rows"
+    )
+    category = models.ForeignKey(
+        Category, on_delete=models.CASCADE, related_name="video_order_rows"
+    )
+    position = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["video", "category"],
+                name="unique_video_category_order",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.video} in {self.category}: {self.position}"
+
+
+class VideoSubcategoryOrder(models.Model):
+    """A video's arranged position inside one subcategory (see
+    :class:`VideoCategoryOrder`)."""
+
+    video = models.ForeignKey(
+        Video, on_delete=models.CASCADE, related_name="subcategory_order_rows"
+    )
+    subcategory = models.ForeignKey(
+        SubCategory, on_delete=models.CASCADE, related_name="video_order_rows"
+    )
+    position = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["video", "subcategory"],
+                name="unique_video_subcategory_order",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.video} in {self.subcategory}: {self.position}"
+
+
+def apply_scope_order(queryset, order_model, **scope_filter):
+    """Order ``queryset`` by its arranged position in one category/subcategory.
+
+    Arranged videos come first in their saved order; videos with no order
+    row yet (newly assigned to the scope) sort ahead of them by the
+    home-page fallback — ``position`` then newest first — exactly how the
+    home page treats videos nobody has arranged yet.
+    """
+    from django.db.models import OuterRef, Subquery
+    from django.db.models.functions import Coalesce
+
+    arranged = (
+        order_model.objects.filter(video=OuterRef("pk"), **scope_filter)
+        .order_by("position")
+        .values("position")[:1]
+    )
+    return queryset.annotate(_scope_position=Subquery(arranged)).order_by(
+        Coalesce("_scope_position", 0), "position", "-created_at"
+    )
+
+
 class SubtitleTrack(models.Model):
     """A subtitle or lyrics track attached to a video.
 
