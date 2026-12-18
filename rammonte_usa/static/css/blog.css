@@ -283,6 +283,8 @@
 }
 .blog-card-meta a { color: inherit; font-weight: 600; text-decoration: none; }
 .blog-card-meta a:hover { color: var(--accent-red); }
+.blog-views { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.blog-views svg { flex: none; }
 .blog-read-more { color: var(--accent-red); font-weight: 700; font-size: 0.92rem; text-decoration: none; }
 .blog-read-more:hover { text-decoration: underline; }
 
