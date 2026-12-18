@@ -38,6 +38,37 @@
     <a class="btn-small btn-outline" href="{% url 'blog:list' %}" target="_blank" rel="noopener">{% trans "View blog" %} ↗</a>
 </div>
 
+{% if pending_review %}
+<h2 class="dash-section-title">{% trans "Waiting for review" %}</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Title" %}</th><th>{% trans "Author" %}</th><th>{% trans "Category" %}</th><th>{% trans "Submitted" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for article in pending_review %}
+            <tr>
+                <td><a href="{% url 'blog:article_edit' article.slug %}">{{ article.title }}</a>{% if article.featured %} <span class="badge badge-secondary">★</span>{% endif %}</td>
+                <td>{{ article.author_name }}</td>
+                <td>{{ article.category.name|default:"—" }}</td>
+                <td>{{ article.created_at|date:"M d, Y" }}</td>
+                <td class="manage-actions">
+                    <a class="btn-small btn-outline" href="{% url 'blog:article_preview' article.slug %}" target="_blank" rel="noopener">{% trans "Preview" %}</a>
+                    <a class="btn-small btn-outline" href="{% url 'blog:article_edit' article.slug %}">{% trans "Edit" %}</a>
+                    <form method="post" action="{% url 'blog:article_publish' article.slug %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small">{% trans "Publish" %}</button>
+                    </form>
+                    <form method="post" action="{% url 'blog:article_delete' article.slug %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this article?' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
 <h2 class="dash-section-title">{% trans "Recent articles" %}</h2>
 <div class="manage-table-wrap">
     <table class="manage-table">
@@ -54,6 +85,22 @@
                 <td class="manage-actions">
                     <a class="btn-small btn-outline" href="{% url 'blog:article_preview' article.slug %}" target="_blank" rel="noopener">{% trans "Preview" %}</a>
                     <a class="btn-small btn-outline" href="{% url 'blog:article_edit' article.slug %}">{% trans "Edit" %}</a>
+                    {% if article.status == 'draft' %}
+                    <form method="post" action="{% url 'blog:article_publish' article.slug %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small">{% trans "Publish" %}</button>
+                    </form>
+                    {% elif article.is_scheduled %}
+                    <form method="post" action="{% url 'blog:article_publish' article.slug %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small">{% trans "Publish now" %}</button>
+                    </form>
+                    {% else %}
+                    <form method="post" action="{% url 'blog:article_unpublish' article.slug %}" style="display:inline;" onsubmit="return confirm('{% trans 'Unpublish this article?' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-outline">{% trans "Unpublish" %}</button>
+                    </form>
+                    {% endif %}
                     <form method="post" action="{% url 'blog:article_delete' article.slug %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this article?' %}')">
                         {% csrf_token %}
                         <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>

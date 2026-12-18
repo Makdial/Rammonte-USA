@@ -456,6 +456,9 @@ def manage_overview(request):
         "blog/manage.html",
         {
             "stats": stats,
+            "pending_review": Article.objects.filter(status=Article.STATUS_DRAFT)
+            .select_related("author", "category")
+            .order_by("created_at")[:20],
             "recent_articles": Article.objects.select_related("author", "category").order_by("-updated_at")[:8],
             "most_read": Article.objects.order_by("-views")[:5],
             "active_tab": "blog",
@@ -505,6 +508,34 @@ def article_delete(request, slug):
     article.delete_stored_cover()
     article.delete()
     messages.success(request, _("Article deleted."))
+    return redirect("blog:manage")
+
+
+@write_required
+@require_POST
+def article_publish(request, slug):
+    """Publish an article after review (admins only).
+
+    A scheduled article is published immediately, not left waiting.
+    """
+    article = get_object_or_404(Article, slug=slug)
+    now = timezone.now()
+    article.status = Article.STATUS_PUBLISHED
+    if article.publish_at is None or article.publish_at > now:
+        article.publish_at = now
+    article.save(update_fields=["status", "publish_at", "updated_at"])
+    messages.success(request, _("Article published."))
+    return redirect("blog:manage")
+
+
+@write_required
+@require_POST
+def article_unpublish(request, slug):
+    """Take an article back to draft so the public can no longer see it."""
+    article = get_object_or_404(Article, slug=slug)
+    article.status = Article.STATUS_DRAFT
+    article.save(update_fields=["status", "updated_at"])
+    messages.success(request, _("Article unpublished. It is now a draft."))
     return redirect("blog:manage")
 
 

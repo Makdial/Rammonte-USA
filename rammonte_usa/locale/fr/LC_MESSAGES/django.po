@@ -2823,5 +2823,29 @@ msgstr "Ce fichier n'est pas une vidéo."
 msgid "That video is too large (50 MB maximum)."
 msgstr "Cette vidéo est trop volumineuse (50 Mo maximum)."
 
+msgid "Publish"
+msgstr "Publier"
+
+msgid "Publish now"
+msgstr "Publier maintenant"
+
+msgid "Unpublish"
+msgstr "Dépublier"
+
+msgid "Waiting for review"
+msgstr "En attente de relecture"
+
+msgid "Submitted"
+msgstr "Soumis le"
+
+msgid "Article published."
+msgstr "Article publié."
+
+msgid "Article unpublished. It is now a draft."
+msgstr "Article dépublié. Il est maintenant en brouillon."
+
+msgid "Unpublish this article?"
+msgstr "Dépublier cet article ?"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

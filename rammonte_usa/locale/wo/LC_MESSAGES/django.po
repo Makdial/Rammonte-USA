@@ -2820,5 +2820,29 @@ msgstr "Fichier bii du video."
 msgid "That video is too large (50 MB maximum)."
 msgstr "Video bii mag na lool (50 Mo rekk)."
 
+msgid "Publish"
+msgstr "Tekk"
+
+msgid "Publish now"
+msgstr "Tekk léegi"
+
+msgid "Unpublish"
+msgstr "Tàcc tekk bi"
+
+msgid "Waiting for review"
+msgstr "Xaaru xool"
+
+msgid "Submitted"
+msgstr "Yónni nañu"
+
+msgid "Article published."
+msgstr "Bind bi tekk nañu ko."
+
+msgid "Article unpublished. It is now a draft."
+msgstr "Bind bi tàcc nañu tekk bi. Léegi ku mucc la."
+
+msgid "Unpublish this article?"
+msgstr "Tàcc tekk bu bind bii?"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

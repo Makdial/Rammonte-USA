@@ -2868,5 +2868,29 @@ msgstr "هذا الملف ليس فيديو."
 msgid "That video is too large (50 MB maximum)."
 msgstr "هذا الفيديو كبير جدًا (50 ميغابايت كحد أقصى)."
 
+msgid "Publish"
+msgstr "نشر"
+
+msgid "Publish now"
+msgstr "نشر الآن"
+
+msgid "Unpublish"
+msgstr "إلغاء النشر"
+
+msgid "Waiting for review"
+msgstr "بانتظار المراجعة"
+
+msgid "Submitted"
+msgstr "أُرسل في"
+
+msgid "Article published."
+msgstr "تم نشر المقال."
+
+msgid "Article unpublished. It is now a draft."
+msgstr "تم إلغاء نشر المقال. أصبح مسودة الآن."
+
+msgid "Unpublish this article?"
+msgstr "إلغاء نشر هذا المقال؟"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."
