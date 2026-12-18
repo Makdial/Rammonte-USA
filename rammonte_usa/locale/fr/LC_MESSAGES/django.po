@@ -2847,5 +2847,38 @@ msgstr "Article dépublié. Il est maintenant en brouillon."
 msgid "Unpublish this article?"
 msgstr "Dépublier cet article ?"
 
+msgid "Hours"
+msgstr "Heures"
+
+msgid "Insert a video or audio reference"
+msgstr "Insérer une référence vidéo ou audio"
+
+msgid "Insert a video reference"
+msgstr "Insérer une référence vidéo"
+
+msgid "Insert reference"
+msgstr "Insérer la référence"
+
+msgid "Link text (optional)"
+msgstr "Texte du lien (optionnel)"
+
+msgid "Minutes"
+msgstr "Minutes"
+
+msgid "Or paste a link from another site (e.g. fazakkirdmwm.com)"
+msgstr "Ou collez un lien depuis un autre site (ex. fazakkirdmwm.com)"
+
+msgid "Search videos and audio on DMWM USA"
+msgstr "Rechercher des vidéos et audios sur DMWM USA"
+
+msgid "Seconds"
+msgstr "Secondes"
+
+msgid "Starting at %(t)s"
+msgstr "Lecture à partir de %(t)s"
+
+msgid "Type to search titles…"
+msgstr "Tapez pour chercher des titres…"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

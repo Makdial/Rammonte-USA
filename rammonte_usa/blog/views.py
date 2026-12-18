@@ -716,6 +716,28 @@ def _can_use_media(request):
 
 
 @login_required
+def reference_videos(request):
+    """JSON search over this site's videos/audio for the editor's
+    reference picker. External sites (e.g. fazakkirdmwm.com) are linked by
+    pasting their URL in the picker instead."""
+    query = (request.GET.get("q") or "").strip()
+    videos = Video.objects.select_related("user").order_by("-created_at")
+    if query:
+        videos = videos.filter(title__icontains=query)
+    items = [
+        {
+            "id": video.id,
+            "title": video.title,
+            "url": reverse("videos:detail", args=[video.id]),
+            "duration": video.duration_formatted,
+            "audio_only": video.is_audio_only,
+        }
+        for video in videos[:20]
+    ]
+    return JsonResponse({"items": items})
+
+
+@login_required
 def media_picker(request):
     """JSON list of library pictures for the editor's media picker."""
     if not _can_use_media(request):

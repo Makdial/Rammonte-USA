@@ -2892,5 +2892,38 @@ msgstr "تم إلغاء نشر المقال. أصبح مسودة الآن."
 msgid "Unpublish this article?"
 msgstr "إلغاء نشر هذا المقال؟"
 
+msgid "Hours"
+msgstr "الساعات"
+
+msgid "Insert a video or audio reference"
+msgstr "إدراج مرجع فيديو أو صوت"
+
+msgid "Insert a video reference"
+msgstr "إدراج مرجع فيديو"
+
+msgid "Insert reference"
+msgstr "إدراج المرجع"
+
+msgid "Link text (optional)"
+msgstr "نص الرابط (اختياري)"
+
+msgid "Minutes"
+msgstr "الدقائق"
+
+msgid "Or paste a link from another site (e.g. fazakkirdmwm.com)"
+msgstr "أو الصق رابطًا من موقع آخر (مثل fazakkirdmwm.com)"
+
+msgid "Search videos and audio on DMWM USA"
+msgstr "ابحث في فيديوهات وصوتيات DMWM USA"
+
+msgid "Seconds"
+msgstr "الثواني"
+
+msgid "Starting at %(t)s"
+msgstr "يبدأ عند %(t)s"
+
+msgid "Type to search titles…"
+msgstr "اكتب للبحث في العناوين…"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

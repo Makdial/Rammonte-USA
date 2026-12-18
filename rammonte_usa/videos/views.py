@@ -74,8 +74,44 @@ logger = logging.getLogger(__name__)
 YOUTUBE_SEARCH_URL = "https://www.youtube.com/results?"
 
 
+def _parse_start_seconds(value):
+    """Parse a ``?t=`` deep-link timestamp into whole seconds.
+
+    Accepts plain seconds (``90``), colon form (``1:30``, ``1:02:03``) and
+    suffixed form (``90s``, ``2m``, ``1h2m3s``) — the shapes blog article
+    references and shared links use. Anything unparsable is 0 (play from
+    the start, as before).
+    """
+    raw = (value or "").strip().lower()
+    if not raw:
+        return 0
+    if ":" in raw:
+        parts = raw.split(":")
+        if len(parts) > 3 or not all(p.isdigit() for p in parts):
+            return 0
+        total = 0
+        for part in parts:
+            total = total * 60 + int(part)
+        return total
+    match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?", raw)
+    if match and any(match.groups()):
+        hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
+        return hours * 3600 + minutes * 60 + seconds
+    return 0
+
+
+def _format_timestamp(seconds):
+    seconds = int(seconds or 0)
+    hours, rem = divmod(seconds, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours}:{minutes:02d}:{secs:02d}"
+    return f"{minutes}:{secs:02d}"
+
+
 def video_detail(request, video_id):
     video = get_object_or_404(Video.objects, id=video_id)
+    start_seconds = _parse_start_seconds(request.GET.get("t", ""))
 
     if not video.duration_seconds:
         schedule_missing_durations(Video.objects.filter(id=video.id))
@@ -163,6 +199,8 @@ def video_detail(request, video_id):
             "audio_none": audio_none,
             "share_video_url": share_video_url,
             "share_audio_url": share_audio_url,
+            "start_seconds": start_seconds,
+            "start_label": _format_timestamp(start_seconds),
             "is_audio_only": video.is_audio_only,
             "subtitles_configured": subtitles_configured(),
             "subtitles_pending": video.auto_subtitle_status

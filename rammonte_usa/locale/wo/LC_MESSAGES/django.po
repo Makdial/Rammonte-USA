@@ -2844,5 +2844,38 @@ msgstr "Bind bi tàcc nañu tekk bi. Léegi ku mucc la."
 msgid "Unpublish this article?"
 msgstr "Tàcc tekk bu bind bii?"
 
+msgid "Hours"
+msgstr "Waxtu yi"
+
+msgid "Insert a video or audio reference"
+msgstr "Duggal video wala audio"
+
+msgid "Insert a video reference"
+msgstr "Duggal video"
+
+msgid "Insert reference"
+msgstr "Duggal"
+
+msgid "Link text (optional)"
+msgstr "Bindu lien bi (sóqala)"
+
+msgid "Minutes"
+msgstr "Minut yi"
+
+msgid "Or paste a link from another site (e.g. fazakkirdmwm.com)"
+msgstr "Wala duggal lien bu site bu yene (misaal fazakkirdmwm.com)"
+
+msgid "Search videos and audio on DMWM USA"
+msgstr "Wut video yi ak audio yi DMWM USA"
+
+msgid "Seconds"
+msgstr "Segond yi"
+
+msgid "Starting at %(t)s"
+msgstr "Tambali ci %(t)s"
+
+msgid "Type to search titles…"
+msgstr "Bind ngir wut kàddu mag yi…"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

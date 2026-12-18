@@ -732,6 +732,53 @@
 .blog-media-manage-meta { color: var(--text-secondary, #888); font-size: 0.82rem; }
 .blog-media-manage-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
 
+/* --- Reference picker (insert a timestamped video/audio link) -------------------- */
+.blog-reference-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+.blog-reference-field input {
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+}
+.blog-reference-results { display: grid; gap: 6px; max-height: 220px; overflow-y: auto; margin-bottom: 16px; }
+.blog-reference-result {
+    text-align: start;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: inherit;
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+.blog-reference-result:hover, .blog-reference-result.is-selected { border-color: var(--accent-red); }
+.blog-reference-selected {
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    background: rgba(139, 92, 246, 0.16);
+    font-size: 0.88rem;
+    margin: 0 0 14px;
+    overflow-wrap: anywhere;
+}
+.blog-reference-time { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.blog-reference-time label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 600; }
+.blog-reference-time input {
+    width: 76px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: inherit;
+    font: inherit;
+}
+.blog-reference-preview { color: var(--accent-red); font-weight: 800; padding-bottom: 8px; }
+.blog-reference-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+.blog-reference-actions button[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
 /* --- Print: just the article ------------------------------------------------------ */
 @media print {
     .navbar, .blog-progress, .blog-article-tools, .blog-toc, .blog-comments,

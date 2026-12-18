@@ -10,6 +10,7 @@
         <button type="button" data-editor="ol" title="{% trans 'Numbered list' %}">1≡</button>
         <button type="button" data-editor="link" title="{% trans 'Link' %}">🔗</button>
         <button type="button" data-editor="image" title="{% trans 'Insert image' %}">🖼</button>
+        <button type="button" data-editor="reference" title="{% trans 'Insert a video reference' %}">🎬</button>
         <button type="button" data-editor="table" title="{% trans 'Table' %}">▦</button>
         <span class="blog-editor-spacer"></span>
         <button type="button" data-editor="fullscreen" title="{% trans 'Fullscreen writing' %}">⛶</button>
@@ -39,6 +40,39 @@
         <div class="blog-media-url-row">
             <input type="url" id="mediaUrlInput" placeholder="{% trans '…or paste an image URL' %}">
             <button type="button" id="mediaUrlInsert">{% trans "Insert" %}</button>
+        </div>
+    </div>
+</div>
+
+<div class="blog-media-modal" id="referencePicker" hidden role="dialog" aria-modal="true" aria-labelledby="referencePickerTitle">
+    <div class="blog-media-backdrop" data-close-reference></div>
+    <div class="blog-media-dialog">
+        <div class="blog-media-head">
+            <h3 id="referencePickerTitle">{% trans "Insert a video or audio reference" %}</h3>
+            <button type="button" data-close-reference aria-label="{% trans 'Close' %}">✕</button>
+        </div>
+        <label class="blog-reference-field">
+            <span>{% trans "Search videos and audio on DMWM USA" %}</span>
+            <input type="search" id="referenceSearch" placeholder="{% trans 'Type to search titles…' %}">
+        </label>
+        <div class="blog-reference-results" id="referenceResults"></div>
+        <label class="blog-reference-field">
+            <span>{% trans "Or paste a link from another site (e.g. fazakkirdmwm.com)" %}</span>
+            <input type="url" id="referenceExternalUrl" placeholder="https://www.fazakkirdmwm.com/…">
+        </label>
+        <p class="blog-reference-selected" id="referenceSelected" hidden></p>
+        <div class="blog-reference-time">
+            <label>{% trans "Hours" %}<input type="number" id="referenceHours" min="0" max="99" value="0"></label>
+            <label>{% trans "Minutes" %}<input type="number" id="referenceMinutes" min="0" max="59" value="0"></label>
+            <label>{% trans "Seconds" %}<input type="number" id="referenceSeconds" min="0" max="59" value="0"></label>
+            <span class="blog-reference-preview" id="referencePreview"></span>
+        </div>
+        <label class="blog-reference-field">
+            <span>{% trans "Link text (optional)" %}</span>
+            <input type="text" id="referenceLinkText">
+        </label>
+        <div class="blog-reference-actions">
+            <button type="button" id="referenceInsert" class="blog-btn-primary" disabled>{% trans "Insert reference" %}</button>
         </div>
     </div>
 </div>
@@ -164,5 +198,116 @@
             }
         });
     });
+})();
+</script>
+
+<script>
+(function () {
+    var editor = document.getElementById("articleEditor");
+    var picker = document.getElementById("referencePicker");
+    var openBtn = document.querySelector('[data-editor="reference"]');
+    if (!editor || !picker || !openBtn) return;
+
+    var searchInput = document.getElementById("referenceSearch");
+    var results = document.getElementById("referenceResults");
+    var externalInput = document.getElementById("referenceExternalUrl");
+    var selectedLine = document.getElementById("referenceSelected");
+    var hoursInput = document.getElementById("referenceHours");
+    var minutesInput = document.getElementById("referenceMinutes");
+    var secondsInput = document.getElementById("referenceSeconds");
+    var preview = document.getElementById("referencePreview");
+    var textInput = document.getElementById("referenceLinkText");
+    var insertBtn = document.getElementById("referenceInsert");
+    var selected = { base: "", title: "" };
+    var searchTimer = null;
+
+    function totalSeconds() {
+        var h = parseInt(hoursInput.value || "0", 10) || 0;
+        var m = parseInt(minutesInput.value || "0", 10) || 0;
+        var s = parseInt(secondsInput.value || "0", 10) || 0;
+        return h * 3600 + m * 60 + s;
+    }
+    function fmt(total) {
+        var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+        var ss = (s < 10 ? "0" : "") + s;
+        return h > 0 ? h + ":" + (m < 10 ? "0" : "") + m + ":" + ss : m + ":" + ss;
+    }
+    function refresh() {
+        var total = totalSeconds();
+        preview.textContent = total > 0 ? "▶ " + fmt(total) : "";
+        insertBtn.disabled = !selected.base;
+    }
+    function select(base, title) {
+        selected = { base: base || "", title: title || "" };
+        selectedLine.hidden = !selected.base;
+        selectedLine.textContent = selected.base ? ("🔗 " + (selected.title || selected.base)) : "";
+        if (selected.base && !externalInput.value) externalInput.value = "";
+        refresh();
+    }
+    function loadResults(query) {
+        fetch("{% url 'blog:reference_videos' %}?q=" + encodeURIComponent(query || ""))
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                results.innerHTML = "";
+                (data.items || []).forEach(function (item) {
+                    var btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "blog-reference-result" + (selected.base === item.url ? " is-selected" : "");
+                    btn.textContent = (item.audio_only ? "🎧 " : "🎬 ") + item.title + (item.duration ? " · " + item.duration : "");
+                    btn.addEventListener("click", function () {
+                        results.querySelectorAll(".blog-reference-result").forEach(function (b) { b.classList.remove("is-selected"); });
+                        btn.classList.add("is-selected");
+                        select(item.url, item.title);
+                    });
+                    results.appendChild(btn);
+                });
+            })
+            .catch(function () { results.innerHTML = ""; });
+    }
+    function openReference() {
+        picker.hidden = false;
+        loadResults(searchInput.value || "");
+    }
+    function closeReference() { picker.hidden = true; }
+    openBtn.addEventListener("click", openReference);
+    picker.querySelectorAll("[data-close-reference]").forEach(function (el) {
+        el.addEventListener("click", closeReference);
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !picker.hidden) closeReference();
+    });
+    searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () { loadResults(searchInput.value); }, 250);
+    });
+    externalInput.addEventListener("input", function () {
+        var value = externalInput.value.trim();
+        if (value) select(value, "");
+        else if (selected.base && selected.base !== value) select("", "");
+    });
+    [hoursInput, minutesInput, secondsInput].forEach(function (input) {
+        input.addEventListener("input", refresh);
+    });
+    insertBtn.addEventListener("click", function () {
+        if (!selected.base) return;
+        var total = totalSeconds();
+        var href = selected.base;
+        var internal = href.charAt(0) === "/" || href.indexOf("dmwmusa.com") !== -1;
+        if (total > 0) {
+            if (internal) href += (href.indexOf("?") === -1 ? "?" : "&") + "t=" + total;
+            else if (href.indexOf("#") === -1) href += "#t=" + total;
+        }
+        var label = textInput.value.trim();
+        if (!label) {
+            label = "▶ " + (selected.title || selected.base) + (total > 0 ? " (" + fmt(total) + ")" : "");
+        }
+        var safeHref = href.replace(/"/g, "&quot;");
+        var safeLabel = label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        var pos = editor.selectionStart || editor.value.length;
+        editor.setRangeText('\n<p><a href="' + safeHref + '">' + safeLabel + "</a></p>\n", pos, pos, "end");
+        editor.focus();
+        closeReference();
+    });
+    refresh();
 })();
 </script>

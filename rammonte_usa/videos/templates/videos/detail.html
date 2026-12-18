@@ -136,6 +136,10 @@
             {# Closes .video-player-container, so the bar anchors to the video, not the page. #}
         </div>
 
+        {% if start_seconds %}
+        <p class="video-start-notice">▶ {% blocktrans with t=start_label %}Starting at {{ t }}{% endblocktrans %}</p>
+        {% endif %}
+
         {% if audio_pending %}
         <div class="audio-status" id="audioStatus"
              data-status-url="{% url 'videos:audio_status' video.id %}"
@@ -512,6 +516,23 @@ const audioPlayer = document.getElementById("audio-player")
 const audioSrc = "{% url 'videos:audio_stream' video.id %}"
 const videoError = document.getElementById("video-error")
 const videoId = {{ video.id }}
+// Deep link from a blog article reference (?t=90, ?t=1:30, ?t=1:02:03):
+// start both players at that moment once their metadata is available.
+const startAtSeconds = {{ start_seconds|default:0 }}
+if (startAtSeconds > 0) {
+    [videoPlayer, audioPlayer].forEach(function (player) {
+        if (!player) return
+        var seekToStart = function () {
+            try {
+                if (player.duration && startAtSeconds < player.duration) {
+                    player.currentTime = startAtSeconds
+                }
+            } catch (e) { /* metadata not ready yet; the listener below retries */ }
+        }
+        if (player.readyState >= 1) seekToStart()
+        else player.addEventListener("loadedmetadata", seekToStart, { once: true })
+    })
+}
 function addToQueueCurrent() {
     if (!window.Queue) return;
     const added = Queue.add({

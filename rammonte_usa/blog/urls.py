@@ -15,6 +15,7 @@ urlpatterns = [
     path("my-articles/<slug:slug>/edit/", views.my_article_edit, name="my_article_edit"),
     path("my-articles/<slug:slug>/delete/", views.my_article_delete, name="my_article_delete"),
     path("media/", views.media_picker, name="media_picker"),
+    path("references/videos/", views.reference_videos, name="reference_videos"),
     path("media/upload/", views.media_upload, name="media_upload"),
     path("bookmark/<slug:slug>/toggle/", views.bookmark_toggle, name="bookmark_toggle"),
     path("article/<slug:slug>/comment/", views.comment_create, name="comment_create"),

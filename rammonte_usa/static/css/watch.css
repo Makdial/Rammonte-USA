@@ -274,6 +274,18 @@
     flex: none;
 }
 
+/* Deep-link notice when arriving from a blog reference (?t=...). */
+.video-start-notice {
+    margin: 0 0 14px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.18), var(--glass-bg));
+    color: var(--accent-red-light, var(--accent-red));
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
 @keyframes spin {
     to {
         transform: rotate(360deg);
