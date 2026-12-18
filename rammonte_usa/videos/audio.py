@@ -70,7 +70,7 @@ def _build_command(source: str, dest_path: str, *, remote: bool = False) -> list
     if remote:
         # When reading straight from an HTTP(S) URL, give up rather than hang
         # forever if the connection stalls.
-        command += ["-rw_timeout", "60000000", "-user_agent", "Rammonte USA/1.0"]
+        command += ["-rw_timeout", "60000000", "-user_agent", "DMWM USA/1.0"]
     command += [
         "-i",
         str(source),
@@ -204,7 +204,7 @@ def get_duration_from_url(source_url: str) -> float:
         "-rw_timeout",
         "60000000",
         "-user_agent",
-        "Rammonte USA/1.0",
+        "DMWM USA/1.0",
         "-i",
         str(source_url),
     ]

@@ -41,10 +41,10 @@ def health(request):
 
 @require_GET
 def manifest(request):
-    """The Web App Manifest that makes Rammonte USA installable."""
+    """The Web App Manifest that makes DMWM USA installable."""
     data = {
-        "name": "Rammonte USA",
-        "short_name": "Rammonte USA",
+        "name": "DMWM USA",
+        "short_name": "DMWM USA",
         "description": _("Watch and listen to videos, online or offline."),
         "start_url": "/",
         "scope": "/",

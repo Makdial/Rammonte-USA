@@ -325,7 +325,7 @@ LOGIN_URL = "/accounts/login/"
 # When EMAIL_HOST is set in the environment a real SMTP mailer is used;
 # otherwise messages are printed to the console (handy during development).
 DEFAULT_FROM_EMAIL = os.environ.get(
-    "DEFAULT_FROM_EMAIL", "Rammonte USA <no-reply@fazakkir.local>"
+    "DEFAULT_FROM_EMAIL", "DMWM USA <no-reply@fazakkir.local>"
 )
 
 _email_host = os.environ.get("EMAIL_HOST", "").strip()

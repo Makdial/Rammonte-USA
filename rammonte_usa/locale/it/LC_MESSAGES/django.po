@@ -1310,7 +1310,7 @@ msgstr ""
 msgid "Increase font size"
 msgstr ""
 
-msgid "Join Rammonte USA and start sharing"
+msgid "Join DMWM USA and start sharing"
 msgstr ""
 
 msgid "Library"
@@ -1337,7 +1337,7 @@ msgstr ""
 msgid "Public books are visible to everyone."
 msgstr ""
 
-msgid "Rammonte USA"
+msgid "DMWM USA"
 msgstr ""
 
 msgid "Read"
@@ -1355,7 +1355,7 @@ msgstr ""
 msgid "Replace cover image (optional)"
 msgstr ""
 
-msgid "Reset your Rammonte USA password"
+msgid "Reset your DMWM USA password"
 msgstr ""
 
 msgid "Search library"
@@ -1364,10 +1364,10 @@ msgstr ""
 msgid "Search title, author or description…"
 msgstr ""
 
-msgid "Sign in to continue with Rammonte USA"
+msgid "Sign in to continue with DMWM USA"
 msgstr ""
 
-msgid "Someone asked to reset the password for your Rammonte USA account."
+msgid "Someone asked to reset the password for your DMWM USA account."
 msgstr ""
 
 msgid "Sort"

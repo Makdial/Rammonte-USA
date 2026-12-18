@@ -27,13 +27,13 @@ def send_storage_alert(monitor, report, state: str, *, test: bool = False) -> tu
         return False, "No notification email is configured."
 
     if test:
-        subject = f"[Test] [Rammonte USA] Storage alert email ({report.max_percent:.0f}% used)"
+        subject = f"[Test] [DMWM USA] Storage alert email ({report.max_percent:.0f}% used)"
     else:
         level = "full" if state == "critical" else "nearly full"
-        subject = f"[Rammonte USA] Storage is {level} ({report.max_percent:.0f}% used)"
+        subject = f"[DMWM USA] Storage is {level} ({report.max_percent:.0f}% used)"
 
     lines = [
-        "This is a test message." if test else "Rammonte USA storage needs attention.",
+        "This is a test message." if test else "DMWM USA storage needs attention.",
         "",
         (
             f"Media storage (Cloudflare R2): {format_bytes(report.media_used)} used "

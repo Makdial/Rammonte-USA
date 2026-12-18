@@ -1381,7 +1381,7 @@ class OfflineSupportTests(TestCase):
         response = self.client.get(reverse("manifest"))
         self.assertEqual(response.status_code, 200)
         self.assertIn("manifest+json", response["Content-Type"])
-        self.assertIn("Rammonte USA", response.content.decode())
+        self.assertIn("DMWM USA", response.content.decode())
 
     def test_health_check_reports_ok(self):
         # The hosting platform polls this to decide whether the container is
@@ -3873,7 +3873,7 @@ class BackgroundPlaybackTests(TestCase):
     def test_metadata_uses_the_video_details(self):
         content = self._detail()
         self.assertIn('title: "Listen"', content)
-        self.assertIn('album: "Rammonte USA"', content)
+        self.assertIn('album: "DMWM USA"', content)
 
 
 class AudioSweepTests(TestCase):

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{{ video.title }} - Rammonte USA{% endblock %}
+{% block title %}{{ video.title }} - DMWM USA{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/videos.css' %}">
@@ -657,7 +657,7 @@ function mediaMetadata() {
     const metadata = {
         title: "{{ video.title|escapejs }}",
         artist: "{{ video.user.username|escapejs }}",
-        album: "{% trans 'Rammonte USA' %}",
+        album: "{% trans 'DMWM USA' %}",
     }
     const artwork = "{{ video.display_thumbnail_url|escapejs }}"
     if (artwork) {

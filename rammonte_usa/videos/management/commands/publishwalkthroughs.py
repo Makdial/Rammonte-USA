@@ -32,10 +32,10 @@ from videos.views import _extract_audio_track
 KNOWN = {
     "user": {
         "title": {
-            "en": "How to use Rammonte USA (viewer guide, English)",
-            "fr": "Comment utiliser Rammonte USA (guide spectateur, franÃ§ais)",
+            "en": "How to use DMWM USA (viewer guide, English)",
+            "fr": "Comment utiliser DMWM USA (guide spectateur, franÃ§ais)",
             "ar": "ÙƒÙŠÙÙŠØ© Ø§Ø³ØªØ®Ø¯Ø§Ù… ÙØ²ÙƒØ± (Ø¯Ù„ÙŠÙ„ Ø§Ù„Ù…Ø´Ø§Ù‡Ø¯ØŒ Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©)",
-            "wo": "Naka nga jÃ«fandikoo Rammonte USA (jÃ ppale, Wolof)",
+            "wo": "Naka nga jÃ«fandikoo DMWM USA (jÃ ppale, Wolof)",
         },
         "description": {
             "en": "A short walkthrough of the viewer features: playing a talk, "
@@ -52,10 +52,10 @@ KNOWN = {
     },
     "admin": {
         "title": {
-            "en": "How to run Rammonte USA (administrator guide, English)",
-            "fr": "GÃ©rer Rammonte USA (guide administrateur, franÃ§ais)",
+            "en": "How to run DMWM USA (administrator guide, English)",
+            "fr": "GÃ©rer DMWM USA (guide administrateur, franÃ§ais)",
             "ar": "Ø¥Ø¯Ø§Ø±Ø© ÙØ²ÙƒØ± (Ø¯Ù„ÙŠÙ„ Ø§Ù„Ù…Ø³Ø¤ÙˆÙ„ØŒ Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©)",
-            "wo": "Naka nga saytu Rammonte USA (jÃ ppale, Wolof)",
+            "wo": "Naka nga saytu DMWM USA (jÃ ppale, Wolof)",
         },
         "description": {
             "en": "A short walkthrough of the administrator features: uploading "
