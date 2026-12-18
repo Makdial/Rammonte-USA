@@ -58,15 +58,30 @@ ALLOWED_HOSTS = [
 
 # Comma-separated schemes://host[:port] entries, needed behind HTTPS in
 # production for the CSRF cookie and secure form submission to line up.
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
-    if origin.strip()
-]
+# This site's own origins are always trusted (extra env entries are added
+# on top): without them, an HTTPS form POST whose Referer/Origin host does
+# not exactly match the internal Host header fails CSRF verification with
+# a bare 403 — which is how the blog article save broke on the deployed
+# host even though the same form saves fine locally.
+CSRF_TRUSTED_ORIGINS = list(
+    dict.fromkeys(
+        ["https://www.dmwmusa.com", "https://dmwmusa.com"]
+        + [
+            origin.strip()
+            for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
+            if origin.strip()
+        ]
+    )
+)
 
 # Behind a reverse proxy (nginx, a PaaS router) the proxy is the one talking
 # to us over plain HTTP, so tell Django to trust its forwarding headers.
-if os.environ.get("USE_X_FORWARDED_PROTO", "0").lower() in ("1", "true", "yes", "on"):
+# The deployed site always sits behind the Northflank TLS proxy, so trust
+# the header in production even when the env flag was not set on the service.
+if (
+    os.environ.get("USE_X_FORWARDED_PROTO", "0").lower() in ("1", "true", "yes", "on")
+    or not DEBUG
+):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 def _env_flag(name, default="0"):
@@ -84,6 +99,11 @@ if not DEBUG:
     if _env_flag("FORCE_HTTPS_COOKIES", "1"):
         SESSION_COOKIE_SECURE = True
         CSRF_COOKIE_SECURE = True
+    # Share cookies across the apex and www hosts: moving between
+    # dmwmusa.com and www.dmwmusa.com must not strand the session/CSRF
+    # cookies (which otherwise fails form posts with a CSRF 403).
+    SESSION_COOKIE_DOMAIN = os.environ.get("SESSION_COOKIE_DOMAIN", ".dmwmusa.com") or None
+    CSRF_COOKIE_DOMAIN = os.environ.get("CSRF_COOKIE_DOMAIN", ".dmwmusa.com") or None
     if _env_flag("SECURE_SSL_REDIRECT"):
         SECURE_SSL_REDIRECT = True
     # Only enable HSTS once the site is really served over HTTPS everywhere.

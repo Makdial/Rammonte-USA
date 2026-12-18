@@ -16,7 +16,7 @@
 </div>
 
 <div class="dash-panel" style="margin-top: 32px;">
-    <form method="post" enctype="multipart/form-data" class="dash-form blog-article-form">
+    <form method="post" enctype="multipart/form-data" referrerpolicy="same-origin" class="dash-form blog-article-form">
         {% csrf_token %}
         {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
         <div class="dash-form-grid">
