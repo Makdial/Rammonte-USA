@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% if category %}{% trans "Edit category" %}{% else %}{% trans "New category" %}{% endif %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% if category %}{% trans "Edit category" %}{% else %}{% trans "New category" %}{% endif %}</h1>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="dash-panel" style="margin-top: 32px;">
+    <form method="post" class="dash-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="dash-form-grid">
+            <label>
+                <span>{% trans "Name" %} *</span>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </label>
+            <label>
+                <span>{% trans "URL slug" %}</span>
+                {{ form.slug }}
+                <small>{% trans "Leave empty to generate from the name." %}</small>
+                {{ form.slug.errors }}
+            </label>
+            <label>
+                <span>{% trans "Icon" %}</span>
+                {{ form.icon }}
+                {{ form.icon.errors }}
+            </label>
+            <label>
+                <span>{% trans "Colour" %}</span>
+                {{ form.color }}
+                {{ form.color.errors }}
+            </label>
+            <label>
+                <span>{% trans "Order" %}</span>
+                {{ form.order }}
+                <small>{% trans "Lower numbers appear first." %}</small>
+                {{ form.order.errors }}
+            </label>
+            <label>
+                <span>{% trans "Description" %}</span>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </label>
+            <label>
+                <span>{% trans "SEO title" %}</span>
+                {{ form.seo_title }}
+                {{ form.seo_title.errors }}
+            </label>
+            <label>
+                <span>{% trans "Meta description" %}</span>
+                {{ form.meta_description }}
+                {{ form.meta_description.errors }}
+            </label>
+        </div>
+        <div class="dash-form-actions">
+            <button type="submit" class="btn-primary">{% trans "Save category" %}</button>
+            <a href="{% url 'blog:manage_categories' %}" class="btn-outline">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

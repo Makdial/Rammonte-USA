@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% if selected_category %}{{ selected_category.name }}{% elif query %}{% blocktrans with q=query %}Search: {{ q }}{% endblocktrans %}{% else %}{% trans "Blog" %}{% endif %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/videos.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="blog-hero">
+    <p class="blog-eyebrow">{% trans "DMWM USA Blog" %}</p>
+    <h1>{% trans "Explore Knowledge, Discover Wisdom" %}</h1>
+    <p class="blog-hero-text">{% trans "Articles, reflections and reminders from the DMWM USA community — written to help every reader grow in knowledge and faith." %}</p>
+    <form method="get" action="{% url 'blog:list' %}" class="blog-search" role="search">
+        <label class="sr-only" for="blogSearchInput">{% trans "Search articles" %}</label>
+        <input id="blogSearchInput" type="search" name="q" value="{{ query }}" list="blogSuggestions" placeholder="{% trans 'Search articles by title, keyword or author…' %}">
+        <datalist id="blogSuggestions">
+            {% for title in suggestions %}<option value="{{ title }}"></option>{% endfor %}
+        </datalist>
+        <button type="submit">{% trans "Search" %}</button>
+    </form>
+    <p class="blog-hero-actions"><a class="blog-btn-primary" href="#latest">{% trans "Explore all articles" %}</a></p>
+</section>
+
+{% if featured %}
+<section class="blog-section" aria-labelledby="featuredTitle">
+    <div class="blog-section-head">
+        <h2 id="featuredTitle">{% trans "Featured articles" %}</h2>
+    </div>
+    <div class="blog-featured-grid">
+        {% for article in featured %}
+        {% if forloop.first %}
+        <article class="blog-featured-main">
+            <a class="blog-featured-cover" href="{{ article.get_absolute_url }}" aria-label="{{ article.title }}">
+                {% if article.cover_display_url %}<img src="{{ article.cover_display_url }}" alt="{{ article.title }}">{% else %}<span class="blog-card-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>{% endif %}
+            </a>
+            <div class="blog-featured-main-body">
+                {% if article.category %}<a class="blog-card-category blog-card-category-static" style="--cat: {{ article.category.color }}" href="{% url 'blog:category' article.category.slug %}">{{ article.category.icon }} {{ article.category.name }}</a>{% endif %}
+                <h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+                {% if article.subtitle %}<p class="blog-featured-subtitle">{{ article.subtitle }}</p>{% elif article.excerpt %}<p class="blog-featured-subtitle">{{ article.excerpt }}</p>{% endif %}
+                <p class="blog-card-meta">
+                    <span class="blog-avatar" aria-hidden="true">{{ article.author.username|slice:":1"|upper }}</span>
+                    <a href="{% url 'blog:author' article.author.username %}">{{ article.author.username }}</a>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="{{ article.publish_at|default:article.created_at|date:'c' }}">{{ article.publish_at|default:article.created_at|date:"M d, Y" }}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{% blocktrans count mins=article.reading_time_minutes %}{{ mins }} min read{% plural %}{{ mins }} min read{% endblocktrans %}</span>
+                </p>
+                <a class="blog-btn-primary" href="{{ article.get_absolute_url }}">{% trans "Read article" %}</a>
+            </div>
+        </article>
+        <div class="blog-featured-side">
+        {% else %}
+            <a class="blog-featured-row" href="{{ article.get_absolute_url }}">
+                <span class="blog-featured-row-thumb">
+                    {% if article.cover_display_url %}<img src="{{ article.cover_display_url }}" alt="" loading="lazy">{% else %}<span class="blog-card-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>{% endif %}
+                </span>
+                <span class="blog-featured-row-text">
+                    {% if article.category %}<span class="blog-featured-row-cat">{{ article.category.icon }} {{ article.category.name }}</span>{% endif %}
+                    <span class="blog-featured-row-title">{{ article.title }}</span>
+                    <span class="blog-featured-row-meta">{{ article.publish_at|default:article.created_at|date:"M d, Y" }} · {% blocktrans count mins=article.reading_time_minutes %}{{ mins }} min read{% plural %}{{ mins }} min read{% endblocktrans %}</span>
+                </span>
+            </a>
+        {% endif %}
+        {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if categories %}
+<section class="blog-section" aria-labelledby="blogCategoriesTitle">
+    <div class="blog-section-head">
+        <h2 id="blogCategoriesTitle">{% trans "Browse by category" %}</h2>
+    </div>
+    <div class="blog-categories-grid">
+        {% for category in categories %}
+        <a class="blog-category-card" href="{% url 'blog:category' category.slug %}" style="--cat: {{ category.color }}">
+            <span class="blog-category-icon" aria-hidden="true">{{ category.icon }}</span>
+            <span class="blog-category-name">{{ category.name }}</span>
+            <span class="blog-category-count">{% blocktrans count n=category.article_count %}{{ n }} article{% plural %}{{ n }} articles{% endblocktrans %}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="blog-section" id="latest" aria-labelledby="latestTitle">
+    <div class="blog-section-head blog-section-head-row">
+        <h2 id="latestTitle">{% if selected_category %}{{ selected_category.name }}{% elif selected_tag %}{% blocktrans with t=selected_tag.name %}Tag: {{ t }}{% endblocktrans %}{% elif author_name %}{% blocktrans with a=author_name %}Articles by {{ a }}{% endblocktrans %}{% elif query %}{% blocktrans with q=query %}Results for “{{ q }}”{% endblocktrans %}{% else %}{% trans "Latest articles" %}{% endif %}</h2>
+        <form method="get" class="blog-sort-form">
+            {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+            {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category.slug }}">{% endif %}
+            {% if selected_tag %}<input type="hidden" name="tag" value="{{ selected_tag.slug }}">{% endif %}
+            {% if author_name %}<input type="hidden" name="author" value="{{ author_name }}">{% endif %}
+            <label for="blogSort">{% trans "Sort by" %}</label>
+            <select id="blogSort" name="sort" onchange="this.form.submit()" class="form-input">
+                <option value="newest"{% if sort == 'newest' %} selected{% endif %}>{% trans "Newest first" %}</option>
+                <option value="popular"{% if sort == 'popular' %} selected{% endif %}>{% trans "Most read" %}</option>
+                <option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>{% trans "Oldest first" %}</option>
+                <option value="title"{% if sort == 'title' %} selected{% endif %}>{% trans "Title A–Z" %}</option>
+            </select>
+        </form>
+    </div>
+
+    {% if filtered %}
+    <p class="blog-active-filter">
+        <a href="{% url 'blog:list' %}">{% trans "Clear filters" %} ✕</a>
+    </p>
+    {% endif %}
+
+    {% if articles %}
+    <div class="blog-grid">
+        {% for article in articles %}
+        {% include "blog/_card.html" %}
+        {% endfor %}
+    </div>
+    {% if page.has_other_pages %}
+    <nav class="blog-pagination" aria-label="{% trans 'Articles pages' %}">
+        {% if page.has_previous %}<a href="?{{ page_qs }}&page={{ page.previous_page_number }}">‹ {% trans "Previous" %}</a>{% endif %}
+        <span>{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+        {% if page.has_next %}<a href="?{{ page_qs }}&page={{ page.next_page_number }}">{% trans "Next" %} ›</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty-state blog-empty">
+        <h3>{% trans "No articles found" %}</h3>
+        <p>{% trans "Try a different search, or browse a category above." %}</p>
+        <a class="blog-btn-primary" href="{% url 'blog:list' %}">{% trans "Browse all articles" %}</a>
+    </div>
+    {% endif %}
+</section>
+
+{% if popular %}
+<section class="blog-section" aria-labelledby="popularTitle">
+    <div class="blog-section-head">
+        <h2 id="popularTitle">{% trans "Most read" %}</h2>
+    </div>
+    <ol class="blog-popular-list">
+        {% for article in popular %}
+        <li>
+            <a class="blog-popular-item" href="{{ article.get_absolute_url }}">
+                <span class="blog-popular-rank" aria-hidden="true">{{ forloop.counter }}</span>
+                <span class="blog-popular-thumb">
+                    {% if article.cover_display_url %}<img src="{{ article.cover_display_url }}" alt="" loading="lazy">{% else %}<span class="blog-card-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>{% endif %}
+                </span>
+                <span class="blog-popular-text">
+                    <span class="blog-popular-title">{{ article.title }}</span>
+                    <span class="blog-popular-meta">
+                        {% if article.category %}{{ article.category.name }} · {% endif %}
+                        {{ article.publish_at|default:article.created_at|date:"M d, Y" }} ·
+                        {% blocktrans count n=article.views %}{{ n }} view{% plural %}{{ n }} views{% endblocktrans %}
+                    </span>
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% endif %}
+
+{% if continue_videos %}
+<section class="blog-section" aria-labelledby="continueTitle">
+    <div class="blog-section-head">
+        <h2 id="continueTitle">{% trans "Continue learning" %}</h2>
+        <p>{% trans "Lectures and recordings from the DMWM USA library." %}</p>
+    </div>
+    <div class="video-grid">
+        {% for video in continue_videos %}
+        {% include "videos/_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="blog-newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+    <h2 id="newsletterTitle">{% trans "Newsletter" %}</h2>
+    <p>{% trans "A short email when new articles and lectures are published. No noise — unsubscribe anytime." %}</p>
+    <form method="post" action="{% url 'blog:newsletter_subscribe' %}" class="blog-newsletter-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'blog:list' %}">
+        <label class="sr-only" for="newsletterEmail">{% trans "Email address" %}</label>
+        {{ newsletter_form.email }}
+        <button type="submit">{% trans "Subscribe" %}</button>
+    </form>
+</section>
+{% endblock %}

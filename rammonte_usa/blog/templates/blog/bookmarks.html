@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Saved articles" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="blog-section-head">
+    <h1>{% trans "Saved articles" %}</h1>
+</div>
+
+{% if articles %}
+<div class="blog-grid">
+    {% for article in articles %}{% include "blog/_card.html" %}{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="blog-pagination" aria-label="{% trans 'Articles pages' %}">
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">‹ {% trans "Previous" %}</a>{% endif %}
+    <span>{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% trans "Next" %} ›</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="empty-state blog-empty">
+    <h2>{% trans "Nothing saved yet" %}</h2>
+    <p>{% trans "Tap “Bookmark” on any article and it will be kept here for you." %}</p>
+    <a class="blog-btn-primary" href="{% url 'blog:list' %}">{% trans "Browse articles" %}</a>
+</div>
+{% endif %}
+{% endblock %}

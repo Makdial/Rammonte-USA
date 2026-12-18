@@ -2058,5 +2058,469 @@ msgstr "Duggu site bi"
 msgid "opens in a new tab"
 msgstr "ki ubbi bene tab"
 
+msgid "A short email when new articles and lectures are published. No noise — unsubscribe anytime."
+msgstr "Mel bu gàdd bu bees yi ak jàng yi ñu tekk. Amul trofe — faral sa tukki léppu jamono."
+
+msgid "Allow comments"
+msgstr "May waxiñu"
+
+msgid "Approve"
+msgstr "Nangu"
+
+msgid "Article"
+msgstr "Bindu"
+
+msgid "Article views"
+msgstr "Xoolu bind yi"
+
+msgid "Articles"
+msgstr "Bind yi"
+
+msgid "Articles by %(a)s"
+msgstr "Bindu %(a)s"
+
+msgid "Articles by this author will appear here."
+msgstr "Bindu jàmmu ji dina feeñ fi."
+
+msgid "Articles pages"
+msgstr "Xétu bind yi"
+
+msgid "Articles, categories, comments and newsletter subscribers for the DMWM USA blog."
+msgstr "Bind yi, xeet yi, waxiñ yi ak tukkukatu mel bu blog DMWM USA."
+
+msgid "Articles, reflections and reminders from the DMWM USA community — written to help every reader grow in knowledge and faith."
+msgstr "Bind yi, xalaat yi ak fattaliku communauteb DMWM USA — ngirtax jàppale lépp xoolkat mu yokk xam-xam ak ngëm."
+
+msgid "Awaiting approval"
+msgstr "XAAR nangu"
+
+msgid "Back to blog management"
+msgstr "Dellu ngir saytu blog bi"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Blog categories"
+msgstr "Xeetu blog bi"
+
+msgid "Blog comments"
+msgstr "Waxiñu blog bi"
+
+msgid "Blog management"
+msgstr "Saytug blog bi"
+
+msgid "Bold"
+msgstr "Xoon"
+
+msgid "Bookmark"
+msgstr "Denc"
+
+msgid "Browse all articles"
+msgstr "Xool lépp bind yi"
+
+msgid "Browse articles"
+msgstr "Xool bind yi"
+
+msgid "Browse by category"
+msgstr "Xool ci xeet"
+
+msgid "Bullet list"
+msgstr "Lim bu tuub"
+
+msgid "Canonical URL"
+msgstr "URL bu jub"
+
+msgid "Clear filters"
+msgstr "Far filt yi"
+
+msgid "Colour"
+msgstr "Mel"
+
+msgid "Comma-separated keywords."
+msgstr "Baalu xam-xam yu ñu séddale ak virgule."
+
+msgid "Comments appear after an administrator approves them."
+msgstr "Waxiñ yi dina feeñ gannaaw bu saytukat nangu ko."
+
+msgid "Comments are disabled while previewing."
+msgstr "Waxiñ yi ñu tekk leen ci leeru bi."
+
+msgid "Comments are turned off for this article."
+msgstr "Waxiñ yi ñu tekk leen ngir bind bi."
+
+msgid "Comments awaiting approval"
+msgstr "Waxiñ yu xaar nangu"
+
+msgid "Comments stay hidden until you approve them here."
+msgstr "Waxiñ yi dina nekk mucc ba nga nangu ko fi."
+
+msgid "Content"
+msgstr "Mbiriin"
+
+msgid "Continue learning"
+msgstr "Wóor jàng"
+
+msgid "Copy link"
+msgstr "Jàpp lien bi"
+
+msgid "Copy this link"
+msgstr "Jàpp lien bi"
+
+msgid "Cover image"
+msgstr "Nataalu kaw"
+
+msgid "DMWM USA Blog"
+msgstr "Blog DMWM USA"
+
+msgid "Decrease text size"
+msgstr "Wàññi magu bind mi"
+
+msgid "Delete this article?"
+msgstr "Far bind bii?"
+
+msgid "Delete this category? Articles in it will keep no category."
+msgstr "Far xeet bii? Bind yi amatuñu xeet."
+
+msgid "Draft"
+msgstr "Liggéey bu ñu tekkul"
+
+msgid "Drafts"
+msgstr "Liggéey yu ñu tekkul"
+
+msgid "Edit article"
+msgstr "Soppi bind bi"
+
+msgid "Email address"
+msgstr "Adreesu mel"
+
+msgid "Excerpt"
+msgstr "Kàccu"
+
+msgid "Explore Knowledge, Discover Wisdom"
+msgstr "Wut xam-xam, gis xel"
+
+msgid "Explore all articles"
+msgstr "Xool lépp bind yi"
+
+msgid "Feature this article"
+msgstr "Xoolal bind bii"
+
+msgid "Featured articles"
+msgstr "Bind yu mag yi"
+
+msgid "Focus keywords"
+msgstr "Baatu xam-xam yu mag yi"
+
+msgid "Formatting"
+msgstr "Soppikat"
+
+msgid "Fullscreen writing"
+msgstr "Bind bu yeex"
+
+msgid "Heading"
+msgstr "Kàddu mag"
+
+msgid "Icon"
+msgstr "Sinn"
+
+msgid "Image URL"
+msgstr "URL bu nataal"
+
+msgid "Image by URL"
+msgstr "Nataal ak URL"
+
+msgid "Increase text size"
+msgstr "Yokk magu bind mi"
+
+msgid "Italic"
+msgstr "Naq"
+
+msgid "Latest articles"
+msgstr "Bind yu bees yi"
+
+msgid "Leave empty to generate from the name."
+msgstr "Bayyi ko kosong ngir sosar ko ci turu bi."
+
+msgid "Leave empty to generate from the title."
+msgstr "Bayyi ko kosong ngir sosar ko ci kàddu mag bi."
+
+msgid "Leave empty to publish immediately. A future date schedules the article."
+msgstr "Bayyi ko kosong ngir tekk léegi léegi. Beñ bu topp dina xaar bind bi."
+
+msgid "Lectures and recordings from the DMWM USA library."
+msgstr "Jàng yi ak enregistrement yu libreri DMWM USA."
+
+msgid "Lectures and recordings on this subject from the DMWM USA library."
+msgstr "Jàng yi ak enregistrement yu libreri DMWM USA ci mbir mii."
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "Link URL"
+msgstr "URL bu lien"
+
+msgid "Lower numbers appear first."
+msgstr "Lu gën a tuuti moo jëkk feeñ."
+
+msgid "Meta description"
+msgstr "Kàccu meta"
+
+msgid "Most read"
+msgstr "Yu ñu leer lu ëpp"
+
+msgid "Name"
+msgstr "Tur"
+
+msgid "New article"
+msgstr "Bind bu bees"
+
+msgid "New category"
+msgstr "Xeet bu bees"
+
+msgid "Newsletter"
+msgstr "Mel yu bees yi"
+
+msgid "Newsletter subscribers"
+msgstr "Tukkukatu mel yi"
+
+msgid "No articles found"
+msgstr "Gisuloo bind"
+
+msgid "No articles yet"
+msgstr "Amul bind léegi"
+
+msgid "No articles yet."
+msgstr "Amul bind léegi."
+
+msgid "No comments yet. Be the first to share your thoughts."
+msgstr "Amul wax léegi. Jëkkal wax sa xalaat."
+
+msgid "No subscribers yet."
+msgstr "Amul tukkukat léegi."
+
+msgid "Nothing saved yet"
+msgstr "Amul lenn lu ñu denc léegi"
+
+msgid "Nothing waiting for approval."
+msgstr "Amul lenn lu xaar nangu."
+
+msgid "Numbered list"
+msgstr "Lim bu toftal"
+
+msgid "One reference per line (Quran, Hadith, books, sources)."
+msgstr "Sutura bu nekk ci lini bu nekk (Alxuraan, Hadis, téere, sowwu)."
+
+msgid "Organize articles into categories shown on the blog home page."
+msgstr "Espace bind yi ci xeet yu feeñele ci xët bu jëkk bu blog bi."
+
+msgid "Page %(n)s of %(total)s"
+msgstr "Xët %(n)s ci %(total)s"
+
+msgid "Post comment"
+msgstr "Yónni wax bi"
+
+msgid "Preview"
+msgstr "Wonn"
+
+msgid "Preview — this article is not published yet."
+msgstr "Wonn — bind bii tekkugoo ko léegi."
+
+msgid "Previous"
+msgstr "Bu jiitu"
+
+msgid "Print"
+msgstr "Bind"
+
+msgid "Publish date & time"
+msgstr "Beñ ak waxtu tekk"
+
+msgid "Published"
+msgstr "Tekk na"
+
+msgid "Quote"
+msgstr "Jumtukaay"
+
+msgid "Read article"
+msgstr "Leer bind bi"
+
+msgid "Reading tools"
+msgstr "Yarukatu leer bi"
+
+msgid "Recent articles"
+msgstr "Bind yu bees yi"
+
+msgid "Recently approved"
+msgstr "Yu ñu nangu léegi"
+
+msgid "References"
+msgstr "Soww yi"
+
+msgid "Related articles"
+msgstr "Bind yu bokk"
+
+msgid "Remove cover image"
+msgstr "Far nataalu kaw bi"
+
+msgid "Results for “%(q)s”"
+msgstr "Ñàkk yu %(q)s"
+
+msgid "SEO title"
+msgstr "Kàddu SEO"
+
+msgid "Save article"
+msgstr "Denc bind bi"
+
+msgid "Saved articles"
+msgstr "Bind yu ñu denc"
+
+msgid "Saved ✓"
+msgstr "Denc na ✓"
+
+msgid "Scheduled"
+msgstr "Xaar na"
+
+msgid "Search articles"
+msgstr "Wut bind yi"
+
+msgid "Search articles by title, keyword or author…"
+msgstr "Wut bind ak kàddu mag, baat wala bindkat…"
+
+msgid "Search: %(q)s"
+msgstr "Wut: %(q)s"
+
+msgid "Separate tags with commas."
+msgstr "Séddal tag yi ak virgule."
+
+msgid "Short summary shown on cards. Leave empty to use the first words of the article."
+msgstr "Kàccu bu gàdd bu wonn ci kaar yi. Bayyi ko kosong ngir jàpp baatu bind bi yu jëkk yi."
+
+msgid "Sign in to comment"
+msgstr "Duggal ngir wax"
+
+msgid "Stop emails to %(email)s?"
+msgstr "Tàcc mel yi ngir %(email)s?"
+
+msgid "Subheading"
+msgstr "Kàddu mag bu ndaw"
+
+msgid "Subscribe"
+msgstr "Tukk"
+
+msgid "Subscribed"
+msgstr "Tukk na"
+
+msgid "Subscribers"
+msgstr "Tukkukat yi"
+
+msgid "Subtitle"
+msgstr "Kàddu mag bu ndaw"
+
+msgid "Table"
+msgstr "Tàbleau"
+
+msgid "Table of contents"
+msgstr "Lim bu mbiriin mi"
+
+msgid "Tag: %(t)s"
+msgstr "Tag: %(t)s"
+
+msgid "Tags"
+msgstr "Tag yi"
+
+msgid "Tap “Bookmark” on any article and it will be kept here for you."
+msgstr "Natt “Denc” ci bind bu nekk te dina denc fi ngir yaw."
+
+msgid "Total articles"
+msgstr "Bind yi lépp"
+
+msgid "Try a different search, or browse a category above."
+msgstr "Jéemal wut bu yene, wala xool xeet bu kaw."
+
+msgid "URL slug"
+msgstr "Slug URL"
+
+msgid "Unsubscribe"
+msgstr "Far tukki bi"
+
+msgid "Unsubscribe from the newsletter"
+msgstr "Far tukkukatu mel bi"
+
+msgid "Unsubscribed"
+msgstr "Fàcc na tukki"
+
+msgid "Updated"
+msgstr "Soppi na"
+
+msgid "View"
+msgstr "Wonn"
+
+msgid "View blog"
+msgstr "Wonn blog bi"
+
+msgid "Write with the toolbar, or type HTML directly. Unsafe markup is removed when you save."
+msgstr "Bind ak yarukatu yi, wala bind HTML ngir yow. Lu dangereux dina far bu nga denc."
+
+msgid "You're subscribed. Welcome to the DMWM USA newsletter."
+msgstr "Tukk nga. Dalal ak jam ci melu DMWM USA."
+
+msgid "That email is already subscribed."
+msgstr "Mel bii tukk na léegi."
+
+msgid "Please enter a valid email address."
+msgstr "Duggal adeeresu mel bu jub."
+
+msgid "You've been unsubscribed."
+msgstr "Fàcc nga tukki."
+
+msgid "Comment submitted for approval. Thank you!"
+msgstr "Wax bi yónni nañu ngir nangu. Jërëjëf!"
+
+msgid "Please write something before posting."
+msgstr "Bind lenn ngir yónni."
+
+msgid "Article saved."
+msgstr "Bind bi denc na."
+
+msgid "Article deleted."
+msgstr "Bind bi far nañu ko."
+
+msgid "Category saved."
+msgstr "Xeet bi denc na."
+
+msgid "Category deleted."
+msgstr "Xeet bi far nañu ko."
+
+msgid "Comment approved."
+msgstr "Wax bi nangu nañu ko."
+
+msgid "Comment deleted."
+msgstr "Wax bi far nañu ko."
+
+msgid "Removed from your bookmarks."
+msgstr "Far nañu ko ci yu ñu denc."
+
+msgid "Saved to your bookmarks."
+msgstr "Denc nañu ko ngir yow."
+
+msgid "%(mins)s min read"
+msgid_plural "%(mins)s min read"
+msgstr[0] "%(mins)s minut"
+msgstr[1] "%(mins)s minut yi"
+
+msgid "%(n)s active subscriber"
+msgid_plural "%(n)s active subscribers"
+msgstr[0] "%(n)s tukkukat bu am solo"
+msgstr[1] "%(n)s tukkukatu am solo yi"
+
+msgid "%(n)s article"
+msgid_plural "%(n)s articles"
+msgstr[0] "%(n)s bind"
+msgstr[1] "%(n)s bind yi"
+
+msgid "%(n)s view"
+msgid_plural "%(n)s views"
+msgstr[0] "%(n)s xool"
+msgstr[1] "%(n)s xool yi"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Sos xeet jiitu, xeet video yi fi."

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Blog categories" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social.css' %}">
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Blog categories" %}</h1>
+    <p class="section-subtitle">{% trans "Organize articles into categories shown on the blog home page." %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="order-toolbar">
+    <a class="btn-small" href="{% url 'blog:category_create' %}">＋ {% trans "New category" %}</a>
+    <a class="btn-small btn-outline" href="{% url 'blog:manage' %}">{% trans "Back to blog management" %}</a>
+</div>
+
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Category" %}</th><th>{% trans "URL slug" %}</th><th>{% trans "Articles" %}</th><th>{% trans "Order" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for category in categories %}
+            <tr>
+                <td><span class="blog-category-dot" style="background: {{ category.color }}" aria-hidden="true"></span> {{ category.icon }} {{ category.name }}</td>
+                <td>{{ category.slug }}</td>
+                <td>{{ category.article_count }}</td>
+                <td>{{ category.order }}</td>
+                <td class="manage-actions">
+                    <a class="btn-small btn-outline" href="{% url 'blog:category' category.slug %}" target="_blank" rel="noopener">{% trans "View" %}</a>
+                    <a class="btn-small btn-outline" href="{% url 'blog:category_edit' category.pk %}">{% trans "Edit" %}</a>
+                    <form method="post" action="{% url 'blog:category_delete' category.pk %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this category? Articles in it will keep no category.' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">{% trans "No categories yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

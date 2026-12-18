@@ -2082,5 +2082,485 @@ msgstr "زيارة الموقع"
 msgid "opens in a new tab"
 msgstr "يفتح في علامة تبويب جديدة"
 
+msgid "A short email when new articles and lectures are published. No noise — unsubscribe anytime."
+msgstr "بريد قصير عند نشر مقالات ومحاضرات جديدة. بلا إزعاج — ألغِ اشتراكك في أي وقت."
+
+msgid "Allow comments"
+msgstr "السماح بالتعليقات"
+
+msgid "Approve"
+msgstr "اعتماد"
+
+msgid "Article"
+msgstr "مقال"
+
+msgid "Article views"
+msgstr "مشاهدات المقالات"
+
+msgid "Articles"
+msgstr "المقالات"
+
+msgid "Articles by %(a)s"
+msgstr "مقالات %(a)s"
+
+msgid "Articles by this author will appear here."
+msgstr "ستظهر هنا مقالات هذا الكاتب."
+
+msgid "Articles pages"
+msgstr "صفحات المقالات"
+
+msgid "Articles, categories, comments and newsletter subscribers for the DMWM USA blog."
+msgstr "المقالات والفئات والتعليقات ومشتركو نشرة مدونة DMWM USA."
+
+msgid "Articles, reflections and reminders from the DMWM USA community — written to help every reader grow in knowledge and faith."
+msgstr "مقالات وتأملات وتذكيرات من مجتمع DMWM USA — لمساعدة كل قارئ على النمو في العلم والإيمان."
+
+msgid "Awaiting approval"
+msgstr "بانتظار الاعتماد"
+
+msgid "Back to blog management"
+msgstr "عودة إلى إدارة المدونة"
+
+msgid "Blog"
+msgstr "المدونة"
+
+msgid "Blog categories"
+msgstr "فئات المدونة"
+
+msgid "Blog comments"
+msgstr "تعليقات المدونة"
+
+msgid "Blog management"
+msgstr "إدارة المدونة"
+
+msgid "Bold"
+msgstr "عريض"
+
+msgid "Bookmark"
+msgstr "إشارة مرجعية"
+
+msgid "Browse all articles"
+msgstr "تصفح كل المقالات"
+
+msgid "Browse articles"
+msgstr "تصفح المقالات"
+
+msgid "Browse by category"
+msgstr "تصفح حسب الفئة"
+
+msgid "Bullet list"
+msgstr "قائمة نقطية"
+
+msgid "Canonical URL"
+msgstr "الرابط الأساسي"
+
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+msgid "Colour"
+msgstr "اللون"
+
+msgid "Comma-separated keywords."
+msgstr "كلمات مفتاحية مفصولة بفواصل."
+
+msgid "Comments appear after an administrator approves them."
+msgstr "تظهر التعليقات بعد اعتمادها من المسؤول."
+
+msgid "Comments are disabled while previewing."
+msgstr "التعليقات معطلة أثناء المعاينة."
+
+msgid "Comments are turned off for this article."
+msgstr "التعليقات مغلقة لهذا المقال."
+
+msgid "Comments awaiting approval"
+msgstr "تعليقات بانتظار الاعتماد"
+
+msgid "Comments stay hidden until you approve them here."
+msgstr "تبقى التعليقات مخفية حتى تعتمدها هنا."
+
+msgid "Content"
+msgstr "المحتوى"
+
+msgid "Continue learning"
+msgstr "واصل التعلم"
+
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+msgid "Copy this link"
+msgstr "انسخ هذا الرابط"
+
+msgid "Cover image"
+msgstr "الصورة الرئيسة"
+
+msgid "DMWM USA Blog"
+msgstr "مدونة DMWM USA"
+
+msgid "Decrease text size"
+msgstr "تصغير حجم النص"
+
+msgid "Delete this article?"
+msgstr "حذف هذا المقال؟"
+
+msgid "Delete this category? Articles in it will keep no category."
+msgstr "حذف هذه الفئة؟ ستفقد مقالاتها فئتها."
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Drafts"
+msgstr "المسودات"
+
+msgid "Edit article"
+msgstr "تعديل المقال"
+
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+msgid "Excerpt"
+msgstr "ملخص"
+
+msgid "Explore Knowledge, Discover Wisdom"
+msgstr "استكشف العلم واكتشف الحكمة"
+
+msgid "Explore all articles"
+msgstr "استكشف كل المقالات"
+
+msgid "Feature this article"
+msgstr "تمييز هذا المقال"
+
+msgid "Featured articles"
+msgstr "المقالات المميزة"
+
+msgid "Focus keywords"
+msgstr "الكلمات المفتاحية"
+
+msgid "Formatting"
+msgstr "التنسيق"
+
+msgid "Fullscreen writing"
+msgstr "كتابة بملء الشاشة"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Icon"
+msgstr "أيقونة"
+
+msgid "Image URL"
+msgstr "رابط الصورة"
+
+msgid "Image by URL"
+msgstr "صورة برابط"
+
+msgid "Increase text size"
+msgstr "تكبير حجم النص"
+
+msgid "Italic"
+msgstr "مائل"
+
+msgid "Latest articles"
+msgstr "أحدث المقالات"
+
+msgid "Leave empty to generate from the name."
+msgstr "اتركه فارغًا ليُولَّد من الاسم."
+
+msgid "Leave empty to generate from the title."
+msgstr "اتركه فارغًا ليُولَّد من العنوان."
+
+msgid "Leave empty to publish immediately. A future date schedules the article."
+msgstr "اتركه فارغًا للنشر فورًا. تاريخ مستقبلي يجدول المقال."
+
+msgid "Lectures and recordings from the DMWM USA library."
+msgstr "محاضرات وتسجيلات من مكتبة DMWM USA."
+
+msgid "Lectures and recordings on this subject from the DMWM USA library."
+msgstr "محاضرات وتسجيلات حول هذا الموضوع من مكتبة DMWM USA."
+
+msgid "Link"
+msgstr "رابط"
+
+msgid "Link URL"
+msgstr "رابط الوجهة"
+
+msgid "Lower numbers appear first."
+msgstr "الأرقام الأصغر تظهر أولًا."
+
+msgid "Meta description"
+msgstr "الوصف التعريفي"
+
+msgid "Most read"
+msgstr "الأكثر قراءة"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "New article"
+msgstr "مقال جديد"
+
+msgid "New category"
+msgstr "فئة جديدة"
+
+msgid "Newsletter"
+msgstr "النشرة البريدية"
+
+msgid "Newsletter subscribers"
+msgstr "مشتركو النشرة البريدية"
+
+msgid "No articles found"
+msgstr "لم يتم العثور على مقالات"
+
+msgid "No articles yet"
+msgstr "لا مقالات بعد"
+
+msgid "No articles yet."
+msgstr "لا مقالات بعد."
+
+msgid "No comments yet. Be the first to share your thoughts."
+msgstr "لا تعليقات بعد. كن أول من يشارك أفكاره."
+
+msgid "No subscribers yet."
+msgstr "لا مشتركين بعد."
+
+msgid "Nothing saved yet"
+msgstr "لا شيء محفوظ بعد"
+
+msgid "Nothing waiting for approval."
+msgstr "لا شيء بانتظار الاعتماد."
+
+msgid "Numbered list"
+msgstr "قائمة مرقمة"
+
+msgid "One reference per line (Quran, Hadith, books, sources)."
+msgstr "مرجع واحد في كل سطر (القرآن، الحديث، الكتب، المصادر)."
+
+msgid "Organize articles into categories shown on the blog home page."
+msgstr "نظّم المقالات في فئات تظهر في صفحة المدونة الرئيسة."
+
+msgid "Page %(n)s of %(total)s"
+msgstr "صفحة %(n)s من %(total)s"
+
+msgid "Post comment"
+msgstr "نشر التعليق"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Preview — this article is not published yet."
+msgstr "معاينة — هذا المقال غير منشور بعد."
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Print"
+msgstr "طباعة"
+
+msgid "Publish date & time"
+msgstr "تاريخ ووقت النشر"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Quote"
+msgstr "اقتباس"
+
+msgid "Read article"
+msgstr "اقرأ المقال"
+
+msgid "Reading tools"
+msgstr "أدوات القراءة"
+
+msgid "Recent articles"
+msgstr "أحدث المقالات"
+
+msgid "Recently approved"
+msgstr "معتمدة حديثًا"
+
+msgid "References"
+msgstr "المراجع"
+
+msgid "Related articles"
+msgstr "مقالات ذات صلة"
+
+msgid "Remove cover image"
+msgstr "إزالة الصورة الرئيسة"
+
+msgid "Results for “%(q)s”"
+msgstr "نتائج عن “%(q)s”"
+
+msgid "SEO title"
+msgstr "عنوان SEO"
+
+msgid "Save article"
+msgstr "حفظ المقال"
+
+msgid "Saved articles"
+msgstr "المقالات المحفوظة"
+
+msgid "Saved ✓"
+msgstr "محفوظ ✓"
+
+msgid "Scheduled"
+msgstr "مجدول"
+
+msgid "Search articles"
+msgstr "بحث المقالات"
+
+msgid "Search articles by title, keyword or author…"
+msgstr "ابحث بالعنوان أو الكلمة المفتاحية أو المؤلف…"
+
+msgid "Search: %(q)s"
+msgstr "بحث: %(q)s"
+
+msgid "Separate tags with commas."
+msgstr "افصل الوسوم بفواصل."
+
+msgid "Short summary shown on cards. Leave empty to use the first words of the article."
+msgstr "ملخص قصير يظهر على البطاقات. اتركه فارغًا لاستخدام أول كلمات المقال."
+
+msgid "Sign in to comment"
+msgstr "سجّل الدخول للتعليق"
+
+msgid "Stop emails to %(email)s?"
+msgstr "إيقاف الرسائل إلى %(email)s؟"
+
+msgid "Subheading"
+msgstr "عنوان فرعي"
+
+msgid "Subscribe"
+msgstr "اشترك"
+
+msgid "Subscribed"
+msgstr "مشترك"
+
+msgid "Subscribers"
+msgstr "المشتركون"
+
+msgid "Subtitle"
+msgstr "عنوان فرعي"
+
+msgid "Table"
+msgstr "جدول"
+
+msgid "Table of contents"
+msgstr "فهرس المحتويات"
+
+msgid "Tag: %(t)s"
+msgstr "وسم: %(t)s"
+
+msgid "Tags"
+msgstr "الوسوم"
+
+msgid "Tap “Bookmark” on any article and it will be kept here for you."
+msgstr "انقر على «إشارة مرجعية» في أي مقال وسيُحفظ هنا لك."
+
+msgid "Total articles"
+msgstr "مجموع المقالات"
+
+msgid "Try a different search, or browse a category above."
+msgstr "جرّب بحثًا آخر، أو تصفح فئة أعلاه."
+
+msgid "URL slug"
+msgstr "رابط URL"
+
+msgid "Unsubscribe"
+msgstr "إلغاء الاشتراك"
+
+msgid "Unsubscribe from the newsletter"
+msgstr "إلغاء الاشتراك في النشرة"
+
+msgid "Unsubscribed"
+msgstr "غير مشترك"
+
+msgid "Updated"
+msgstr "آخر تحديث"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "View blog"
+msgstr "عرض المدونة"
+
+msgid "Write with the toolbar, or type HTML directly. Unsafe markup is removed when you save."
+msgstr "اكتب بأدوات التنسيق، أو اكتب HTML مباشرة. يُزال المحتوى غير الآمن عند الحفظ."
+
+msgid "You're subscribed. Welcome to the DMWM USA newsletter."
+msgstr "تم الاشتراك. مرحبًا بك في نشرة DMWM USA."
+
+msgid "That email is already subscribed."
+msgstr "هذا البريد مشترك بالفعل."
+
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صحيح."
+
+msgid "You've been unsubscribed."
+msgstr "تم إلغاء اشتراكك."
+
+msgid "Comment submitted for approval. Thank you!"
+msgstr "أُرسل التعليق للاعتماد. شكرًا!"
+
+msgid "Please write something before posting."
+msgstr "يرجى كتابة شيء قبل النشر."
+
+msgid "Article saved."
+msgstr "تم حفظ المقال."
+
+msgid "Article deleted."
+msgstr "تم حذف المقال."
+
+msgid "Category saved."
+msgstr "تم حفظ الفئة."
+
+msgid "Category deleted."
+msgstr "تم حذف الفئة."
+
+msgid "Comment approved."
+msgstr "تم اعتماد التعليق."
+
+msgid "Comment deleted."
+msgstr "تم حذف التعليق."
+
+msgid "Removed from your bookmarks."
+msgstr "أُزيل من محفوظاتك."
+
+msgid "Saved to your bookmarks."
+msgstr "حُفظ في محفوظاتك."
+
+msgid "%(mins)s min read"
+msgid_plural "%(mins)s min read"
+msgstr[0] "لا دقائق قراءة"
+msgstr[1] "دقيقة قراءة واحدة"
+msgstr[2] "دقيقتا قراءة"
+msgstr[3] "%(mins)s دقائق قراءة"
+msgstr[4] "%(mins)s دقيقة قراءةً"
+msgstr[5] "%(mins)s دقيقة قراءة"
+
+msgid "%(n)s active subscriber"
+msgid_plural "%(n)s active subscribers"
+msgstr[0] "لا مشتركين نشطين"
+msgstr[1] "مشترك نشط واحد"
+msgstr[2] "مشتركان نشطان"
+msgstr[3] "%(n)s مشتركين نشطين"
+msgstr[4] "%(n)s مشتركًا نشطًا"
+msgstr[5] "%(n)s مشترك نشط"
+
+msgid "%(n)s article"
+msgid_plural "%(n)s articles"
+msgstr[0] "لا مقالات"
+msgstr[1] "مقال واحد"
+msgstr[2] "مقالان"
+msgstr[3] "%(n)s مقالات"
+msgstr[4] "%(n)s مقالًا"
+msgstr[5] "%(n)s مقال"
+
+msgid "%(n)s view"
+msgid_plural "%(n)s views"
+msgstr[0] "لا مشاهدات"
+msgstr[1] "مشاهدة واحدة"
+msgstr[2] "مشاهدتان"
+msgstr[3] "%(n)s مشاهدات"
+msgstr[4] "%(n)s مشاهدةً"
+msgstr[5] "%(n)s مشاهدة"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "أنشئ فئة أولاً، ثم رتب فيديوهاتها هنا."

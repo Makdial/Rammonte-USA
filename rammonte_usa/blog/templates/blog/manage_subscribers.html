@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Newsletter subscribers" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social.css' %}">
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Newsletter subscribers" %}</h1>
+    <p class="section-subtitle">{% blocktrans count n=active_count %}{{ n }} active subscriber{% plural %}{{ n }} active subscribers{% endblocktrans %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Email" %}</th><th>{% trans "Status" %}</th><th>{% trans "Subscribed" %}</th><th>{% trans "Unsubscribed" %}</th></tr></thead>
+        <tbody>
+            {% for subscriber in subscribers %}
+            <tr>
+                <td>{{ subscriber.email }}</td>
+                <td>{% if subscriber.is_subscribed %}{% trans "Subscribed" %}{% else %}{% trans "Unsubscribed" %}{% endif %}</td>
+                <td>{{ subscriber.created_at|date:"M d, Y" }}</td>
+                <td>{{ subscriber.unsubscribed_at|date:"M d, Y"|default:"—" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">{% trans "No subscribers yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

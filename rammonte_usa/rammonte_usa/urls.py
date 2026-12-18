@@ -28,6 +28,7 @@ urlpatterns = [
     # never depends on an app being reachable.
     path('healthz/', core_views.health, name='health'),
     path('manifest.webmanifest', core_views.manifest, name='manifest'),
+    path('robots.txt', core_views.robots_txt, name='robots'),
     path('sw.js', core_views.service_worker, name='service_worker'),
     path('accounts/', include('accounts.urls')),
     path('manage/', include('dashboard.urls')),
@@ -36,6 +37,7 @@ urlpatterns = [
     path('library/', include('library.urls')),
     path('orators/', include('orators.urls')),
     path('ask/', include('ask.urls')),
+    path('blog/', include('blog.urls')),
 ]
 # Serve the locally generated demo media while recording the walkthrough
 # videos. In production the media is served by Cloudflare R2, not Django.

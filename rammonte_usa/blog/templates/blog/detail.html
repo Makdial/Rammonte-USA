@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ article.seo_title|default:article.title }} - DMWM USA{% endblock %}
+
+{% block extra_meta %}
+<meta name="description" content="{{ article.meta_description|default:article.excerpt }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ article.seo_title|default:article.title }}">
+<meta property="og:description" content="{{ article.meta_description|default:article.excerpt }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+<meta name="twitter:card" content="{% if og_image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ article.seo_title|default:article.title }}">
+<meta name="twitter:description" content="{{ article.meta_description|default:article.excerpt }}">
+{% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/videos.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="blog-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
+
+<article class="blog-article" itemscope itemtype="https://schema.org/Article">
+    <header class="blog-article-head">
+        {% if preview %}<p class="blog-preview-badge">{% trans "Preview — this article is not published yet." %}</p>{% endif %}
+        {% if article.category %}
+        <a class="blog-card-category blog-card-category-static" style="--cat: {{ article.category.color }}" href="{% url 'blog:category' article.category.slug %}">{{ article.category.icon }} {{ article.category.name }}</a>
+        {% endif %}
+        <h1 itemprop="headline">{{ article.title }}</h1>
+        {% if article.subtitle %}<p class="blog-article-subtitle">{{ article.subtitle }}</p>{% endif %}
+        <p class="blog-article-meta">
+            <span class="blog-avatar" aria-hidden="true">{{ article.author.username|slice:":1"|upper }}</span>
+            <a href="{% url 'blog:author' article.author.username %}">{{ article.author.username }}</a>
+            <span aria-hidden="true">·</span>
+            <time datetime="{{ article.publish_at|default:article.created_at|date:'c' }}" itemprop="datePublished">{{ article.publish_at|default:article.created_at|date:"M d, Y" }}</time>
+            <span aria-hidden="true">·</span>
+            <span>{% trans "Updated" %} <time datetime="{{ article.updated_at|date:'c' }}" itemprop="dateModified">{{ article.updated_at|date:"M d, Y" }}</time></span>
+            <span aria-hidden="true">·</span>
+            <span>{% blocktrans count mins=article.reading_time_minutes %}{{ mins }} min read{% plural %}{{ mins }} min read{% endblocktrans %}</span>
+            <span aria-hidden="true">·</span>
+            <span>{% blocktrans count n=article.views %}{{ n }} view{% plural %}{{ n }} views{% endblocktrans %}</span>
+        </p>
+        <div class="blog-article-tools" role="group" aria-label="{% trans 'Reading tools' %}">
+            <button type="button" id="fontSmaller" aria-label="{% trans 'Decrease text size' %}">A−</button>
+            <button type="button" id="fontBigger" aria-label="{% trans 'Increase text size' %}">A+</button>
+            <button type="button" id="copyLinkBtn">{% trans "Copy link" %}</button>
+            <button type="button" id="shareBtn">{% trans "Share" %}</button>
+            <button type="button" id="printBtn">{% trans "Print" %}</button>
+            {% if user.is_authenticated and not preview %}
+            <form method="post" action="{% url 'blog:bookmark_toggle' article.slug %}" class="blog-bookmark-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ article.get_absolute_url }}">
+                <button type="submit">{% if bookmarked %}{% trans "Saved ✓" %}{% else %}{% trans "Bookmark" %}{% endif %}</button>
+            </form>
+            {% endif %}
+        </div>
+    </header>
+
+    {% if article.cover_display_url %}
+    <figure class="blog-article-cover">
+        <img src="{{ article.cover_display_url }}" alt="{{ article.title }}" itemprop="image">
+    </figure>
+    {% endif %}
+
+    <nav class="blog-toc" id="articleToc" aria-label="{% trans 'Table of contents' %}" hidden>
+        <h2>{% trans "Table of contents" %}</h2>
+        <ol id="articleTocList"></ol>
+    </nav>
+
+    <div class="blog-article-body" id="articleBody" lang="{{ article.language }}" dir="{% if article.language == 'ar' %}rtl{% else %}auto{% endif %}" itemprop="articleBody">
+        {{ article.content|safe }}
+    </div>
+
+    {% if article.reference_list %}
+    <section class="blog-references" aria-labelledby="referencesTitle">
+        <h2 id="referencesTitle">{% trans "References" %}</h2>
+        <ol>
+            {% for reference in article.reference_list %}<li>{{ reference }}</li>{% endfor %}
+        </ol>
+    </section>
+    {% endif %}
+
+    {% if article.tags.all %}
+    <p class="blog-tags">
+        {% for tag in article.tags.all %}<a class="blog-tag" href="{% url 'blog:tag' tag.slug %}">#{{ tag.name }}</a>{% endfor %}
+    </p>
+    {% endif %}
+
+    <section class="blog-comments" id="comments" aria-labelledby="commentsTitle">
+        <h2 id="commentsTitle">{% trans "Comments" %}</h2>
+        {% if comments %}
+        <ul class="blog-comments-list">
+            {% for comment in comments %}
+            <li class="blog-comment">
+                <span class="blog-avatar" aria-hidden="true">{{ comment.user.username|slice:":1"|upper }}</span>
+                <div>
+                    <p class="blog-comment-meta"><strong>{{ comment.user.username }}</strong> · <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"M d, Y" }}</time></p>
+                    <p>{{ comment.body|linebreaksbr }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="blog-comments-empty">{% trans "No comments yet. Be the first to share your thoughts." %}</p>
+        {% endif %}
+
+        {% if preview %}
+        <p class="blog-comments-empty">{% trans "Comments are disabled while previewing." %}</p>
+        {% elif article.allow_comments %}
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'blog:comment_create' article.slug %}" class="blog-comment-form">
+                {% csrf_token %}
+                {{ comment_form.body }}
+                <button type="submit" class="blog-btn-primary">{% trans "Post comment" %}</button>
+                <p class="blog-comment-note">{% trans "Comments appear after an administrator approves them." %}</p>
+            </form>
+            {% else %}
+            <p><a href="{% url 'accounts:login' %}?next={{ article.get_absolute_url|urlencode }}">{% trans "Sign in to comment" %}</a></p>
+            {% endif %}
+        {% else %}
+        <p class="blog-comments-empty">{% trans "Comments are turned off for this article." %}</p>
+        {% endif %}
+    </section>
+</article>
+
+{% if related %}
+<section class="blog-section" aria-labelledby="relatedTitle">
+    <div class="blog-section-head">
+        <h2 id="relatedTitle">{% trans "Related articles" %}</h2>
+    </div>
+    <div class="blog-grid">
+        {% for article in related %}{% include "blog/_card.html" %}{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if related_videos %}
+<section class="blog-section" aria-labelledby="continueTitle">
+    <div class="blog-section-head">
+        <h2 id="continueTitle">{% trans "Continue learning" %}</h2>
+        <p>{% trans "Lectures and recordings on this subject from the DMWM USA library." %}</p>
+    </div>
+    <div class="video-grid">
+        {% for video in related_videos %}{% include "videos/_card.html" %}{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<script type="application/ld+json">{{ structured_data|safe }}</script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var body = document.getElementById("articleBody");
+    if (!body) return;
+
+    // Reading progress bar
+    var bar = document.getElementById("readingProgressBar");
+    function onScroll() {
+        var rect = body.getBoundingClientRect();
+        var total = body.offsetHeight - window.innerHeight;
+        var read = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+        if (bar) bar.style.width = (total > 0 ? (read / total) * 100 : 100) + "%";
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Table of contents from the article headings
+    var headings = body.querySelectorAll("h2, h3");
+    var toc = document.getElementById("articleToc");
+    var tocList = document.getElementById("articleTocList");
+    if (headings.length > 1 && toc && tocList) {
+        headings.forEach(function (heading, index) {
+            if (!heading.id) heading.id = "heading-" + (index + 1);
+            var li = document.createElement("li");
+            var link = document.createElement("a");
+            link.href = "#" + heading.id;
+            link.textContent = heading.textContent;
+            if (heading.tagName === "H3") li.className = "blog-toc-sub";
+            li.appendChild(link);
+            tocList.appendChild(li);
+        });
+        toc.hidden = false;
+    }
+
+    // Adjustable text size, remembered between visits
+    var sizes = [17, 18, 19, 20, 21, 22];
+    var current = parseInt(localStorage.getItem("blog-font-size") || "19", 10);
+    if (sizes.indexOf(current) === -1) current = 19;
+    function applySize() { body.style.fontSize = current + "px"; }
+    applySize();
+    document.getElementById("fontBigger").addEventListener("click", function () {
+        current = sizes[Math.min(sizes.indexOf(current) + 1, sizes.length - 1)];
+        localStorage.setItem("blog-font-size", String(current)); applySize();
+    });
+    document.getElementById("fontSmaller").addEventListener("click", function () {
+        current = sizes[Math.max(sizes.indexOf(current) - 1, 0)];
+        localStorage.setItem("blog-font-size", String(current)); applySize();
+    });
+
+    // Copy link / share / print
+    var articleUrl = window.location.href.split("#")[0];
+    function copyLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(articleUrl);
+        } else {
+            window.prompt("{% trans 'Copy this link' %}", articleUrl);
+        }
+    }
+    document.getElementById("copyLinkBtn").addEventListener("click", copyLink);
+    document.getElementById("shareBtn").addEventListener("click", function () {
+        if (navigator.share) {
+            navigator.share({ title: document.title, url: articleUrl }).catch(function () {});
+        } else { copyLink(); }
+    });
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+})();
+</script>
+{% endblock %}

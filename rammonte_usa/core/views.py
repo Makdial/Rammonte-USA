@@ -11,6 +11,7 @@ import json
 from django.db import connection
 from django.http import HttpResponse, JsonResponse
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.templatetags.static import static
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
@@ -70,6 +71,16 @@ def manifest(request):
     return HttpResponse(
         json.dumps(data, indent=2, ensure_ascii=False),
         content_type="application/manifest+json",
+    )
+
+
+@require_GET
+def robots_txt(request):
+    """Robots rules, pointing crawlers at the blog sitemap."""
+    sitemap = request.build_absolute_uri(reverse("blog:sitemap"))
+    return HttpResponse(
+        f"User-agent: *\nAllow: /blog/\n\nSitemap: {sitemap}\n",
+        content_type="text/plain",
     )
 
 

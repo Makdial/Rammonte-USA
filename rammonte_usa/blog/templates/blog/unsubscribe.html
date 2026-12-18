@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Unsubscribe" %} - DMWM USA{% endblock %}
+
+{% block content %}
+<div class="empty-state blog-empty">
+    <h1>{% trans "Unsubscribe from the newsletter" %}</h1>
+    <p>{% blocktrans with email=subscriber.email %}Stop emails to {{ email }}?{% endblocktrans %}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="blog-btn-primary">{% trans "Unsubscribe" %}</button>
+        <a href="{% url 'blog:list' %}">{% trans "Cancel" %}</a>
+    </form>
+</div>
+{% endblock %}

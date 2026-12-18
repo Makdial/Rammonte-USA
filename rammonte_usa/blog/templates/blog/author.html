@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ author_user.username }} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="blog-author-head">
+    <span class="blog-author-avatar" aria-hidden="true">{{ author_user.username|slice:":1"|upper }}</span>
+    <div>
+        <h1>{{ author_user.username }}</h1>
+        <p>{% blocktrans count n=articles|length %}{{ n }} article{% plural %}{{ n }} articles{% endblocktrans %}</p>
+    </div>
+</header>
+
+{% if articles %}
+<div class="blog-grid">
+    {% for article in articles %}{% include "blog/_card.html" %}{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="blog-pagination" aria-label="{% trans 'Articles pages' %}">
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">‹ {% trans "Previous" %}</a>{% endif %}
+    <span>{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% trans "Next" %} ›</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="empty-state blog-empty">
+    <h2>{% trans "No articles yet" %}</h2>
+    <p>{% trans "Articles by this author will appear here." %}</p>
+</div>
+{% endif %}
+{% endblock %}

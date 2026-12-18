@@ -12,6 +12,9 @@
     <a href="{% url 'dashboard:category_video_order' %}" class="dash-tab{% if active_tab == 'category_order' %} active{% endif %}">
         {% trans "Category order" %}
     </a>
+    <a href="{% url 'blog:manage' %}" class="dash-tab{% if active_tab == 'blog' %} active{% endif %}">
+        {% trans "Blog" %}
+    </a>
     <a href="{% url 'dashboard:comments' %}" class="dash-tab{% if active_tab == 'comments' %} active{% endif %}">
         {% trans "Comments" %}
     </a>

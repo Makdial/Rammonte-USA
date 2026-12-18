@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Blog management" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social.css' %}">
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Blog management" %}</h1>
+    <p class="section-subtitle">{% trans "Articles, categories, comments and newsletter subscribers for the DMWM USA blog." %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<div class="stat-grid">
+    <div class="stat-card"><span class="stat-value">{{ stats.total }}</span><span class="stat-label">{% trans "Total articles" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.published }}</span><span class="stat-label">{% trans "Published" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.drafts }}</span><span class="stat-label">{% trans "Drafts" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.scheduled }}</span><span class="stat-label">{% trans "Scheduled" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.views }}</span><span class="stat-label">{% trans "Article views" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.categories }}</span><span class="stat-label">{% trans "Categories" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.subscribers }}</span><span class="stat-label">{% trans "Subscribers" %}</span></div>
+    <div class="stat-card"><span class="stat-value">{{ stats.pending_comments }}</span><span class="stat-label">{% trans "Comments awaiting approval" %}</span></div>
+</div>
+
+<div class="order-toolbar">
+    <a class="btn-small" href="{% url 'blog:article_create' %}">＋ {% trans "New article" %}</a>
+    <a class="btn-small btn-outline" href="{% url 'blog:manage_categories' %}">{% trans "Categories" %}</a>
+    <a class="btn-small btn-outline" href="{% url 'blog:manage_comments' %}">{% trans "Comments" %}{% if stats.pending_comments %} ({{ stats.pending_comments }}){% endif %}</a>
+    <a class="btn-small btn-outline" href="{% url 'blog:manage_subscribers' %}">{% trans "Subscribers" %}</a>
+    <a class="btn-small btn-outline" href="{% url 'blog:list' %}" target="_blank" rel="noopener">{% trans "View blog" %} ↗</a>
+</div>
+
+<h2 class="dash-section-title">{% trans "Recent articles" %}</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Title" %}</th><th>{% trans "Author" %}</th><th>{% trans "Category" %}</th><th>{% trans "Status" %}</th><th>{% trans "Views" %}</th><th>{% trans "Updated" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for article in recent_articles %}
+            <tr>
+                <td><a href="{% url 'blog:article_edit' article.slug %}">{{ article.title }}</a>{% if article.featured %} <span class="badge badge-secondary">★</span>{% endif %}</td>
+                <td>{{ article.author.username }}</td>
+                <td>{{ article.category.name|default:"—" }}</td>
+                <td>{% if article.is_scheduled %}{% trans "Scheduled" %}{% elif article.status == 'published' %}{% trans "Published" %}{% else %}{% trans "Draft" %}{% endif %}</td>
+                <td>{{ article.views }}</td>
+                <td>{{ article.updated_at|date:"M d, Y" }}</td>
+                <td class="manage-actions">
+                    <a class="btn-small btn-outline" href="{% url 'blog:article_preview' article.slug %}" target="_blank" rel="noopener">{% trans "Preview" %}</a>
+                    <a class="btn-small btn-outline" href="{% url 'blog:article_edit' article.slug %}">{% trans "Edit" %}</a>
+                    <form method="post" action="{% url 'blog:article_delete' article.slug %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this article?' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">{% trans "No articles yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if most_read %}
+<h2 class="dash-section-title">{% trans "Most read" %}</h2>
+<ol class="blog-manage-most-read">
+    {% for article in most_read %}
+    <li><a href="{% url 'blog:article_edit' article.slug %}">{{ article.title }}</a> · {% blocktrans count n=article.views %}{{ n }} view{% plural %}{{ n }} views{% endblocktrans %}</li>
+    {% endfor %}
+</ol>
+{% endif %}
+{% endblock %}

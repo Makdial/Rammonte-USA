@@ -2061,5 +2061,469 @@ msgstr "Visiter le site"
 msgid "opens in a new tab"
 msgstr "s'ouvre dans un nouvel onglet"
 
+msgid "A short email when new articles and lectures are published. No noise — unsubscribe anytime."
+msgstr "Un court e-mail quand de nouveaux articles et cours sont publiés. Zéro bruit — désabonnez-vous à tout moment."
+
+msgid "Allow comments"
+msgstr "Autoriser les commentaires"
+
+msgid "Approve"
+msgstr "Approuver"
+
+msgid "Article"
+msgstr "Article"
+
+msgid "Article views"
+msgstr "Vues des articles"
+
+msgid "Articles"
+msgstr "Articles"
+
+msgid "Articles by %(a)s"
+msgstr "Articles de %(a)s"
+
+msgid "Articles by this author will appear here."
+msgstr "Les articles de cet auteur apparaîtront ici."
+
+msgid "Articles pages"
+msgstr "Pages d'articles"
+
+msgid "Articles, categories, comments and newsletter subscribers for the DMWM USA blog."
+msgstr "Articles, catégories, commentaires et abonnés à la newsletter du blog DMWM USA."
+
+msgid "Articles, reflections and reminders from the DMWM USA community — written to help every reader grow in knowledge and faith."
+msgstr "Articles, réflexions et rappels de la communauté DMWM USA — pour aider chaque lecteur à grandir en connaissance et en foi."
+
+msgid "Awaiting approval"
+msgstr "En attente d'approbation"
+
+msgid "Back to blog management"
+msgstr "Retour à la gestion du blog"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Blog categories"
+msgstr "Catégories du blog"
+
+msgid "Blog comments"
+msgstr "Commentaires du blog"
+
+msgid "Blog management"
+msgstr "Gestion du blog"
+
+msgid "Bold"
+msgstr "Gras"
+
+msgid "Bookmark"
+msgstr "Marquer"
+
+msgid "Browse all articles"
+msgstr "Parcourir tous les articles"
+
+msgid "Browse articles"
+msgstr "Parcourir les articles"
+
+msgid "Browse by category"
+msgstr "Parcourir par catégorie"
+
+msgid "Bullet list"
+msgstr "Liste à puces"
+
+msgid "Canonical URL"
+msgstr "URL canonique"
+
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+msgid "Colour"
+msgstr "Couleur"
+
+msgid "Comma-separated keywords."
+msgstr "Mots-clés séparés par des virgules."
+
+msgid "Comments appear after an administrator approves them."
+msgstr "Les commentaires apparaissent après approbation d'un administrateur."
+
+msgid "Comments are disabled while previewing."
+msgstr "Les commentaires sont désactivés pendant l'aperçu."
+
+msgid "Comments are turned off for this article."
+msgstr "Les commentaires sont désactivés pour cet article."
+
+msgid "Comments awaiting approval"
+msgstr "Commentaires en attente d'approbation"
+
+msgid "Comments stay hidden until you approve them here."
+msgstr "Les commentaires restent cachés jusqu'à votre approbation ici."
+
+msgid "Content"
+msgstr "Contenu"
+
+msgid "Continue learning"
+msgstr "Continuer d'apprendre"
+
+msgid "Copy link"
+msgstr "Copier le lien"
+
+msgid "Copy this link"
+msgstr "Copier ce lien"
+
+msgid "Cover image"
+msgstr "Image de couverture"
+
+msgid "DMWM USA Blog"
+msgstr "Blog DMWM USA"
+
+msgid "Decrease text size"
+msgstr "Diminuer la taille du texte"
+
+msgid "Delete this article?"
+msgstr "Supprimer cet article ?"
+
+msgid "Delete this category? Articles in it will keep no category."
+msgstr "Supprimer cette catégorie ? Ses articles n'auront plus de catégorie."
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Drafts"
+msgstr "Brouillons"
+
+msgid "Edit article"
+msgstr "Modifier l'article"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Excerpt"
+msgstr "Résumé"
+
+msgid "Explore Knowledge, Discover Wisdom"
+msgstr "Explorez le savoir, découvrez la sagesse"
+
+msgid "Explore all articles"
+msgstr "Explorer tous les articles"
+
+msgid "Feature this article"
+msgstr "Mettre cet article en avant"
+
+msgid "Featured articles"
+msgstr "Articles à la une"
+
+msgid "Focus keywords"
+msgstr "Mots-clés SEO"
+
+msgid "Formatting"
+msgstr "Formatage"
+
+msgid "Fullscreen writing"
+msgstr "Écriture plein écran"
+
+msgid "Heading"
+msgstr "Titre"
+
+msgid "Icon"
+msgstr "Icône"
+
+msgid "Image URL"
+msgstr "URL de l'image"
+
+msgid "Image by URL"
+msgstr "Image par URL"
+
+msgid "Increase text size"
+msgstr "Augmenter la taille du texte"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Latest articles"
+msgstr "Derniers articles"
+
+msgid "Leave empty to generate from the name."
+msgstr "Laisser vide pour générer depuis le nom."
+
+msgid "Leave empty to generate from the title."
+msgstr "Laisser vide pour générer depuis le titre."
+
+msgid "Leave empty to publish immediately. A future date schedules the article."
+msgstr "Laisser vide pour publier immédiatement. Une date future planifie l'article."
+
+msgid "Lectures and recordings from the DMWM USA library."
+msgstr "Conférences et enregistrements de la bibliothèque DMWM USA."
+
+msgid "Lectures and recordings on this subject from the DMWM USA library."
+msgstr "Conférences et enregistrements sur ce sujet de la bibliothèque DMWM USA."
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "Link URL"
+msgstr "URL du lien"
+
+msgid "Lower numbers appear first."
+msgstr "Les petits nombres apparaissent en premier."
+
+msgid "Meta description"
+msgstr "Meta description"
+
+msgid "Most read"
+msgstr "Les plus lus"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "New article"
+msgstr "Nouvel article"
+
+msgid "New category"
+msgstr "Nouvelle catégorie"
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "Newsletter subscribers"
+msgstr "Abonnés à la newsletter"
+
+msgid "No articles found"
+msgstr "Aucun article trouvé"
+
+msgid "No articles yet"
+msgstr "Pas encore d'articles"
+
+msgid "No articles yet."
+msgstr "Pas encore d'articles."
+
+msgid "No comments yet. Be the first to share your thoughts."
+msgstr "Pas encore de commentaires. Soyez le premier à partager vos réflexions."
+
+msgid "No subscribers yet."
+msgstr "Pas encore d'abonnés."
+
+msgid "Nothing saved yet"
+msgstr "Rien d'enregistré pour le moment"
+
+msgid "Nothing waiting for approval."
+msgstr "Rien en attente d'approbation."
+
+msgid "Numbered list"
+msgstr "Liste numérotée"
+
+msgid "One reference per line (Quran, Hadith, books, sources)."
+msgstr "Une référence par ligne (Coran, Hadith, livres, sources)."
+
+msgid "Organize articles into categories shown on the blog home page."
+msgstr "Organisez les articles en catégories affichées sur la page d'accueil du blog."
+
+msgid "Page %(n)s of %(total)s"
+msgstr "Page %(n)s sur %(total)s"
+
+msgid "Post comment"
+msgstr "Publier le commentaire"
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Preview — this article is not published yet."
+msgstr "Aperçu — cet article n'est pas encore publié."
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Print"
+msgstr "Imprimer"
+
+msgid "Publish date & time"
+msgstr "Date et heure de publication"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Quote"
+msgstr "Citation"
+
+msgid "Read article"
+msgstr "Lire l'article"
+
+msgid "Reading tools"
+msgstr "Outils de lecture"
+
+msgid "Recent articles"
+msgstr "Articles récents"
+
+msgid "Recently approved"
+msgstr "Approuvés récemment"
+
+msgid "References"
+msgstr "Références"
+
+msgid "Related articles"
+msgstr "Articles similaires"
+
+msgid "Remove cover image"
+msgstr "Retirer l'image de couverture"
+
+msgid "Results for “%(q)s”"
+msgstr "Résultats pour « %(q)s »"
+
+msgid "SEO title"
+msgstr "Titre SEO"
+
+msgid "Save article"
+msgstr "Enregistrer l'article"
+
+msgid "Saved articles"
+msgstr "Articles enregistrés"
+
+msgid "Saved ✓"
+msgstr "Enregistré ✓"
+
+msgid "Scheduled"
+msgstr "Planifié"
+
+msgid "Search articles"
+msgstr "Rechercher des articles"
+
+msgid "Search articles by title, keyword or author…"
+msgstr "Rechercher par titre, mot-clé ou auteur…"
+
+msgid "Search: %(q)s"
+msgstr "Recherche : %(q)s"
+
+msgid "Separate tags with commas."
+msgstr "Séparez les tags par des virgules."
+
+msgid "Short summary shown on cards. Leave empty to use the first words of the article."
+msgstr "Court résumé affiché sur les cartes. Laissez vide pour utiliser les premiers mots de l'article."
+
+msgid "Sign in to comment"
+msgstr "Connectez-vous pour commenter"
+
+msgid "Stop emails to %(email)s?"
+msgstr "Arrêter les e-mails à %(email)s ?"
+
+msgid "Subheading"
+msgstr "Sous-titre"
+
+msgid "Subscribe"
+msgstr "S'abonner"
+
+msgid "Subscribed"
+msgstr "Abonné"
+
+msgid "Subscribers"
+msgstr "Abonnés"
+
+msgid "Subtitle"
+msgstr "Sous-titre"
+
+msgid "Table"
+msgstr "Tableau"
+
+msgid "Table of contents"
+msgstr "Table des matières"
+
+msgid "Tag: %(t)s"
+msgstr "Tag : %(t)s"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Tap “Bookmark” on any article and it will be kept here for you."
+msgstr "Touchez « Marquer » sur un article et il sera conservé ici pour vous."
+
+msgid "Total articles"
+msgstr "Total des articles"
+
+msgid "Try a different search, or browse a category above."
+msgstr "Essayez une autre recherche, ou parcourez une catégorie ci-dessus."
+
+msgid "URL slug"
+msgstr "Slug URL"
+
+msgid "Unsubscribe"
+msgstr "Se désabonner"
+
+msgid "Unsubscribe from the newsletter"
+msgstr "Se désabonner de la newsletter"
+
+msgid "Unsubscribed"
+msgstr "Désabonné"
+
+msgid "Updated"
+msgstr "Mis à jour"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "View blog"
+msgstr "Voir le blog"
+
+msgid "Write with the toolbar, or type HTML directly. Unsafe markup is removed when you save."
+msgstr "Écrivez avec la barre d'outils, ou tapez du HTML directement. Le code dangereux est retiré à l'enregistrement."
+
+msgid "You're subscribed. Welcome to the DMWM USA newsletter."
+msgstr "Vous êtes abonné. Bienvenue dans la newsletter DMWM USA."
+
+msgid "That email is already subscribed."
+msgstr "Cet e-mail est déjà abonné."
+
+msgid "Please enter a valid email address."
+msgstr "Veuillez saisir une adresse e-mail valide."
+
+msgid "You've been unsubscribed."
+msgstr "Vous êtes désabonné."
+
+msgid "Comment submitted for approval. Thank you!"
+msgstr "Commentaire envoyé pour approbation. Merci !"
+
+msgid "Please write something before posting."
+msgstr "Veuillez écrire quelque chose avant de publier."
+
+msgid "Article saved."
+msgstr "Article enregistré."
+
+msgid "Article deleted."
+msgstr "Article supprimé."
+
+msgid "Category saved."
+msgstr "Catégorie enregistrée."
+
+msgid "Category deleted."
+msgstr "Catégorie supprimée."
+
+msgid "Comment approved."
+msgstr "Commentaire approuvé."
+
+msgid "Comment deleted."
+msgstr "Commentaire supprimé."
+
+msgid "Removed from your bookmarks."
+msgstr "Retiré de vos favoris."
+
+msgid "Saved to your bookmarks."
+msgstr "Ajouté à vos favoris."
+
+msgid "%(mins)s min read"
+msgid_plural "%(mins)s min read"
+msgstr[0] "%(mins)s min de lecture"
+msgstr[1] "%(mins)s min de lecture"
+
+msgid "%(n)s active subscriber"
+msgid_plural "%(n)s active subscribers"
+msgstr[0] "%(n)s abonné actif"
+msgstr[1] "%(n)s abonnés actifs"
+
+msgid "%(n)s article"
+msgid_plural "%(n)s articles"
+msgstr[0] "%(n)s article"
+msgstr[1] "%(n)s articles"
+
+msgid "%(n)s view"
+msgid_plural "%(n)s views"
+msgstr[0] "%(n)s vue"
+msgstr[1] "%(n)s vues"
+
 msgid "Create a category first, then arrange its videos here."
 msgstr "Créez d'abord une catégorie, puis classez ses vidéos ici."

@@ -43,6 +43,7 @@
     <link rel="apple-touch-icon" href="{% static 'img/logo.jpeg' %}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="DMWM USA">
+    {% block extra_meta %}{% endblock %}
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -137,6 +138,7 @@
                 <li><a href="{% url 'shorts:list' %}" class="nav-link">{% trans "Shorts" %}</a></li>
                 <li><a href="{% url 'orators:list' %}" class="nav-link">{% trans "Orators" %}</a></li>
                 <li><a href="{% url 'ask:page' %}" class="nav-link">{% trans "Ask DMWM" %}</a></li>
+                <li><a href="{% url 'blog:list' %}" class="nav-link">{% trans "Blog" %}</a></li>
                 <li><a href="{% url 'videos:queue' %}" class="nav-link">{% trans "Queue" %} <span data-queue-badge class="queue-badge" style="display:none"></span></a></li>
                 <li class="nav-item-dropdown" data-dropdown>
                     <button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="browseMenu">

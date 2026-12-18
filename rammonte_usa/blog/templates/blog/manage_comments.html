@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Blog comments" %} - DMWM USA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social.css' %}">
+<link rel="stylesheet" href="{% static 'css/manage.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>{% trans "Blog comments" %}</h1>
+    <p class="section-subtitle">{% trans "Comments stay hidden until you approve them here." %}</p>
+</div>
+
+{% include 'dashboard/_tabs.html' %}
+
+<h2 class="dash-section-title">{% trans "Awaiting approval" %}</h2>
+{% if pending %}
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Comment" %}</th><th>{% trans "Article" %}</th><th>{% trans "Author" %}</th><th>{% trans "Date" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for comment in pending %}
+            <tr>
+                <td>{{ comment.body|truncatechars:140 }}</td>
+                <td><a href="{{ comment.article.get_absolute_url }}" target="_blank" rel="noopener">{{ comment.article.title }}</a></td>
+                <td>{{ comment.user.username }}</td>
+                <td>{{ comment.created_at|date:"M d, Y" }}</td>
+                <td class="manage-actions">
+                    <form method="post" action="{% url 'blog:comment_approve' comment.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small">{% trans "Approve" %}</button>
+                    </form>
+                    <form method="post" action="{% url 'blog:comment_delete' comment.pk %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this comment?' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state"><p>{% trans "Nothing waiting for approval." %}</p></div>
+{% endif %}
+
+{% if approved %}
+<h2 class="dash-section-title">{% trans "Recently approved" %}</h2>
+<div class="manage-table-wrap">
+    <table class="manage-table">
+        <thead><tr><th>{% trans "Comment" %}</th><th>{% trans "Article" %}</th><th>{% trans "Author" %}</th><th>{% trans "Date" %}</th><th></th></tr></thead>
+        <tbody>
+            {% for comment in approved %}
+            <tr>
+                <td>{{ comment.body|truncatechars:140 }}</td>
+                <td><a href="{{ comment.article.get_absolute_url }}" target="_blank" rel="noopener">{{ comment.article.title }}</a></td>
+                <td>{{ comment.user.username }}</td>
+                <td>{{ comment.created_at|date:"M d, Y" }}</td>
+                <td class="manage-actions">
+                    <form method="post" action="{% url 'blog:comment_delete' comment.pk %}" style="display:inline;" onsubmit="return confirm('{% trans 'Delete this comment?' %}')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-danger">{% trans "Delete" %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
