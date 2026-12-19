@@ -2055,6 +2055,12 @@ msgstr "D'autres applications web créées par DMWM. Touchez une carte pour visi
 msgid "Talks, orators and library from Fazakkir DMWM."
 msgstr "Discours, orateurs et bibliothèque de Fazakkir DMWM."
 
+msgid "News, events and live broadcasts from Moustarchidine.org."
+msgstr "Actualités, événements et directs de Moustarchidine.org."
+
+msgid "Replay religious teachings in video and audio from Re-écoute."
+msgstr "Réécoutez les enseignements religieux en vidéo et en audio sur Re-écoute."
+
 msgid "Visit site"
 msgstr "Visiter le site"
 

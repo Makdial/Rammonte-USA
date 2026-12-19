@@ -2052,6 +2052,12 @@ msgstr "Yene site yu DMWM sos. Natt kàart bi ngir dugg."
 msgid "Talks, orators and library from Fazakkir DMWM."
 msgstr "Wax yi, orateur yi ak librairi bu Fazakkir DMWM."
 
+msgid "News, events and live broadcasts from Moustarchidine.org."
+msgstr "Xiba yi, xeew yi ak direct yi bu Moustarchidine.org."
+
+msgid "Replay religious teachings in video and audio from Re-écoute."
+msgstr "Déggalaat njàng yi diine ci video ak odio bu Re-écoute."
+
 msgid "Visit site"
 msgstr "Duggu site bi"
 

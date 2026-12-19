@@ -19,4 +19,16 @@ SISTER_SITES = [
         "host": "www.fazakkirdmwm.com",
         "description": _("Talks, orators and library from Fazakkir DMWM."),
     },
+    {
+        "name": "Moustarchidine DMWM",
+        "url": "https://moustarchidine.org/",
+        "host": "moustarchidine.org",
+        "description": _("News, events and live broadcasts from Moustarchidine.org."),
+    },
+    {
+        "name": "Re-écoute",
+        "url": "https://reecoutes.com/",
+        "host": "reecoutes.com",
+        "description": _("Replay religious teachings in video and audio from Re-écoute."),
+    },
 ]
